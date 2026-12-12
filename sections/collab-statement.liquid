@@ -1,0 +1,291 @@
+{% comment %}
+  Section contract: editable collab statement from mockup-collab.
+  Owns its markup, scoped styles, settings, and optional behavior.
+  @example
+  Add "Collab statement" in the theme editor or use product.brand-collaboration.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign color_id = 'collab-' | append: section.id
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text_color, section_id: color_id, preset: 'content' %}
+{% style %}
+  {% unless s.use_theme_fonts %}
+    {% if s.heading_font_url != blank %}
+      @font-face { font-family: 'CollabHeading-{{ section.id }}'; src: url({{ s.heading_font_url | json }}); font-weight: 100 900; font-display: swap; }
+    {% else %}
+      @font-face { font-family: 'CollabHeading-{{ section.id }}'; src: url({{ 'collab-font-7.ttf' | asset_url | json }}) format('truetype'); font-weight: 600; font-display: swap; }
+    {% endif %}
+    {% if s.body_font_url != blank %}
+      @font-face { font-family: 'CollabBody-{{ section.id }}'; src: url({{ s.body_font_url | json }}); font-weight: 100 900; font-display: swap; }
+    {% else %}
+      {% for weight in (0..4) %}
+        {% assign body_file = 'collab-font-' | append: weight | append: '.ttf' %}
+        @font-face { font-family: 'CollabBody-{{ section.id }}'; src: url({{ body_file | asset_url | json }}) format('truetype'); font-weight: {{ weight | plus: 4 | times: 100 }}; font-display: swap; }
+      {% endfor %}
+    {% endif %}
+    #shopify-section-{{ section.id }} .tc-root { --tc-heading-font: 'CollabHeading-{{ section.id }}', var(--font-heading--family); --tc-body-font: 'CollabBody-{{ section.id }}', var(--font-body--family); }
+  {% endunless %}
+{% endstyle %}
+<div class="tc-statement tc-root titan-side-mesh-host color-custom-{{ color_id }}" style="--tc-width: {{ s.content_width }}px; --tc-highlight: {{ s.highlight }}; --tc-heading-size: {{ s.heading_size }}px; --tc-heading-mobile: {{ s.heading_size_mobile }}px; --tc-space: {{ s.spacing_scale | divided_by: 100.0 }};">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+<section {% if s.heading != blank or s.heading_accent != blank %}aria-labelledby="statement-title-{{ section.id }}"{% endif %} class="anniversary-statement aplus-module">
+<div class="statement-inner">
+{% if s.image != blank %}
+  {{ s.image | image_url: width: 800 | image_tag: class: 'statement-bat', alt: '', loading: 'lazy', fetchpriority: 'auto', widths: '250, 340, 500, 680, 800', sizes: '(min-width: 768px) 340px, 250px' }}
+{% elsif s.use_default_media %}
+  <img class="statement-bat" src="{{ 'collab-statement-bat.webp' | asset_url }}" width="800" height="141" alt="{{ '' | escape }}" loading="lazy" fetchpriority="auto">
+{% endif %}
+{% if s.heading != blank or s.heading_accent != blank %}<h2 id="statement-title-{{ section.id }}">{{ s.heading | escape | newline_to_br }}</h2>{% endif %}
+{% if s.subtitle != blank %}<p class="statement-subtitle">{{ s.subtitle | escape | newline_to_br }}</p>{% endif %}
+{% if s.description != blank %}<p class="statement-description">{{ s.description | escape | newline_to_br }}</p>{% endif %}
+<div class="statement-actions">{% if s.donation != blank %}<p class="statement-donation">{{ s.donation | escape | newline_to_br }}</p>{% endif %}{% if s.button_label != blank %}<a class="button statement-button" href="{{ s.button_link | default: '#CollabPurchase' | escape }}">{{ s.button_label | escape }}{% if s.show_product_price and product != blank %} — {{ product.selected_or_first_available_variant.price | money }}{% endif %}<span aria-hidden="true">↗</span></a>{% endif %}</div>
+{% if s.note != blank %}<p class="statement-note">{{ s.note | escape | newline_to_br }}</p>{% endif %}
+</div>
+</section>
+</div>
+{% liquid
+      assign serif_url = s.serif_font_url | default: ''
+      if serif_url == blank
+        assign serif_url = 'collab-playfair-1.ttf' | asset_url
+      endif
+      assign italic_url = s.serif_italic_url
+      if italic_url == blank
+        assign italic_url = 'collab-playfair-0.ttf' | asset_url
+      endif
+    %}
+    {% style %}
+      @font-face { font-family: 'CollabSerif-{{ section.id }}'; src: url({{ serif_url | json }}); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'CollabSerif-{{ section.id }}'; src: url({{ italic_url | json }}); font-weight: 400; font-style: italic; font-display: swap; }
+      #shopify-section-{{ section.id }} .anniversary-statement { --tc-serif: {% if s.use_theme_fonts %}var(--font-heading--family){% else %}'CollabSerif-{{ section.id }}', Georgia, serif{% endif %}; }
+      #shopify-section-{{ section.id }} .anniversary-statement::before { {% if s.texture != blank %}background-image: url({{ s.texture | image_url: width: 2000 | json }});{% elsif s.use_default_media %}background-image: url({{ 'collab-background-overlay.webp' | asset_url | json }});{% else %}background-image: none;{% endif %} }
+    {% endstyle %}
+{% stylesheet %}
+
+  .tc-statement { position: relative; isolation: isolate; inline-size: min(var(--tc-width), 100%); margin-inline: auto; color: var(--color-foreground); background: var(--color-background); font-family: var(--tc-body-font, var(--font-body--family)); font-size: 14px; line-height: 1.65; --tc-type-heading: clamp(var(--tc-heading-mobile), 4.6vw, var(--tc-heading-size)); --ap-cream: var(--tc-highlight); --ap-paper: var(--color-background); --ap-ink: var(--color-foreground); --ap-hairline: rgb(var(--color-foreground-rgb) / var(--opacity-15)); --ap-ease: var(--animation-easing, ease); --font-body: var(--tc-body-font, var(--font-body--family)); --titan-side-mesh-gutter: 44.8px; }
+  .tc-statement :where(*, *::before, *::after) { box-sizing: border-box; }
+  .tc-statement :where(h1, h2, h3, p) { margin: 0; color: inherit; }
+  .tc-statement :where(h1, h2, h3) { font-family: var(--tc-heading-font, var(--font-heading--family)); font-weight: 600; line-height: 1.03; letter-spacing: -.025em; overflow-wrap: anywhere; }
+  .tc-statement :where(h1, h2) { font-size: var(--tc-type-heading); }
+  .tc-statement :where(h1, h2) span { color: var(--tc-highlight); }
+  .tc-statement :where(p, span, a, summary, button) { overflow-wrap: anywhere; }
+  .tc-statement :where(img, video) { display: block; max-inline-size: 100%; }
+  .tc-statement :where(button, select) { font-family: inherit; cursor: pointer; }
+  .tc-statement :where(button, a, summary, select):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .tc-statement .overline { font-family: inherit; font-size: 10px; line-height: 1.7; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+  .tc-statement .aplus-module { position: relative; background-color: var(--color-background); color: var(--color-foreground); }
+  .tc-statement .module-heading { text-align: center; padding: calc(84px * var(--tc-space)) 40px calc(42px * var(--tc-space)); }
+  .tc-statement .module-heading .overline { color: var(--tc-highlight); margin-block-end: 22px; }
+  .tc-statement .module-heading > p:last-child:not(.overline) { font-size: 13px; margin-block-start: 21px; color: var(--color-foreground-muted); }
+  @media (max-width: 767px) { .tc-statement { --tc-type-heading: var(--tc-heading-mobile); } .tc-statement .module-heading { padding: calc(57px * var(--tc-space)) 23px calc(30px * var(--tc-space)); } .tc-statement .overline { font-size: 8px; letter-spacing: .18em; } }
+  @media (prefers-reduced-motion: reduce) { .tc-statement *, .tc-statement *::before, .tc-statement *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.tc-statement .anniversary-statement{isolation:isolate;background:var(--color-background);color:var(--color-foreground-muted);text-align:center;padding:88px 30px 92px;overflow:hidden;}
+.tc-statement .anniversary-statement:before{content:'';position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;mix-blend-mode:overlay;opacity:.1;pointer-events:none;z-index:-1;}
+.tc-statement .statement-inner{max-width:1000px;margin:auto;}
+.tc-statement .statement-bat{width:340px;height:auto;max-width:70%;margin:0 auto 30px;opacity:.85;}
+.tc-statement .anniversary-statement h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:var(--tc-type-heading);line-height:1.08;letter-spacing:-.025em;color:var(--color-foreground);}
+.tc-statement .statement-subtitle{font-family:'Playfair Display',Georgia,serif;font-size:clamp(23px,2.7vw,38px);font-style:italic;line-height:1.3;color:var(--color-foreground-muted);margin-top:20px;}
+.tc-statement .statement-description{font-size:14px;line-height:1.85;max-width:580px;margin:24px auto 30px;color:var(--color-foreground-muted);}
+.tc-statement .statement-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;}
+.tc-statement .statement-donation{ border-radius: var(--style-border-radius-component);font-size:9px;font-weight:800;letter-spacing:.06em;line-height:1.7;color:var(--color-foreground-muted);padding:11px 14px;border:1px solid #f5f0e666;}
+.tc-statement .statement-actions .button{background:var(--color-background);font-size:10px;min-height:50px;letter-spacing:.1em;}
+.tc-statement .statement-actions .button:hover{background:var(--color-background);}
+.tc-statement .statement-note{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:12px;line-height:1.7;color:var(--color-foreground-muted);margin:34px auto 0;max-width:540px;}
+@media(max-width:767px){.tc-statement .anniversary-statement{padding:55px 24px 60px;}
+.tc-statement .statement-bat{width:250px;margin-bottom:28px;}
+.tc-statement .anniversary-statement h2{font-size:var(--tc-type-heading);}
+.tc-statement .statement-subtitle{font-size:25px;margin-top:21px;}
+.tc-statement .statement-description{font-size:13px;margin-top:24px;}
+.tc-statement .statement-actions{flex-direction:column;gap:18px;}
+.tc-statement .statement-donation{font-size:8px;padding:11px 9px;}
+.tc-statement .statement-actions .button{width:100%;max-width:340px;justify-content:center;font-size:10px;}
+.tc-statement .statement-note{font-size:11px;margin-top:28px;}
+.tc-statement .statement-note br{display:none;}}
+.tc-statement .anniversary-statement { padding-block: calc(88px * var(--tc-space)); }
+    .tc-statement .anniversary-statement h2 { font-family: var(--tc-serif); color: var(--color-foreground); }
+    .tc-statement .statement-subtitle, .tc-statement .statement-note { font-family: var(--tc-serif); }
+    .tc-statement .statement-button { display: inline-flex; justify-content: center; gap: 20px; }
+    @media(max-width:767px) { .tc-statement .anniversary-statement { padding-block: calc(55px * var(--tc-space)); } }
+  .tc-statement :where(h1, h2) { color: var(--color-foreground); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:collab.names.collab_statement",
+  "tag": "section",
+  "class": "collab-section collab-section--statement",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "t:collab.settings.heading",
+      "default": "America Only Turns\n250 Once."
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "t:collab.settings.subtitle",
+      "default": "Only 1,776 People Get to Hold It."
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "t:collab.settings.description",
+      "default": "The official American Legion 250th Anniversary Titan Bat — hand-turned, individually numbered 1 through 1,776, and retired forever the day the last one sells."
+    },
+    {
+      "type": "text",
+      "id": "donation",
+      "label": "t:collab.settings.contribution_message",
+      "default": "$10 FROM EVERY BAT SUPPORTS THE AMERICAN LEGION"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "t:collab.settings.footnote",
+      "default": "Each bat ships with its edition number engraved. No two are alike.\nNo second run. Ever."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:collab.settings.decorative_bat"
+    },
+    {
+      "type": "image_picker",
+      "id": "texture",
+      "label": "t:collab.settings.background_texture"
+    },
+    {
+      "type": "url",
+      "id": "serif_font_url",
+      "label": "t:collab.settings.statement_font_file_url",
+      "info": "t:collab.info.optional_shopify_files_url_defaults_to_bundled_playfair_display"
+    },
+    {
+      "type": "url",
+      "id": "serif_italic_url",
+      "label": "t:collab.settings.statement_italic_font_file_url"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:collab.settings.button_label",
+      "default": "CLAIM YOUR NUMBER"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:collab.settings.button_link",
+      "info": "t:collab.info.leave_empty_to_jump_to_the_collaboration_purchase_section"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_price",
+      "label": "t:collab.settings.show_current_product_price",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:collab.settings.appearance"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:collab.settings.background",
+      "default": "#14345c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:collab.settings.text_color",
+      "default": "#f5f0e6"
+    },
+    {
+      "type": "color",
+      "id": "highlight",
+      "label": "t:collab.settings.heading_accent",
+      "default": "#f5f0e6"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:collab.settings.maximum_content_width",
+      "default": 1464,
+      "min": 960,
+      "max": 1800,
+      "step": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "t:collab.settings.desktop_heading_size",
+      "default": 72,
+      "min": 28,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "t:collab.settings.mobile_heading_size",
+      "default": 40,
+      "min": 24,
+      "max": 64,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing_scale",
+      "label": "t:collab.settings.vertical_spacing_scale",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_default_media",
+      "label": "t:collab.settings.use_bundled_media_when_empty",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:collab.settings.typography"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_theme_fonts",
+      "label": "t:collab.settings.use_native_theme_fonts",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "heading_font_url",
+      "label": "t:collab.settings.heading_font_file_url",
+      "info": "t:collab.info.optional_shopify_files_url_defaults_to_bundled_oswald"
+    },
+    {
+      "type": "url",
+      "id": "body_font_url",
+      "label": "t:collab.settings.body_font_file_url",
+      "info": "t:collab.info.optional_shopify_files_url_defaults_to_bundled_inter"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:collab.names.collab_statement"
+    }
+  ]
+}
+{% endschema %}

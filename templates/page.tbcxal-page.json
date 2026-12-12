@@ -1,0 +1,1060 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "collab_inventory_kTpHnc": {
+      "type": "collab-inventory",
+      "blocks": {
+        "stock_x8TBfi": {
+          "type": "stock",
+          "settings": {
+            "label": "RED",
+            "variant_title": "Red",
+            "color": "#b76667",
+            "count": 886
+          }
+        },
+        "stock_PtTXmP": {
+          "type": "stock",
+          "settings": {
+            "label": "BLUE",
+            "variant_title": "Blue",
+            "color": "#607c9b",
+            "count": 887
+          }
+        }
+      },
+      "block_order": [
+        "stock_x8TBfi",
+        "stock_PtTXmP"
+      ],
+      "name": "Collab inventory",
+      "settings": {
+        "label": "Bats Remaining:",
+        "live_inventory": true,
+        "product": "titan-american-legion-250th-anniversary-bat",
+        "show_total": true,
+        "edition_size": 1776,
+        "background": "#ffffff",
+        "text_color": "#222222",
+        "highlight": "#14345c",
+        "content_width": 1464,
+        "heading_size": 68,
+        "heading_size_mobile": 43,
+        "spacing_scale": 100,
+        "use_default_media": true,
+        "use_theme_fonts": false,
+        "heading_font_url": "",
+        "body_font_url": ""
+      }
+    },
+    "collab_hero_eNfEBL": {
+      "type": "collab-hero",
+      "name": "Collab hero",
+      "settings": {
+        "eyebrow": "THE OFFICIAL 250TH ANNIVERSARY EDITION",
+        "heading": "AMERICA’S GAME.",
+        "heading_accent": "A SHARED LEGACY.",
+        "hero_height": 850,
+        "hero_height_mobile": 620,
+        "white_logos": true,
+        "image_alt": "Red and blue Titan American Legion anniversary bats displayed together with their commemorative coin",
+        "brand_logo_alt": "Titan Bat Company",
+        "partner_logo_alt": "American Legion",
+        "caption_1": "1776 — 2026",
+        "caption_2": "HANDCRAFTED IN LOGANSPORT, INDIANA",
+        "caption_3": "1 OF 1,776",
+        "background": "#080c12",
+        "text_color": "#ffffff",
+        "highlight": "#eaddbc",
+        "content_width": 1464,
+        "heading_size": 96,
+        "heading_size_mobile": 38,
+        "spacing_scale": 100,
+        "use_default_media": true,
+        "use_theme_fonts": false,
+        "heading_font_url": "",
+        "body_font_url": ""
+      }
+    },
+    "collab_statement_QVhPKh": {
+      "type": "collab-statement",
+      "name": "Collab statement",
+      "settings": {
+        "heading": "America Only Turns\n250 Once.",
+        "subtitle": "Only 1,776 People Get to Hold It.",
+        "description": "The official American Legion 250th Anniversary Titan Bat — hand-turned, individually numbered 1 through 1,776, and retired forever the day the last one sells.",
+        "donation": "$10 FROM EVERY BAT SUPPORTS THE AMERICAN LEGION",
+        "note": "Each bat ships with its edition number engraved. No two are alike.\nNo second run. Ever.",
+        "serif_font_url": "",
+        "serif_italic_url": "",
+        "button_label": "CLAIM YOUR NUMBER",
+        "button_link": "",
+        "show_product_price": true,
+        "background": "#14345c",
+        "text_color": "#f5f0e6",
+        "highlight": "#f5f0e6",
+        "content_width": 1464,
+        "heading_size": 72,
+        "heading_size_mobile": 40,
+        "spacing_scale": 100,
+        "use_default_media": true,
+        "use_theme_fonts": false,
+        "heading_font_url": "",
+        "body_font_url": ""
+      }
+    },
+    "collab_story_Wmnc6k": {
+      "type": "collab-story",
+      "name": "Collab brand story",
+      "settings": {
+        "eyebrow": "TITAN BAT COMPANY × AMERICAN LEGION",
+        "heading": "SOME THINGS\nDESERVE TO",
+        "heading_accent": "BE PASSED DOWN.",
+        "copy_1": "The game. The stories. The pride in where we come from.",
+        "copy_2": "We joined the American Legion to mark America’s 250th anniversary with something lasting: a numbered, hand-turned bat that carries a shared legacy into the next generation.",
+        "signature_1": "MADE BY HAND.",
+        "signature_2": "HELD WITH PRIDE.",
+        "image_alt": "The anniversary bat, coin and American flag on a historic map",
+        "background": "#ece7df",
+        "text_color": "#171714",
+        "highlight": "#796950",
+        "content_width": 1464,
+        "heading_size": 68,
+        "heading_size_mobile": 48,
+        "spacing_scale": 100,
+        "use_default_media": true,
+        "use_theme_fonts": false,
+        "heading_font_url": "",
+        "body_font_url": ""
+      }
+    },
+    "collab_film_E79rGR": {
+      "type": "collab-film",
+      "name": "Collab reveal film",
+      "settings": {
+        "eyebrow": "THE ANNIVERSARY EDITION, REVEALED",
+        "heading": "HISTORY.",
+        "heading_accent": "IN YOUR HANDS.",
+        "caption_1": "THE TITAN × AMERICAN LEGION 250TH EDITION",
+        "caption_2": "TURNED. PAINTED. NUMBERED. BY HAND.",
+        "video_url": "",
+        "video_label": "Titan American Legion anniversary edition reveal",
+        "autoplay": true,
+        "loop": true,
+        "background": "#101216",
+        "text_color": "#ffffff",
+        "highlight": "#eaddbc",
+        "content_width": 1464,
+        "heading_size": 68,
+        "heading_size_mobile": 43,
+        "spacing_scale": 100,
+        "use_default_media": true,
+        "use_theme_fonts": false,
+        "heading_font_url": "",
+        "body_font_url": ""
+      }
+    },
+    "collab_collector_4BeBir": {
+      "type": "collab-collector",
+      "blocks": {
+        "item_Cg6Tgc": {
+          "type": "item",
+          "settings": {
+            "label": "The presentation box",
+            "title": "A HOME FOR\nYOUR HISTORY.",
+            "copy": "Your numbered bat arrives in a dedicated collector’s presentation box. Made to protect the edition. Ready for the moment you open it.",
+            "image_alt": "Anniversary bat nestled in the open collector’s presentation box",
+            "default_image": "collab-box.webp",
+            "contain": false
+          }
+        },
+        "item_KGeAqf": {
+          "type": "item",
+          "settings": {
+            "label": "The commemorative coin",
+            "title": "A SMALL PIECE.\nA BIG MOMENT.",
+            "copy": "Struck for this anniversary edition. A commemorative coin that brings the country’s founding year and its 250th milestone together.",
+            "image_alt": "The America 250 commemorative anniversary coin",
+            "default_image": "collab-coin.webp",
+            "contain": true
+          }
+        },
+        "item_emEgwk": {
+          "type": "item",
+          "settings": {
+            "label": "The numbered legacy",
+            "title": "ONE NUMBER.\nONLY YOURS.",
+            "copy": "Your edition number is engraved into the wood and recorded on the included Letter of Authenticity. One bat in a run of 1,776. A story that belongs to you.",
+            "image_alt": "The Letter of Authenticity accompanying the numbered anniversary bat",
+            "default_image": "collab-authenticity.webp",
+            "contain": false
+          }
+        }
+      },
+      "block_order": [
+        "item_Cg6Tgc",
+        "item_KGeAqf",
+        "item_emEgwk"
+      ],
+      "name": "Collab collector set",
+      "settings": {
+        "eyebrow": "THE COMPLETE COLLECTOR’S EDITION",
+        "heading": "EVERY PIECE.",
+        "heading_accent": "PART OF THE STORY.",
+        "background": "#eee9e1",
+        "text_color": "#171714",
+        "highlight": "#827057",
+        "content_width": 1464,
+        "heading_size": 68,
+        "heading_size_mobile": 43,
+        "spacing_scale": 100,
+        "use_default_media": true,
+        "use_theme_fonts": false,
+        "heading_font_url": "",
+        "body_font_url": ""
+      }
+    },
+    "collab_details_WjVgfN": {
+      "type": "collab-details",
+      "blocks": {
+        "detail_Ft4N8m": {
+          "type": "detail",
+          "settings": {
+            "title": "SOLID ROCK MAPLE.",
+            "copy": "Full-size. Hand-turned. A natural material chosen for a tribute with real weight.",
+            "x": 19,
+            "y": 53
+          }
+        },
+        "detail_7fTqGG": {
+          "type": "detail",
+          "settings": {
+            "title": "THE MARK OF A SHARED LEGACY.",
+            "copy": "The American Legion anniversary mark, engraved into the wood. A tribute to the country and the game.",
+            "x": 47,
+            "y": 57
+          }
+        },
+        "detail_JRhaC4": {
+          "type": "detail",
+          "settings": {
+            "title": "FINISHED BY HAND.",
+            "copy": "Hand-painted stars and stripes. A gloss-sealed finish that lets the character of the maple show through.",
+            "x": 77,
+            "y": 48
+          }
+        }
+      },
+      "block_order": [
+        "detail_Ft4N8m",
+        "detail_7fTqGG",
+        "detail_JRhaC4"
+      ],
+      "name": "Collab detail hotspots",
+      "settings": {
+        "eyebrow": "EXCEPTIONAL IN EVERY DETAIL",
+        "heading": "A CLOSER LOOK AT",
+        "heading_accent": "A LASTING TRIBUTE.",
+        "description": "Explore the details that make this edition its own.",
+        "image_alt": "Close-up of the maple barrel, American Legion mark and hand-painted stars and stripes",
+        "hint": "SELECT A DETAIL ABOVE",
+        "background": "#080d12",
+        "text_color": "#ffffff",
+        "highlight": "#eaddbc",
+        "content_width": 1464,
+        "heading_size": 68,
+        "heading_size_mobile": 43,
+        "spacing_scale": 100,
+        "use_default_media": true,
+        "use_theme_fonts": false,
+        "heading_font_url": "",
+        "body_font_url": ""
+      }
+    },
+    "collab_editions_3tV3Qp": {
+      "type": "collab-editions",
+      "blocks": {
+        "edition_jmXQAX": {
+          "type": "edition",
+          "settings": {
+            "title": "THE BLUE EDITION.",
+            "caption": "888 INDIVIDUALLY NUMBERED",
+            "image_alt": "Blue handle anniversary bat",
+            "default_image": "collab-blue-angle.webp"
+          }
+        },
+        "edition_Kj3fGN": {
+          "type": "edition",
+          "settings": {
+            "title": "THE RED EDITION.",
+            "caption": "888 INDIVIDUALLY NUMBERED",
+            "image_alt": "Red handle anniversary bat",
+            "default_image": "collab-red-angle.webp"
+          }
+        },
+        "specification_kLfR73": {
+          "type": "specification",
+          "settings": {
+            "label": "THE MATERIAL",
+            "value": "Rock maple"
+          }
+        },
+        "specification_8kx7kF": {
+          "type": "specification",
+          "settings": {
+            "label": "THE DIMENSIONS",
+            "value": "34 in · 32 oz"
+          }
+        },
+        "specification_MmdR7c": {
+          "type": "specification",
+          "settings": {
+            "label": "THE FINISH",
+            "value": "Hand-painted, gloss-sealed"
+          }
+        },
+        "specification_mdLFpx": {
+          "type": "specification",
+          "settings": {
+            "label": "THE PURPOSE",
+            "value": "Display. Collect. Pass down."
+          }
+        }
+      },
+      "block_order": [
+        "edition_jmXQAX",
+        "edition_Kj3fGN",
+        "specification_kLfR73",
+        "specification_8kx7kF",
+        "specification_MmdR7c",
+        "specification_mdLFpx"
+      ],
+      "name": "Collab editions",
+      "settings": {
+        "eyebrow": "TWO EXPRESSIONS. ONE SHARED EDITION.",
+        "heading": "CHOOSE YOUR COLOR.",
+        "heading_accent": "CARRY THE SAME LEGACY.",
+        "description": "888 of each handle color. One shared run of 1,776 numbered bats.",
+        "background": "#111317",
+        "text_color": "#ffffff",
+        "highlight": "#eaddbc",
+        "content_width": 1464,
+        "heading_size": 68,
+        "heading_size_mobile": 43,
+        "spacing_scale": 100,
+        "use_default_media": true,
+        "use_theme_fonts": false,
+        "heading_font_url": "",
+        "body_font_url": ""
+      }
+    },
+    "collab_purchase_heading_AgmxpK": {
+      "type": "collab-purchase-heading",
+      "name": "Collab purchase heading",
+      "settings": {
+        "eyebrow": "TITAN × AMERICAN LEGION",
+        "heading": "THE ANNIVERSARY LASTS A YEAR.",
+        "heading_accent": "THE BAT LASTS GENERATIONS.",
+        "background": "#0a0a0a",
+        "text_color": "#ffffff",
+        "highlight": "#8b8984",
+        "content_width": 1464,
+        "heading_size": 62,
+        "heading_size_mobile": 33,
+        "spacing_scale": 100,
+        "use_default_media": true,
+        "use_theme_fonts": false,
+        "heading_font_url": "",
+        "body_font_url": ""
+      }
+    },
+    "collab_purchase_FUjcxY": {
+      "type": "collab-purchase",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "left",
+            "thumbnail_width": 72,
+            "thumbnail_radius": 0,
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": true,
+            "media_fit": "contain",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": true,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 28,
+            "sticky_details_desktop": false,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_7UDeq6": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_QnLKF3": {
+                  "type": "text",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price_L3tUCT": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "text_color": "",
+                    "padding-block-start": 4,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_QnLKF3",
+                "price_L3tUCT"
+              ]
+            },
+            "text_iV3G6N": {
+              "type": "text",
+              "settings": {
+                "text": "<p>A milestone worth holding onto. A hand-turned tribute to 250 years of America, made to be passed down.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "divider_MFQxwh": {
+              "type": "_divider",
+              "name": "t:names.divider",
+              "settings": {
+                "thickness": 1,
+                "corner_radius": "rounded",
+                "divider_color": "#dfdfdf",
+                "width_percent": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "text_CLztQc": {
+              "type": "text",
+              "settings": {
+                "text": "<p>$10 from every bat supports the American Legion.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "variant_picker_MLnYpK": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "#ffffff",
+                "custom_variant_text": "#000000",
+                "custom_variant_border": "#000000",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "#000000",
+                "custom_selected_variant_text": "#ffffff",
+                "custom_selected_variant_border": "#000000",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_RhjQCr": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": true,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "#ffffff",
+                "recipient_button_text": "#000000",
+                "recipient_button_border": "#000000",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "#000000",
+                "selected_recipient_button_text": "#ffffff",
+                "selected_recipient_button_border": "#000000",
+                "input_style": "default",
+                "input_background_color": "#ffffff",
+                "input_text_color": "#000000",
+                "input_border_color": "#000000",
+                "border_width": 1,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "#ffffff",
+                    "input_text_color": "#000000",
+                    "input_border_color": "#000000",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button",
+                    "custom_button_background": "#000000",
+                    "custom_button_text": "#ffffff",
+                    "custom_button_border": "#ffffff"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "text_WndeDa": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Free insured shipping · Ships in 2–3 weeks</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_hP9qcV": {
+              "type": "text",
+              "name": "t:names.product_description",
+              "settings": {
+                "text": "{{ closest.product.description }}",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_XfXcCz": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>The edition</h3><p>One of 1,776 individually numbered bats. Hand-turned rock maple, hand-painted and gloss-sealed in Logansport, Indiana. Created for display, made to last generations.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_GGXWaW": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Specifications</h3><p>Rock maple · 34 in / 32 oz · 1,776 individually numbered · Display and collecting</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_KYVhFh": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Shipping & returns</h3><p>Free insured shipping. Each bat is inspected, numbered, and boxed by hand within 2–3 weeks. Numbered editions are final sale once sealed. If your bat arrives damaged, it will be replaced at no charge.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_7UDeq6",
+            "text_iV3G6N",
+            "divider_MFQxwh",
+            "text_CLztQc",
+            "variant_picker_MLnYpK",
+            "buy_buttons_RhjQCr",
+            "text_WndeDa",
+            "text_hP9qcV",
+            "text_XfXcCz",
+            "text_GGXWaW",
+            "text_KYVhFh"
+          ]
+        }
+      },
+      "name": "Collab purchase",
+      "settings": {
+        "product": "titan-american-legion-250th-anniversary-bat",
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 16,
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "show_floating_bar": true,
+        "floating_title": "Titan × American Legion 250th Anniversary Bat",
+        "floating_background": "#ffffff",
+        "floating_text": "#222222",
+        "use_default_media": true,
+        "fallback_0_alt": "Red and blue American Legion anniversary bats with the commemorative coin",
+        "fallback_1_alt": "Blue handle anniversary bat",
+        "fallback_2_alt": "American Legion barrel engraving and hand-painted stars",
+        "fallback_3_alt": "Anniversary collector’s presentation box",
+        "fallback_4_alt": "America 250 commemorative coin",
+        "background_color": "#0a0a0a",
+        "text_color": "#ffffff",
+        "highlight": "#a9a39a",
+        "shell_width": 1464,
+        "heading_size": 48,
+        "heading_size_mobile": 40,
+        "spacing_scale": 100,
+        "use_theme_fonts": false,
+        "heading_font_url": "",
+        "body_font_url": ""
+      }
+    },
+    "titan_product_recommendations_M6ij7m": {
+      "type": "titan-product-recommendations",
+      "blocks": {
+        "text_wjWiLb": {
+          "type": "text",
+          "name": "t:names.header",
+          "settings": {
+            "text": "<h2>Related products</h2>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h3",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "background_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_J4YEd8": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_REHVPx": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "paragraph",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_jHQLem": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_J4YEd8",
+            "product_title_REHVPx",
+            "price_jHQLem"
+          ]
+        }
+      },
+      "block_order": [
+        "text_wjWiLb"
+      ],
+      "name": "Titan picked products",
+      "settings": {
+        "products": [
+          "commander-series",
+          "united-we-dream"
+        ],
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "gap": 28,
+        "background_color": "",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collab_inventory_kTpHnc",
+    "collab_hero_eNfEBL",
+    "collab_statement_QVhPKh",
+    "collab_story_Wmnc6k",
+    "collab_film_E79rGR",
+    "collab_collector_4BeBir",
+    "collab_details_WjVgfN",
+    "collab_editions_3tV3Qp",
+    "collab_purchase_heading_AgmxpK",
+    "collab_purchase_FUjcxY",
+    "titan_product_recommendations_M6ij7m"
+  ]
+}

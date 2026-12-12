@@ -1,0 +1,271 @@
+{%- comment -%}
+  ============================================================
+  TITAN BAT COMPANY — Build steps strip
+  Standalone Shopify 2.0 section. Scoped to #shopify-section-{{ section.id }}
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign line_a = s.line_opacity | divided_by: 100.0
+  assign line = s.line_color | color_modify: 'alpha', line_a
+-%}
+
+{%- if s.load_google_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<style>
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+
+  #shopify-section-{{ section.id }}{
+    --tb-bg:     {{ s.bg_color }};
+    --tb-fg:     {{ s.text_color }};
+    --tb-red:    {{ s.accent }};
+    --tb-line:   {{ line }};
+    --tb-muted:  {{ s.body_color }};
+    --tb-shell:  {{ s.shell_width }}px;
+    --tb-gutter: 40px;
+    --tb-s1: 8px; --tb-s2: 16px; --tb-s3: 24px; --tb-s4: 32px;
+    --tb-ease:     cubic-bezier(.22,.75,.24,1);
+    --tb-ease-out: cubic-bezier(.16,1,.3,1);
+    --tb-font-head: {% if s.load_google_fonts %}"Oswald", {% endif %}{{ s.heading_font.family }}, {{ s.heading_font.fallback_families }}, "Arial Narrow", sans-serif;
+    --tb-font-body: {% if s.load_google_fonts %}"Manrope", {% endif %}{{ s.body_font.family }}, {{ s.body_font.fallback_families }}, system-ui, "Helvetica Neue", Arial, sans-serif;
+
+    display: block;
+    background: var(--tb-bg);
+    color: var(--tb-fg);
+    font-family: var(--tb-font-body);
+    font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  #shopify-section-{{ section.id }} *,
+  #shopify-section-{{ section.id }} *::before,
+  #shopify-section-{{ section.id }} *::after{ box-sizing: border-box; }
+  #shopify-section-{{ section.id }} svg{ max-width: 100%; display: block; }
+  #shopify-section-{{ section.id }} :focus-visible{ outline: 2px solid var(--tb-red); outline-offset: 3px; }
+
+  /* overflow:clip (not hidden) — hidden would create a scroll container */
+  #shopify-section-{{ section.id }} .tb-sec{
+    position: relative; overflow: hidden; overflow: clip;
+    padding-block: clamp({{ s.pad_min }}px, 5vw, {{ s.pad_max }}px);
+  }
+  #shopify-section-{{ section.id }} .tb-shell{
+    position: relative; z-index: 2;
+    width: min(100% - var(--tb-gutter), var(--tb-shell)); margin-inline: auto;
+  }
+
+  /* halftone dot field */
+  #shopify-section-{{ section.id }} .tb-art{
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image: radial-gradient({{ s.art_color | color_modify: 'alpha', 0.22 }} 1.1px, transparent 1.2px);
+    background-size: 14px 14px;
+    -webkit-mask-image: radial-gradient(42% 52% at 5% 90%, #000, transparent 72%);
+            mask-image: radial-gradient(42% 52% at 5% 90%, #000, transparent 72%);
+    opacity: {{ s.art_opacity | divided_by: 100.0 }};
+  }
+
+  #shopify-section-{{ section.id }} .tb-feats{
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat({{ s.columns }}, 1fr); gap: var(--tb-s3);
+  }
+  #shopify-section-{{ section.id }} .tb-feats li{
+    display: grid; gap: 10px; align-content: start;
+    padding-left: var(--tb-s3); border-left: 1px solid var(--tb-line);
+  }
+  #shopify-section-{{ section.id }} .tb-feats__ico{
+    width: 60px; height: 60px; display: grid; place-items: center; margin-bottom: 6px;
+    border: 1px solid var(--tb-line);
+    transition: background .4s var(--tb-ease), border-color .4s var(--tb-ease), transform .4s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-feats__ico svg{
+    width: 32px; height: 32px; fill: none; stroke: var(--tb-red);
+    stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    transition: stroke .4s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-feats li:hover .tb-feats__ico{
+    background: var(--tb-red); border-color: var(--tb-red); transform: translateY(-3px);
+  }
+  #shopify-section-{{ section.id }} .tb-feats li:hover .tb-feats__ico svg{ stroke: #fff; }
+  #shopify-section-{{ section.id }} .tb-feats b{
+    font-family: var(--tb-font-head); font-size: clamp({{ s.title_min }}px, 1.6vw, {{ s.title_max }}px);
+    letter-spacing: .04em; text-transform: uppercase; font-weight: 500;
+  }
+  #shopify-section-{{ section.id }} .tb-feats p{
+    margin: 0; font-size: 13.5px; color: var(--tb-muted); max-width: 34ch;
+  }
+
+  /* ---------- scroll reveal ---------- */
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal]{
+    opacity: 0; transform: translateY(46px);
+    transition: opacity .9s var(--tb-ease-out), transform .9s var(--tb-ease-out);
+    transition-delay: var(--tb-d, 0s); will-change: transform, opacity;
+  }
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal].is-in{ opacity: 1; transform: none; }
+
+  @media (max-width: {{ s.tablet_breakpoint }}px){
+    #shopify-section-{{ section.id }} .tb-feats{ grid-template-columns: repeat({{ s.columns_tablet }}, 1fr); row-gap: var(--tb-s4); }
+  }
+  @media (max-width: {{ s.mobile_breakpoint }}px){
+    #shopify-section-{{ section.id }} .tb-feats{ grid-template-columns: repeat({{ s.columns_mobile }}, 1fr); }
+    #shopify-section-{{ section.id }} .tb-feats b{ font-size: {{ s.title_min }}px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }}.is-js [data-tb-reveal]{ opacity: 1 !important; transform: none !important; transition: none; }
+    #shopify-section-{{ section.id }} .tb-feats__ico{ transition: none; }
+  }
+</style>
+
+<div class="tb-sec titan-side-mesh-host">
+  {% render 'titan-side-mesh', content_width: s.shell_width %}
+  {%- if s.show_art -%}<div class="tb-art" aria-hidden="true"></div>{%- endif -%}
+
+  <div class="tb-shell">
+    {%- if section.blocks.size > 0 -%}
+      <ul class="tb-feats" {% if s.aria_label != blank %}aria-label="{{ s.aria_label | escape }}"{% endif %}>
+        {%- for block in section.blocks -%}
+          {%- assign delay = forloop.index0 | times: s.stagger | divided_by: 1000.0 -%}
+          <li data-tb-reveal style="--tb-d: {{ delay }}s" {{ block.shopify_attributes }}>
+            <span class="tb-feats__ico" aria-hidden="true">
+              {%- case block.settings.icon -%}
+                {%- when 'billet' -%}
+                  <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M9 20c3-1.5 5-4 7-8M13 23c3.5-2 6-5.5 8-10"/></svg>
+                {%- when 'lathe' -%}
+                  <svg viewBox="0 0 32 32"><path d="M5 24 24 5M22 5h5v5"/><path d="M8 27h18"/></svg>
+                {%- when 'scale' -%}
+                  <svg viewBox="0 0 32 32"><path d="M16 6v20M8 12h16M11 12l-4 8h8zM21 12l-4 8h8z"/></svg>
+                {%- when 'engrave' -%}
+                  <svg viewBox="0 0 32 32"><path d="M6 22 20 8l4 4L10 26H6z"/><path d="M18 10l4 4"/></svg>
+                {%- when 'shield' -%}
+                  <svg viewBox="0 0 32 32"><path d="M16 4l10 4v8c0 6-4 10-10 12-6-2-10-6-10-12V8z"/><path d="M12 16l3 3 5-6"/></svg>
+                {%- when 'ship' -%}
+                  <svg viewBox="0 0 32 32"><path d="M3 20V10h14v10zM17 13h6l4 4v3h-10z"/><circle cx="9" cy="24" r="2.4"/><circle cx="22" cy="24" r="2.4"/></svg>
+                {%- when 'star' -%}
+                  <svg viewBox="0 0 32 32"><path d="M16 4l3.6 7.6 8.4 1.1-6.1 5.8 1.5 8.3L16 22.9 8.6 26.8l1.5-8.3L4 12.7l8.4-1.1z"/></svg>
+                {%- when 'tools' -%}
+                  <svg viewBox="0 0 32 32"><path d="M21 5a6 6 0 0 0-5.6 8.2L5 23.6 8.4 27l10.4-10.4A6 6 0 1 0 21 5z"/></svg>
+              {%- endcase -%}
+            </span>
+            {%- if block.settings.title != blank -%}<b>{{ block.settings.title | escape }}</b>{%- endif -%}
+            {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (function(){
+    var section = document.querySelector('#shopify-section-{{ section.id }}');
+    if(!section) return;
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.classList.add('is-js');
+
+    var revealables = section.querySelectorAll('[data-tb-reveal]');
+
+    if(!('IntersectionObserver' in window) || reduced){
+      [].forEach.call(revealables, function(el){ el.classList.add('is-in'); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+    [].forEach.call(revealables, function(el){ io.observe(el); });
+
+    document.addEventListener('shopify:section:unload', function(e){
+      if(e.detail && e.detail.sectionId === '{{ section.id }}') io.disconnect();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Build steps strip",
+  "tag": "section",
+  "class": "tb-section-feats",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "text", "id": "aria_label", "label": "Accessible list label", "default": "How a Titan bat is built" },
+    { "type": "range", "id": "columns", "label": "Columns — desktop", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns_tablet", "label": "Columns — tablet", "min": 1, "max": 4, "step": 1, "default": 2 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns — mobile", "min": 1, "max": 3, "step": 1, "default": 1 },
+    { "type": "range", "id": "shell_width", "label": "Content max width", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1280 },
+    { "type": "range", "id": "pad_min", "label": "Vertical padding min", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "pad_max", "label": "Vertical padding max", "min": 32, "max": 200, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "tablet_breakpoint", "label": "Tablet layout below", "min": 768, "max": 1280, "step": 16, "unit": "px", "default": 1024 },
+    { "type": "range", "id": "mobile_breakpoint", "label": "Mobile layout below", "min": 480, "max": 896, "step": 16, "unit": "px", "default": 640 },
+
+    { "type": "header", "content": "Type" },
+    { "type": "font_picker", "id": "heading_font", "label": "Display font", "default": "assistant_n4" },
+    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
+    { "type": "checkbox", "id": "load_google_fonts", "label": "Load Oswald + Manrope from Google Fonts", "default": true },
+    { "type": "range", "id": "title_min", "label": "Item title min", "min": 12, "max": 30, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "title_max", "label": "Item title max", "min": 14, "max": 40, "step": 1, "unit": "px", "default": 19 },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#0a0a0a" },
+    { "type": "color", "id": "text_color", "label": "Title text", "default": "#ffffff" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#9c9c9c" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#e2231a" },
+    { "type": "color", "id": "line_color", "label": "Hairline", "default": "#ffffff" },
+    { "type": "range", "id": "line_opacity", "label": "Hairline opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 14 },
+
+    { "type": "header", "content": "Background art" },
+    { "type": "checkbox", "id": "show_art", "label": "Show halftone dots", "default": true },
+    { "type": "color", "id": "art_color", "label": "Dot color", "default": "#ffffff" },
+    { "type": "range", "id": "art_opacity", "label": "Dot field opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 55 },
+
+    { "type": "header", "content": "Motion" },
+    { "type": "range", "id": "stagger", "label": "Reveal stagger", "min": 0, "max": 300, "step": 10, "unit": "ms", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "billet",
+          "options": [
+            { "value": "billet", "label": "Billet / grain" },
+            { "value": "lathe", "label": "Lathe / turning" },
+            { "value": "scale", "label": "Scale / balance" },
+            { "value": "engrave", "label": "Engraving" },
+            { "value": "shield", "label": "Shield / warranty" },
+            { "value": "ship", "label": "Shipping" },
+            { "value": "star", "label": "Star" },
+            { "value": "tools", "label": "Tools" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Hand-picked billets" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Straight grain, chosen by density — not pulled off a pallet." }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Build steps strip",
+      "blocks": [
+        { "type": "step", "settings": { "icon": "billet", "title": "Hand-picked billets", "text": "Straight grain, chosen by density — not pulled off a pallet." } },
+        { "type": "step", "settings": { "icon": "lathe", "title": "Turned to your profile", "text": "Barrel, taper and knob cut to your model or your cloned gamer." } },
+        { "type": "step", "settings": { "icon": "scale", "title": "Weighed and balanced", "text": "Swing-checked so the drop you order is the drop you feel." } },
+        { "type": "step", "settings": { "icon": "engrave", "title": "Engraved in-house", "text": "Logos, names and dates finished on-site before it ships." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

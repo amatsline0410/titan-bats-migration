@@ -1,0 +1,32 @@
+{% doc %}
+  Identifies the scheduling provider beside a SimplyBook booking action.
+  Other destinations render no note. Shopify owns any leave-store confirmation.
+
+  @param {string} url - Booking or membership link to identify.
+
+  @example
+  {% render 'simplybook-note', url: section.settings.booking_url %}
+{% enddoc %}
+{% liquid
+  assign host = url | split: '//' | last | split: '/' | first | downcase
+  assign host_suffix = host | slice: -14, 14
+%}
+{% if host == 'simplybook.me' or host_suffix == '.simplybook.me' %}
+  <p class="simplybook-note"><span>SimplyBook.me</span><span>{{ 'accessibility.new_window' | t }}</span></p>
+{% endif %}
+
+{% stylesheet %}
+  .simplybook-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 11.2px;
+    max-inline-size: 44ch;
+    margin: 11.2px 0 0;
+    color: var(--color-foreground-muted);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .simplybook-note > :first-child { color: var(--color-foreground); }
+{% endstylesheet %}

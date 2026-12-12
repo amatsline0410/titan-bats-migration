@@ -1,0 +1,515 @@
+{% comment %}
+  Section contract: editable team profiles sourced from https://titanbats.com/the-team/.
+  Original portraits are bundled theme assets; image-picker selections take priority.
+  @example
+  Add "Titan team" to a page template for the four original profiles, then edit its blocks.
+{% endcomment %}
+
+{% liquid
+  assign s = section.settings
+  assign color_id = 'titan-team-' | append: section.id
+%}
+
+{% render 'contrast-override',
+  background_color: s.background,
+  text_color: s.text,
+  section_id: color_id,
+  preset: 'content'
+%}
+
+{% style %}
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  #shopify-section-{{ section.id }} .titan-team {
+    --tt-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --tt-heading-weight: {{ s.heading_font.weight }};
+    --tt-heading-style: {{ s.heading_font.style }};
+    --tt-body-font: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --tt-body-weight: {{ s.body_font.weight }};
+    --tt-body-style: {{ s.body_font.style }};
+    --tt-accent: {{ s.accent }};
+    --tt-width: {{ s.content_width }}px;
+    --tt-padding: {{ s.padding | times: 11.2 }}px;
+  }
+{% endstyle %}
+
+<div class="titan-team titan-side-mesh-host color-custom-{{ color_id }}{% if s.alternate %} titan-team--alternate{% endif %}">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+  <div class="titan-team__shell">
+    {% if s.heading != blank or s.heading_muted != blank or s.eyebrow != blank or s.intro != blank %}
+      {% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, note_html: s.intro, heading_tag: s.heading_tag %}
+    {% endif %}
+
+    <div class="titan-team__profiles">
+      {% for block in section.blocks %}
+        {% liquid
+          assign member = block.settings
+          assign portrait_asset = ''
+          assign portrait_width = 800
+          assign portrait_height = 800
+          assign portrait_placeholder = false
+          case member.original_portrait
+            when 'todd-stephens'
+              assign portrait_asset = 'titan-team-todd-stephens-800.webp'
+              assign portrait_height = 585
+            when 'trampas-young'
+              assign portrait_asset = 'titan-team-trampas-young-800.webp'
+              assign portrait_width = 393
+              assign portrait_height = 417
+            when 'phil-williams'
+              assign portrait_asset = 'titan-team-phil-williams-800.webp'
+              assign portrait_height = 1067
+            when 'sherard-clinkscales'
+              assign portrait_asset = 'titan-team-sherard-clinkscales-800.webp'
+              assign portrait_width = 512
+              assign portrait_height = 682
+            when 'placeholder'
+              assign portrait_placeholder = true
+          endcase
+          assign portrait_alt = member.image_alt | default: member.name
+          assign image_loading = 'lazy'
+          if section.index == 1 and forloop.first
+            assign image_loading = 'eager'
+          endif
+          assign has_portrait = false
+          if member.portrait != blank or portrait_asset != blank or portrait_placeholder
+            assign has_portrait = true
+          endif
+          assign row_parity = forloop.index0 | modulo: 2
+        %}
+        <article
+          class="titan-team__profile{% unless has_portrait %} titan-team__profile--text-only{% endunless %}{% if row_parity == 1 %} titan-team__profile--reverse{% endif %}"
+          {% if member.name != blank %}aria-labelledby="TeamMember-{{ section.id }}-{{ block.id }}"{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          {% if has_portrait %}
+            <div class="titan-team__portrait">
+              {% if member.portrait != blank %}
+                {{ member.portrait | image_url: width: 1200 | image_tag:
+                  widths: '320, 480, 640, 800, 1000, 1200',
+                  sizes: '(min-width: 1440px) 480px, (min-width: 750px) 40vw, 90vw',
+                  loading: image_loading,
+                  alt: portrait_alt,
+                  class: 'titan-team__image'
+                }}
+              {% elsif portrait_placeholder %}
+                {{ 'image' | placeholder_svg_tag: 'titan-team__image titan-team__image--placeholder' }}
+              {% else %}
+                <img
+                  class="titan-team__image"
+                  src="{{ portrait_asset | asset_url }}"
+                  width="{{ portrait_width }}"
+                  height="{{ portrait_height }}"
+                  alt="{{ portrait_alt | escape }}"
+                  loading="{{ image_loading }}"
+                  decoding="async"
+                >
+              {% endif %}
+            </div>
+          {% endif %}
+          <div class="titan-team__copy">
+            {% if member.name != blank %}
+              {% if s.heading_tag == 'h1' %}
+                <h2 class="titan-team__name" id="TeamMember-{{ section.id }}-{{ block.id }}">{{ member.name | escape }}</h2>
+              {% else %}
+                <h3 class="titan-team__name" id="TeamMember-{{ section.id }}-{{ block.id }}">{{ member.name | escape }}</h3>
+              {% endif %}
+            {% endif %}
+            {% if member.role != blank %}
+              <p class="titan-team__role">{{ member.role | escape }}</p>
+            {% endif %}
+            {% if member.biography != blank %}
+              <div class="titan-team__bio">{{ member.biography }}</div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .titan-team {
+    --titan-heading-font: var(--tt-heading-font);
+    --titan-heading-weight: var(--tt-heading-weight);
+    --titan-heading-style: var(--tt-heading-style);
+    --titan-heading-accent: var(--tt-accent);
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    --titan-side-mesh-gutter: 44.8px;
+    --tt-unit: 11.2px;
+    padding-block: clamp(0px, 8vw, var(--tt-padding));
+    font-family: var(--tt-body-font);
+    font-style: var(--tt-body-style);
+    font-weight: var(--tt-body-weight);
+    line-height: 1.75;
+    isolation: isolate;
+  }
+
+  .titan-team *,
+  .titan-team *::before,
+  .titan-team *::after {
+    box-sizing: border-box;
+  }
+
+  .titan-team__shell {
+    inline-size: min(calc(100% - var(--tt-unit) * 4), var(--tt-width));
+    margin-inline: auto;
+  }
+
+  .titan-team__name {
+    margin: 0;
+    color: var(--color-foreground);
+    font-family: var(--tt-heading-font);
+    font-style: var(--tt-heading-style);
+    font-weight: var(--tt-heading-weight);
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .titan-team__intro {
+    max-inline-size: 40ch;
+    color: var(--color-foreground-muted);
+    font-size: 16px;
+  }
+
+  .titan-team__intro p,
+  .titan-team__bio p {
+    margin-block: 0 calc(var(--tt-unit) * 2);
+  }
+
+  .titan-team__intro > :last-child,
+  .titan-team__bio > :last-child {
+    margin-block-end: 0;
+  }
+
+  .titan-team__profile {
+    display: grid;
+    gap: calc(var(--tt-unit) * 3);
+    padding-block: calc(var(--tt-unit) * 5);
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15));
+  }
+
+  .titan-team__profile:last-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+
+  .titan-team__portrait {
+    min-inline-size: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--style-border-radius-component);
+    background: rgb(var(--color-foreground-rgb) / var(--opacity-5));
+  }
+
+  .titan-team__image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .titan-team__image--placeholder {
+    fill: rgb(var(--color-foreground-rgb) / var(--opacity-30));
+  }
+
+  .titan-team__copy {
+    min-inline-size: 0;
+    align-self: center;
+    overflow-wrap: anywhere;
+  }
+
+  .titan-team__name {
+    max-inline-size: 18ch;
+    font-size: clamp(33.6px, 4.4vw, 56px);
+    line-height: 1.12;
+  }
+
+  .titan-team__role {
+    margin-block: calc(var(--tt-unit) * 2) 0;
+    padding-inline-start: var(--tt-unit);
+    border-inline-start: 3px solid var(--tt-accent);
+    color: var(--color-foreground);
+    font-size: 14px;
+  }
+
+  .titan-team__bio {
+    max-inline-size: 65ch;
+    margin-block-start: calc(var(--tt-unit) * 3);
+    color: var(--color-foreground-muted);
+    font-size: 15px;
+  }
+
+  .titan-team__intro a,
+  .titan-team__bio a {
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .titan-team :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 750px) {
+    .titan-team { --titan-side-mesh-gutter: 89.6px; }
+    .titan-team__shell {
+      inline-size: min(calc(100% - var(--tt-unit) * 8), var(--tt-width));
+    }
+
+    .titan-team__profile {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      column-gap: clamp(33.6px, 6vw, 89.6px);
+      padding-block: calc(var(--tt-unit) * 7);
+    }
+
+    .titan-team--alternate .titan-team__profile--reverse {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+
+    .titan-team--alternate .titan-team__profile--reverse .titan-team__portrait {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .titan-team--alternate .titan-team__profile--reverse .titan-team__copy {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .titan-team .titan-team__profile--text-only {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_team.name",
+  "tag": "section",
+  "class": "titan-team-section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:titan_team.content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:titan_team.heading",
+      "default": "The team."
+    },
+    {"type": "text", "id": "eyebrow", "label": "t:titan_section_heading.eyebrow", "default": "Meet Titan"},
+    {"type": "text", "id": "heading_muted", "label": "t:titan_section_heading.muted_heading", "info": "t:titan_section_heading.muted_info"},
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_team.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_team.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_team.section_heading"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:titan_team.intro",
+      "default": "<p>A shared love of baseball. A commitment to the people who play it. Meet the people behind Titan Bat Company.</p>"
+    },
+    {
+      "type": "header",
+      "content": "t:titan_team.layout"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_team.content_width",
+      "min": 960,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_team.padding",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "alternate",
+      "label": "t:titan_team.alternate",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:titan_team.colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_team.background",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:titan_team.text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_team.accent",
+      "default": "#e2231a"
+    },
+    {
+      "type": "header",
+      "content": "t:titan_team.typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "t:titan_team.heading_font",
+      "default": "oswald_n6"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "t:titan_team.body_font",
+      "default": "inter_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "member",
+      "name": "t:titan_team.member",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "portrait",
+          "label": "t:titan_team.portrait",
+          "info": "t:titan_team.portrait_info"
+        },
+        {
+          "type": "select",
+          "id": "original_portrait",
+          "label": "t:titan_team.original_portrait",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:titan_team.none"
+            },
+            {
+              "value": "todd-stephens",
+              "label": "t:titan_team.todd"
+            },
+            {
+              "value": "trampas-young",
+              "label": "t:titan_team.trampas"
+            },
+            {
+              "value": "phil-williams",
+              "label": "t:titan_team.phil"
+            },
+            {
+              "value": "sherard-clinkscales",
+              "label": "t:titan_team.sherard"
+            },
+            {
+              "value": "placeholder",
+              "label": "t:titan_team.placeholder"
+            }
+          ],
+          "default": "none",
+          "visible_if": "{{ block.settings.portrait == blank }}"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "t:titan_team.image_alt"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:titan_team.member_name"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "t:titan_team.role"
+        },
+        {
+          "type": "richtext",
+          "id": "biography",
+          "label": "t:titan_team.biography"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:titan_team.name",
+      "blocks": [
+        {
+          "type": "member",
+          "settings": {
+            "name": "Todd Stephens",
+            "role": "Entrepreneur & collegiate player",
+            "original_portrait": "todd-stephens",
+            "biography": "<p>Todd Stephens is a successful entrepreneur with over 23 years of experience in the medical device industry. After playing collegiate baseball at Indiana State University, he started his career with Stryker, a Fortune 500 company, before continuing as an area sales director for start-up spine implant companies. Todd is currently a manager at SurGenTec, where he actively manages the Midwest and East Coast regions.</p><p>Alongside that career, Todd invested in and started the Titan Bat Company, which manufactures baseball bats and recently opened indoor batting cages to the community. </p>\n\n<p>Throughout his career, Todd has remained passionate about sports and dedicated to helping people. He believes that his success is rooted in his commitment to teamwork, collaboration, and innovation. Today, he continues to inspire others through his entrepreneurial ventures.</p>"
+          }
+        },
+        {
+          "type": "member",
+          "settings": {
+            "name": "Trampas Young",
+            "role": "Craftsmanship & community",
+            "original_portrait": "trampas-young",
+            "biography": "<p>Trampas Young began his journey of faith over two decades ago when he accepted Jesus Christ as his Savior at a Christian rock concert. This moment transformed his life, guiding his professional and personal mission. With nearly 30 years of experience as a juvenile correctional professional in Indiana, Trampas has impacted countless lives, mentoring troubled youth and becoming a respected role model known affectionately as &ldquo;Superman.&rdquo;</p>\n\n<p>Beyond his career, Trampas has shared his faith through youth ministry, life groups, and coaching youth sports. His passion for baseball and a conversation with his grandfather inspired him to start crafting wooden bats, which grew into Titan Bats. From its humble beginnings, Titan Bats has become a platform for sharing Trampas&rsquo; faith and providing high-quality bats to players while fostering personal growth both on and off the field.</p>"
+          }
+        },
+        {
+          "type": "member",
+          "settings": {
+            "name": "Phil Williams",
+            "role": "Leadership & team development",
+            "original_portrait": "phil-williams",
+            "biography": "<p>With more than 25 years of performance-based management experience within top firms and public institutions, Phil Williams offers well-honed, proven abilities as the creator, forward-thinker, and driver of initiatives that have consistently delivered outstanding results.</p>\n\n<p>Phil's career has been accelerated based on his ability to deliver solutions, build and coach teams, and create strategies that continually improve and expand company operations amidst rigid challenges. It is through this experience that he has developed exceptional leadership, communication and interpersonal capabilities that allow Phil to lead teams to exceptional results while creating an environment of continual improvement for the client experience.</p>"
+          }
+        },
+        {
+          "type": "member",
+          "settings": {
+            "name": "Sherard Clinkscales",
+            "role": "President, Titan Bats",
+            "original_portrait": "sherard-clinkscales",
+            "biography": "<p>Sherard Clinkscales is a respected sports executive and former professional athlete whose career spans collegiate athletics, Major League Baseball, and entrepreneurial leadership. As President of Titan Bats, he brings a legacy of strategic vision, talent development, and a deep respect for the game&rsquo;s traditions.</p>\n\n<p>A 1992 first-round draft pick of the Kansas City Royals (31st overall), Sherard began his journey in professional baseball with firsthand experience of elite competition. He later served as a scout for the Atlanta Braves and held a front office role with the Tampa Bay Rays, gaining a comprehensive view of player evaluation and organizational strategy. His coaching tenure at Notre Dame further sharpened his leadership skills and commitment to athlete development.</p>\n\n<p>As Athletic Director at Indiana State University, Sherard led initiatives that elevated program standards and fostered a culture of excellence. Today, at Titan Bats, he channels his multifaceted experience into building a brand that honors the spirit of sport and inspires the next generation on and off the field.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

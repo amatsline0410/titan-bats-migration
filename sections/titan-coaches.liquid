@@ -1,0 +1,448 @@
+{% comment %}
+  Section contract: the six coach profiles from titanbats.com/our-coaches/.
+  Original portraits are bundled assets; merchants can replace images and edit
+  condensed career highlights. Booking links open the external scheduling site.
+  @example
+  Add "Titan coaches" to a page template, then edit or reorder its coach blocks.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign color_id = 'titan-coaches-' | append: section.id
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text, section_id: color_id, preset: 'content' %}
+{% style %}
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  #shopify-section-{{ section.id }} .titan-coaches {
+    --titan-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --titan-heading-weight: {{ s.heading_font.weight }};
+    --titan-heading-style: {{ s.heading_font.style }};
+    --titan-heading-accent: {{ s.accent }};
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    --tco-body-font: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --tco-body-weight: {{ s.body_font.weight }};
+    --tco-body-style: {{ s.body_font.style }};
+    --tco-width: {{ s.content_width }}px;
+    --tco-padding: {{ s.padding | times: 11.2 }}px;
+  }
+{% endstyle %}
+
+<div class="titan-coaches titan-side-mesh-host color-custom-{{ color_id }}">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+  <div class="titan-coaches__shell">
+    {% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, heading_tag: s.heading_tag, note_html: s.intro %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="titan-coaches__roster">
+        {% for block in section.blocks %}
+          {% liquid
+            assign coach = block.settings
+            assign portrait_asset = ''
+            assign portrait_width = 560
+            assign portrait_height = 800
+            case coach.original_portrait
+              when 'sydney-lowe'
+                assign portrait_asset = 'titan-coach-sydney-lowe.webp'
+                assign portrait_width = 360
+                assign portrait_height = 640
+              when 'baylee-young'
+                assign portrait_asset = 'titan-coach-baylee-young.webp'
+                assign portrait_height = 780
+              when 'john-curl'
+                assign portrait_asset = 'titan-coach-john-curl.webp'
+                assign portrait_width = 380
+                assign portrait_height = 539
+              when 'cohen-nies'
+                assign portrait_asset = 'titan-coach-cohen-nies.webp'
+                assign portrait_width = 150
+                assign portrait_height = 200
+              when 'zach-white'
+                assign portrait_asset = 'titan-coach-zach-white.webp'
+                assign portrait_height = 1238
+              when 'charlie-nolen'
+                assign portrait_asset = 'titan-coach-charlie-nolen.webp'
+                assign portrait_width = 466
+                assign portrait_height = 640
+            endcase
+            assign has_portrait = false
+            if coach.image != blank or portrait_asset != blank
+              assign has_portrait = true
+            endif
+            assign portrait_alt = coach.image_alt | default: coach.image.alt | default: coach.name
+            assign image_loading = 'lazy'
+            if section.index == 1 and forloop.index <= 2
+              assign image_loading = 'eager'
+            endif
+          %}
+          <article class="titan-coaches__coach{% unless has_portrait %} titan-coaches__coach--text-only{% endunless %}"
+            {% if coach.name != blank %}aria-labelledby="Coach-{{ section.id }}-{{ block.id }}"{% endif %} {{ block.shopify_attributes }}>
+            {% if has_portrait %}
+              <div class="titan-coaches__portrait"{% if coach.original_portrait == 'zach-white' and coach.image == blank %} style="--tco-portrait-y: 25%;"{% endif %}>
+                {% if coach.image != blank %}
+                  {{ coach.image | image_url: width: 640 | image_tag:
+                    widths: '160, 240, 360, 480, 640',
+                    sizes: '(min-width: 550px) 176px, 112px',
+                    loading: image_loading,
+                    alt: portrait_alt,
+                    class: 'titan-coaches__image'
+                  }}
+                {% else %}
+                  <img class="titan-coaches__image" src="{{ portrait_asset | asset_url }}" width="{{ portrait_width }}" height="{{ portrait_height }}" alt="{{ portrait_alt | escape }}" loading="{{ image_loading }}" decoding="async">
+                {% endif %}
+              </div>
+            {% endif %}
+            <div class="titan-coaches__copy">
+              {% if coach.name != blank %}
+                {% if s.heading_tag == 'h1' %}<h2 class="titan-coaches__name" id="Coach-{{ section.id }}-{{ block.id }}">{{ coach.name | escape }}</h2>{% else %}<h3 class="titan-coaches__name" id="Coach-{{ section.id }}-{{ block.id }}">{{ coach.name | escape }}</h3>{% endif %}
+              {% endif %}
+              {% if coach.focus != blank %}<p class="titan-coaches__focus">{{ coach.focus | escape }}</p>{% endif %}
+              {% if coach.biography != blank %}<div class="titan-coaches__bio">{{ coach.biography }}</div>{% endif %}
+              {% if coach.booking_url != blank and coach.booking_label != blank %}
+                <a class="titan-coaches__link" href="{{ coach.booking_url | escape }}"{% if coach.booking_url contains '//titanbats.simplybook.me/' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ coach.booking_label | escape }} <span aria-hidden="true">&nearr;</span></a>
+                {% render 'simplybook-note', url: coach.booking_url %}
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if s.booking_url != blank and s.booking_label != blank %}
+      <div class="titan-coaches__booking">
+        {% if s.booking_heading != blank %}
+          {% if s.heading_tag == 'h1' %}<h2 class="titan-coaches__booking-heading">{{ s.booking_heading | escape }}</h2>{% else %}<h3 class="titan-coaches__booking-heading">{{ s.booking_heading | escape }}</h3>{% endif %}
+        {% endif %}
+        <div>
+          <a class="button titan-coaches__button" href="{{ s.booking_url | escape }}"{% if s.booking_url contains '//titanbats.simplybook.me/' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ s.booking_label | escape }} <span aria-hidden="true">&nearr;</span></a>
+          {% render 'simplybook-note', url: s.booking_url %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .titan-coaches {
+    --titan-side-mesh-gutter: 44.8px;
+    padding-block: clamp(0px, 8vw, var(--tco-padding));
+    font-family: var(--tco-body-font);
+    font-weight: var(--tco-body-weight);
+    font-style: var(--tco-body-style);
+    line-height: 1.65;
+    isolation: isolate;
+  }
+  .titan-coaches *, .titan-coaches *::before, .titan-coaches *::after { box-sizing: border-box; }
+  .titan-coaches__shell { position: relative; z-index: 2; inline-size: min(calc(100% - 44.8px), var(--tco-width)); margin-inline: auto; }
+  .titan-coaches__roster { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22.4px; }
+  .titan-coaches__coach { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 22.4px; align-items: start; min-inline-size: 0; padding-block: 22.4px; border-block-start: 1px solid var(--titan-heading-border); }
+  .titan-coaches__portrait { overflow: hidden; aspect-ratio: 4 / 5; background: rgb(var(--color-foreground-rgb) / var(--opacity-5)); border-radius: var(--style-border-radius-component); }
+  .titan-coaches__image { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center var(--tco-portrait-y, 0%); transition: transform var(--animation-speed) var(--animation-easing); }
+  .titan-coaches__coach:hover .titan-coaches__image { transform: scale(1.025); }
+  .titan-coaches__copy { min-inline-size: 0; }
+  .titan-coaches__name, .titan-coaches__booking-heading { margin: 0; color: var(--color-foreground); font-family: var(--titan-heading-font); font-weight: var(--titan-heading-weight); font-style: var(--titan-heading-style); font-size: clamp(26px, 3vw, 33.6px); line-height: 1.1; letter-spacing: -0.025em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .titan-coaches__focus { margin-block: 11.2px 0; padding-inline-start: 11.2px; border-inline-start: 2px solid var(--titan-heading-accent); color: var(--color-foreground); font-size: 12px; overflow-wrap: anywhere; }
+  .titan-coaches__bio { margin-block-start: 16px; color: var(--color-foreground-muted); font-size: 14px; overflow-wrap: anywhere; }
+  .titan-coaches__bio p { margin-block: 0 11.2px; }
+  .titan-coaches__bio ul { margin-block: 0; padding-inline-start: 18px; }
+  .titan-coaches__bio > :last-child { margin-block-end: 0; }
+  .titan-coaches__bio a, .titan-coaches__link { color: var(--color-foreground); text-decoration: underline; text-underline-offset: 4px; }
+  .titan-coaches__link { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin-block-start: 11.2px; font-size: 13px; max-inline-size: 100%; overflow-wrap: anywhere; }
+  .titan-coaches__booking { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22.4px; margin-block-start: 56px; padding-block: 33.6px; border-block: 1px solid var(--titan-heading-border); }
+  .titan-coaches__button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; max-inline-size: 100%; overflow-wrap: anywhere; text-align: center; }
+  .titan-coaches__button span { transition: transform var(--animation-speed) var(--animation-easing); }
+  .titan-coaches__button:hover span { transform: translateX(4px); }
+  [dir='rtl'] .titan-coaches__button span { transform: scaleX(-1); }
+  [dir='rtl'] .titan-coaches__button:hover span { transform: scaleX(-1) translateX(4px); }
+  .titan-coaches :focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+  .titan-coaches .titan-coaches__coach--text-only { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 549px) {
+    .titan-coaches__coach:not(.titan-coaches__coach--text-only) .titan-coaches__copy { display: contents; }
+    .titan-coaches__coach:not(.titan-coaches__coach--text-only) .titan-coaches__portrait { grid-row: 1 / span 2; }
+    .titan-coaches__coach:not(.titan-coaches__coach--text-only) .titan-coaches__name { grid-column: 2; align-self: end; }
+    .titan-coaches__coach:not(.titan-coaches__coach--text-only) .titan-coaches__focus { grid-column: 2; align-self: start; margin-block: 0; }
+    .titan-coaches__coach:not(.titan-coaches__coach--text-only) :is(.titan-coaches__bio, .titan-coaches__link, .simplybook-note) { grid-column: 1 / -1; margin-block-start: 0; }
+  }
+  @media (min-width: 550px) {
+    .titan-coaches__coach { grid-template-columns: 176px minmax(0, 1fr); gap: 33.6px; padding-block: 33.6px; }
+  }
+  @media (min-width: 750px) {
+    .titan-coaches { --titan-side-mesh-gutter: 89.6px; }
+    .titan-coaches__shell { inline-size: min(calc(100% - 89.6px), var(--tco-width)); }
+  }
+  @media (min-width: 1100px) {
+    .titan-coaches__roster { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44.8px; }
+    .titan-coaches__coach:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .titan-coaches__image, .titan-coaches__button span { transition: none; }
+    .titan-coaches__coach:hover .titan-coaches__image, .titan-coaches__button:hover span { transform: none; }
+    [dir='rtl'] .titan-coaches__button:hover span { transform: scaleX(-1); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_coaches.name",
+  "tag": "section",
+  "class": "section-titan-coaches",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:titan_coaches.eyebrow",
+      "default": "The people in your corner"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:titan_coaches.heading",
+      "default": "Our"
+    },
+    {
+      "type": "text",
+      "id": "heading_muted",
+      "label": "t:titan_coaches.heading_muted",
+      "default": "coaches."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_coaches.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_coaches.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_coaches.section_heading"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:titan_coaches.intro",
+      "default": "<p>Get to know the people behind your next session at Titan Cages.</p>"
+    },
+    {
+      "type": "text",
+      "id": "booking_heading",
+      "label": "t:titan_coaches.booking_heading",
+      "default": "Make your next session count."
+    },
+    {
+      "type": "text",
+      "id": "booking_label",
+      "label": "t:titan_coaches.booking_label",
+      "default": "Book a lesson"
+    },
+    {
+      "type": "url",
+      "id": "booking_url",
+      "label": "t:titan_coaches.booking_url"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_coaches.content_width",
+      "min": 800,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_coaches.padding",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_coaches.background",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:titan_coaches.text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_coaches.accent",
+      "default": "#e2231a"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "t:titan_coaches.heading_font",
+      "default": "oswald_n6"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "t:titan_coaches.body_font",
+      "default": "inter_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "coach",
+      "name": "t:titan_coaches.coach",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:titan_coaches.coach_name"
+        },
+        {
+          "type": "text",
+          "id": "focus",
+          "label": "t:titan_coaches.focus"
+        },
+        {
+          "type": "richtext",
+          "id": "biography",
+          "label": "t:titan_coaches.biography"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:titan_coaches.image"
+        },
+        {
+          "type": "select",
+          "id": "original_portrait",
+          "label": "t:titan_coaches.original_portrait",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:titan_coaches.none"
+            },
+            {
+              "value": "sydney-lowe",
+              "label": "t:titan_coaches.sydney_lowe"
+            },
+            {
+              "value": "baylee-young",
+              "label": "t:titan_coaches.baylee_young"
+            },
+            {
+              "value": "john-curl",
+              "label": "t:titan_coaches.john_curl"
+            },
+            {
+              "value": "cohen-nies",
+              "label": "t:titan_coaches.cohen_nies"
+            },
+            {
+              "value": "zach-white",
+              "label": "t:titan_coaches.zach_white"
+            },
+            {
+              "value": "charlie-nolen",
+              "label": "t:titan_coaches.charlie_nolen"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "t:titan_coaches.image_alt"
+        },
+        {
+          "type": "text",
+          "id": "booking_label",
+          "label": "t:titan_coaches.booking_label",
+          "default": "Book a session"
+        },
+        {
+          "type": "url",
+          "id": "booking_url",
+          "label": "t:titan_coaches.coach_booking_url"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:titan_coaches.name",
+      "settings": {
+        "booking_url": "https://titanbats.simplybook.me/v2/#book"
+      },
+      "blocks": [
+        {
+          "type": "coach",
+          "settings": {
+            "name": "Sydney Lowe",
+            "focus": "Hitting, fielding & pitching",
+            "biography": "<p>Brownsburg (2017) and Indiana Wesleyan. Four varsity softball letters, 2.0 ERA, and MVP honors in two of four years.</p>",
+            "original_portrait": "sydney-lowe",
+            "image_alt": "Sydney Lowe"
+          }
+        },
+        {
+          "type": "coach",
+          "settings": {
+            "name": "Baylee Young",
+            "focus": "Pitcher / first base",
+            "biography": "<p>Logansport (2017) and Goshen College. All-State and All-Conference recognition; 1.6 senior-year ERA and 2015 Notre Dame Great Lakes tournament MVP.</p>",
+            "original_portrait": "baylee-young",
+            "image_alt": "Baylee Young"
+          }
+        },
+        {
+          "type": "coach",
+          "settings": {
+            "name": "John Curl",
+            "focus": "Outfield / first base",
+            "biography": "<p>1991 Logansport state champion; 1995 Texas A&amp;M All-American and College World Series player. Toronto's 12th-round draft pick; seven professional seasons.</p>",
+            "original_portrait": "john-curl",
+            "image_alt": "John Curl"
+          }
+        },
+        {
+          "type": "coach",
+          "settings": {
+            "name": "Cohen Nies",
+            "focus": "Pitching",
+            "biography": "<p>Lewis Cass (2017) and Defiance College. Career strikeout and innings records, top-ten career wins, plus All-HCAC and academic honors.</p>",
+            "original_portrait": "cohen-nies",
+            "image_alt": "Cohen Nies"
+          }
+        },
+        {
+          "type": "coach",
+          "settings": {
+            "name": "Zach White",
+            "focus": "Pitcher / infielder",
+            "biography": "<p>Logansport (2018) and Manchester University. Pitcher and infielder with 137 hits, .318 batting average, academic honors and 2023 First Team All-HCAC.</p>",
+            "original_portrait": "zach-white",
+            "image_alt": "Zach White"
+          }
+        },
+        {
+          "type": "coach",
+          "settings": {
+            "name": "Charlie Nolen",
+            "focus": "Pitching",
+            "biography": "<p>Lewis Cass (2013), Kankakee and Northern Kentucky. 2015 NJCAA national champion and Most Outstanding Pitcher, with state-leading high-school strikeouts.</p>",
+            "original_portrait": "charlie-nolen",
+            "image_alt": "Charlie Nolen"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

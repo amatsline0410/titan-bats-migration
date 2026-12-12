@@ -1,0 +1,275 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "titan_privacy_LpcKf7": {
+      "type": "titan-privacy",
+      "blocks": {
+        "topic_CAEtDy": {
+          "type": "topic",
+          "settings": {
+            "heading": "Policy scope",
+            "body": "<p>Covers Titan's services and affiliates; use indicates agreement, including updates.</p>"
+          }
+        },
+        "topic_r7MKBf": {
+          "type": "topic",
+          "settings": {
+            "heading": "Information collected",
+            "body": "<p>Voluntary details include contact and transaction information. Automatic collection concerns non-personal browsing and equipment data.</p>"
+          }
+        },
+        "topic_nVa8Ah": {
+          "type": "topic",
+          "settings": {
+            "heading": "Cookies",
+            "body": "<p>Browser cookie controls may affect access to parts of the site.</p>"
+          }
+        },
+        "topic_WdRHXc": {
+          "type": "topic",
+          "settings": {
+            "heading": "Use and legal bases",
+            "body": "<p>Data supports services, account notices, contracts and legal obligations. EU processing requires a GDPR basis.</p>"
+          }
+        },
+        "topic_byUtMh": {
+          "type": "topic",
+          "settings": {
+            "heading": "Sharing",
+            "body": "<p>Aggregates may be shared; disclosures include staff, providers, successors, legal duties, safety and consent.</p>"
+          }
+        },
+        "topic_kAwqhy": {
+          "type": "topic",
+          "settings": {
+            "heading": "Security and storage",
+            "body": "<p>Data may be stored internationally. Safeguards do not guarantee secure transmission.</p>"
+          }
+        },
+        "topic_zweQb7": {
+          "type": "topic",
+          "settings": {
+            "heading": "Retention",
+            "body": "<p>Data is retained for its purpose or legal needs, then anonymized, deleted or isolated.</p>"
+          }
+        },
+        "topic_8TABYq": {
+          "type": "topic",
+          "settings": {
+            "heading": "Access and corrections",
+            "body": "<p>Request access, correction or deletion at <a href=\"mailto:swing30@gmail.com\">swing30@gmail.com</a>. Corrections may be refused for legal or accuracy reasons.</p>"
+          }
+        },
+        "topic_GYfhJr": {
+          "type": "topic",
+          "settings": {
+            "heading": "Other websites",
+            "body": "<p>Third-party sites follow their own privacy statements.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "topic_CAEtDy",
+        "topic_r7MKBf",
+        "topic_nVa8Ah",
+        "topic_WdRHXc",
+        "topic_byUtMh",
+        "topic_kAwqhy",
+        "topic_zweQb7",
+        "topic_8TABYq",
+        "topic_GYfhJr"
+      ],
+      "name": "Titan privacy policy",
+      "settings": {
+        "eyebrow": "The details",
+        "heading": "Privacy",
+        "heading_muted": "policy.",
+        "heading_tag": "h1",
+        "intro": "<p>Information about data collection, use and privacy requests.</p>",
+        "content_source": "store_policy",
+        "overview_note": "<p>A summary of how Titan collects and uses personal information.</p>",
+        "source_revision": "02/16/2021",
+        "source_label": "Read the complete source policy",
+        "source_url": "https://titanbats.com/privacy-policy/",
+        "contact_heading": "Contact Titan Bats Inc.",
+        "contact_email": "Todd@titanbats.com",
+        "contact_label": "Contact us",
+        "contact_url": "shopify://pages/contact",
+        "content_width": 1280,
+        "padding": 8,
+        "background": "#0a0a0a",
+        "text": "#ffffff",
+        "accent": "#e2231a",
+        "heading_font": "oswald_n6",
+        "body_font": "inter_n4"
+      }
+    },
+    "titan_privacy_mKyG44": {
+      "type": "titan-privacy",
+      "blocks": {
+        "topic_E4iCze": {
+          "type": "topic",
+          "settings": {
+            "heading": "Policy scope",
+            "body": "<p>Covers Titan's services and affiliates; use indicates agreement, including updates.</p>"
+          }
+        },
+        "topic_3wMLKa": {
+          "type": "topic",
+          "settings": {
+            "heading": "Information collected",
+            "body": "<p>Voluntary details include contact and transaction information. Automatic collection concerns non-personal browsing and equipment data.</p>"
+          }
+        },
+        "topic_hpqCTi": {
+          "type": "topic",
+          "settings": {
+            "heading": "Cookies",
+            "body": "<p>Browser cookie controls may affect access to parts of the site.</p>"
+          }
+        },
+        "topic_cfMJ6b": {
+          "type": "topic",
+          "settings": {
+            "heading": "Use and legal bases",
+            "body": "<p>Data supports services, account notices, contracts and legal obligations. EU processing requires a GDPR basis.</p>"
+          }
+        },
+        "topic_KCH7TG": {
+          "type": "topic",
+          "settings": {
+            "heading": "Sharing",
+            "body": "<p>Aggregates may be shared; disclosures include staff, providers, successors, legal duties, safety and consent.</p>"
+          }
+        },
+        "topic_fqRgFq": {
+          "type": "topic",
+          "settings": {
+            "heading": "Security and storage",
+            "body": "<p>Data may be stored internationally. Safeguards do not guarantee secure transmission.</p>"
+          }
+        },
+        "topic_DKdfqd": {
+          "type": "topic",
+          "settings": {
+            "heading": "Retention",
+            "body": "<p>Data is retained for its purpose or legal needs, then anonymized, deleted or isolated.</p>"
+          }
+        },
+        "topic_tbqzmE": {
+          "type": "topic",
+          "settings": {
+            "heading": "Access and corrections",
+            "body": "<p>Request access, correction or deletion at <a href=\"mailto:swing30@gmail.com\">swing30@gmail.com</a>. Corrections may be refused for legal or accuracy reasons.</p>"
+          }
+        },
+        "topic_MT9FVq": {
+          "type": "topic",
+          "settings": {
+            "heading": "Other websites",
+            "body": "<p>Third-party sites follow their own privacy statements.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "topic_E4iCze",
+        "topic_3wMLKa",
+        "topic_hpqCTi",
+        "topic_cfMJ6b",
+        "topic_KCH7TG",
+        "topic_fqRgFq",
+        "topic_DKdfqd",
+        "topic_tbqzmE",
+        "topic_MT9FVq"
+      ],
+      "disabled": true,
+      "name": "t:titan_privacy.name",
+      "settings": {
+        "eyebrow": "The details",
+        "heading": "Privacy",
+        "heading_muted": "policy.",
+        "heading_tag": "h1",
+        "intro": "<p>Information about data collection, use and privacy requests.</p>",
+        "content_source": "store_policy",
+        "overview_note": "<p>This is a brief overview of the source privacy policy. Read the complete policy for all provisions.</p>",
+        "source_revision": "02/16/2021",
+        "source_label": "Read the complete source policy",
+        "source_url": "https://titanbats.com/privacy-policy/",
+        "contact_heading": "Privacy questions?",
+        "contact_email": "Todd@titanbats.com",
+        "contact_label": "Contact us",
+        "contact_url": "/pages/contact-us",
+        "content_width": 1280,
+        "padding": 8,
+        "background": "#0a0a0a",
+        "text": "#ffffff",
+        "accent": "#e2231a",
+        "heading_font": "oswald_n6",
+        "body_font": "inter_n4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "titan_privacy_LpcKf7",
+    "titan_privacy_mKyG44"
+  ]
+}

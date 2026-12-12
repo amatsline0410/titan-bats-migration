@@ -1,0 +1,250 @@
+{% comment %}
+  Section contract: editable collab brand story from mockup-collab.
+  Owns its markup, scoped styles, settings, and optional behavior.
+  @example
+  Add "Collab brand story" in the theme editor or use product.brand-collaboration.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign color_id = 'collab-' | append: section.id
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text_color, section_id: color_id, preset: 'content' %}
+{% style %}
+  {% unless s.use_theme_fonts %}
+    {% if s.heading_font_url != blank %}
+      @font-face { font-family: 'CollabHeading-{{ section.id }}'; src: url({{ s.heading_font_url | json }}); font-weight: 100 900; font-display: swap; }
+    {% else %}
+      @font-face { font-family: 'CollabHeading-{{ section.id }}'; src: url({{ 'collab-font-7.ttf' | asset_url | json }}) format('truetype'); font-weight: 600; font-display: swap; }
+    {% endif %}
+    {% if s.body_font_url != blank %}
+      @font-face { font-family: 'CollabBody-{{ section.id }}'; src: url({{ s.body_font_url | json }}); font-weight: 100 900; font-display: swap; }
+    {% else %}
+      {% for weight in (0..4) %}
+        {% assign body_file = 'collab-font-' | append: weight | append: '.ttf' %}
+        @font-face { font-family: 'CollabBody-{{ section.id }}'; src: url({{ body_file | asset_url | json }}) format('truetype'); font-weight: {{ weight | plus: 4 | times: 100 }}; font-display: swap; }
+      {% endfor %}
+    {% endif %}
+    #shopify-section-{{ section.id }} .tc-root { --tc-heading-font: 'CollabHeading-{{ section.id }}', var(--font-heading--family); --tc-body-font: 'CollabBody-{{ section.id }}', var(--font-body--family); }
+  {% endunless %}
+{% endstyle %}
+<div class="tc-story tc-root titan-side-mesh-host color-custom-{{ color_id }}" style="--tc-width: {{ s.content_width }}px; --tc-highlight: {{ s.highlight }}; --tc-heading-size: {{ s.heading_size }}px; --tc-heading-mobile: {{ s.heading_size_mobile }}px; --tc-space: {{ s.spacing_scale | divided_by: 100.0 }};">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+<section {% if s.heading != blank or s.heading_accent != blank %}aria-labelledby="brand-story-title-{{ section.id }}"{% endif %} class="brand-story aplus-module">
+<div class="brand-story-copy">{% if s.eyebrow != blank %}<p class="overline">{{ s.eyebrow | escape | newline_to_br }}</p>{% endif %}{% if s.heading != blank or s.heading_accent != blank %}<h2 id="brand-story-title-{{ section.id }}">{{ s.heading | escape | newline_to_br }}{% if s.heading_accent != blank %}<br><span>{{ s.heading_accent | escape | newline_to_br }}</span>{% endif %}</h2>{% endif %}{% if s.copy_1 != blank %}<p>{{ s.copy_1 | escape | newline_to_br }}</p>{% endif %}{% if s.copy_2 != blank %}<p>{{ s.copy_2 | escape | newline_to_br }}</p>{% endif %}<div class="brand-signature">{% if s.signature_1 != blank %}<span>{{ s.signature_1 | escape | newline_to_br }}</span>{% endif %}{% if s.signature_2 != blank %}<span>{{ s.signature_2 | escape | newline_to_br }}</span>{% endif %}</div></div>
+<div class="brand-story-media">{% if s.image != blank %}
+  {{ s.image | image_url: width: 2400 | image_tag: class: '', alt: s.image_alt, loading: 'lazy', fetchpriority: 'auto', widths: '360, 640, 960, 1440, 1920, 2400', sizes: '(min-width: 1464px) 732px, (min-width: 768px) 50vw, 100vw' }}
+{% elsif s.use_default_media %}
+  <img class="" src="{{ 'collab-story.webp' | asset_url }}" width="1289" height="1600" alt="{{ s.image_alt | escape }}" loading="lazy" fetchpriority="auto">
+{% endif %}</div>
+</section>
+</div>
+
+{% stylesheet %}
+
+  .tc-story { position: relative; isolation: isolate; inline-size: min(var(--tc-width), 100%); margin-inline: auto; color: var(--color-foreground); background: var(--color-background); font-family: var(--tc-body-font, var(--font-body--family)); font-size: 14px; line-height: 1.65; --tc-type-heading: clamp(var(--tc-heading-mobile), 4.6vw, var(--tc-heading-size)); --ap-cream: var(--tc-highlight); --ap-paper: var(--color-background); --ap-ink: var(--color-foreground); --ap-hairline: rgb(var(--color-foreground-rgb) / var(--opacity-15)); --ap-ease: var(--animation-easing, ease); --font-body: var(--tc-body-font, var(--font-body--family)); --titan-side-mesh-gutter: 44.8px; }
+  .tc-story :where(*, *::before, *::after) { box-sizing: border-box; }
+  .tc-story :where(h1, h2, h3, p) { margin: 0; color: inherit; }
+  .tc-story :where(h1, h2, h3) { font-family: var(--tc-heading-font, var(--font-heading--family)); font-weight: 600; line-height: 1.03; letter-spacing: -.025em; overflow-wrap: anywhere; }
+  .tc-story :where(h1, h2) { font-size: var(--tc-type-heading); }
+  .tc-story :where(h1, h2) span { color: var(--tc-highlight); }
+  .tc-story :where(p, span, a, summary, button) { overflow-wrap: anywhere; }
+  .tc-story :where(img, video) { display: block; max-inline-size: 100%; }
+  .tc-story :where(button, select) { font-family: inherit; cursor: pointer; }
+  .tc-story :where(button, a, summary, select):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .tc-story .overline { font-family: inherit; font-size: 10px; line-height: 1.7; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+  .tc-story .aplus-module { position: relative; background-color: var(--color-background); color: var(--color-foreground); }
+  .tc-story .module-heading { text-align: center; padding: calc(84px * var(--tc-space)) 40px calc(42px * var(--tc-space)); }
+  .tc-story .module-heading .overline { color: var(--tc-highlight); margin-block-end: 22px; }
+  .tc-story .module-heading > p:last-child:not(.overline) { font-size: 13px; margin-block-start: 21px; color: var(--color-foreground-muted); }
+  @media (max-width: 767px) { .tc-story { --tc-type-heading: var(--tc-heading-mobile); } .tc-story .module-heading { padding: calc(57px * var(--tc-space)) 23px calc(30px * var(--tc-space)); } .tc-story .overline { font-size: 8px; letter-spacing: .18em; } }
+  @media (prefers-reduced-motion: reduce) { .tc-story *, .tc-story *::before, .tc-story *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.tc-story .brand-story{display:grid;grid-template-columns:1fr 1fr;background:var(--color-background);color:var(--ap-ink);min-height:690px;}
+.tc-story .brand-story-copy{padding:96px 72px 76px;}
+.tc-story .brand-story-copy .overline{font-size:9px;color:var(--color-foreground-muted);}
+.tc-story .brand-story h2{margin:35px 0 28px;font-size:var(--tc-type-heading);}
+.tc-story .brand-story h2 span{color:var(--color-foreground);}
+.tc-story .brand-story p:not(.overline){color:var(--color-foreground-muted);font-size:14px;line-height:1.9;max-width:440px;margin-top:22px;}
+.tc-story .brand-story p:not(.overline):first-of-type{color:var(--color-foreground-muted);}
+.tc-story .brand-story-media{ border-radius: var(--style-border-radius-component);overflow:hidden;}
+.tc-story .brand-story-media>img{height:100%;width:100%;object-fit:cover;}
+.tc-story .brand-signature{display:flex;gap:23px;border-top:1px solid #27221a28;padding-top:27px;margin-top:38px;font-size:9px;letter-spacing:.16em;font-weight:700;}
+@media(max-width:1100px){.tc-story .brand-story-copy{padding:70px 44px;}
+.tc-story .brand-story{min-height:600px;}
+.tc-story .brand-story h2{font-size:var(--tc-type-heading);}}
+@media(max-width:767px){.tc-story .brand-story{display:flex;flex-direction:column;min-height:0;}
+.tc-story .brand-story-copy{padding:56px 27px;}
+.tc-story .brand-story-copy .overline{font-size:7px;}
+.tc-story .brand-story h2{font-size:var(--tc-type-heading);margin-top:28px;}
+.tc-story .brand-story p:not(.overline){font-size:14px;line-height:1.85;}
+.tc-story .brand-signature{font-size:8px;gap:18px;}
+.tc-story .brand-story-media img{aspect-ratio:1.05;object-position:center 53%;}}
+.tc-story .brand-story-copy { padding-block: calc(96px * var(--tc-space)); }
+    .tc-story .brand-story h2 span { color: var(--tc-highlight); }
+    @media(max-width:767px) { .tc-story .brand-story-copy { padding-block: calc(56px * var(--tc-space)); } }
+  .tc-story :where(h1, h2) { color: var(--color-foreground); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:collab.names.collab_brand_story",
+  "tag": "section",
+  "class": "collab-section collab-section--story",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:collab.settings.eyebrow",
+      "default": "TITAN BAT COMPANY × AMERICAN LEGION"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "t:collab.settings.heading",
+      "default": "SOME THINGS\nDESERVE TO"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_accent",
+      "label": "t:collab.settings.heading_continuation",
+      "default": "BE PASSED DOWN."
+    },
+    {
+      "type": "text",
+      "id": "copy_1",
+      "label": "t:collab.settings.story_paragraph_1",
+      "default": "The game. The stories. The pride in where we come from."
+    },
+    {
+      "type": "text",
+      "id": "copy_2",
+      "label": "t:collab.settings.story_paragraph_2",
+      "default": "We joined the American Legion to mark America’s 250th anniversary with something lasting: a numbered, hand-turned bat that carries a shared legacy into the next generation."
+    },
+    {
+      "type": "text",
+      "id": "signature_1",
+      "label": "t:collab.settings.signature_1",
+      "default": "MADE BY HAND."
+    },
+    {
+      "type": "text",
+      "id": "signature_2",
+      "label": "t:collab.settings.signature_2",
+      "default": "HELD WITH PRIDE."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:collab.settings.story_image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:collab.settings.story_image_description",
+      "default": "The anniversary bat, coin and American flag on a historic map"
+    },
+    {
+      "type": "header",
+      "content": "t:collab.settings.appearance"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:collab.settings.background",
+      "default": "#ece7df"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:collab.settings.text_color",
+      "default": "#171714"
+    },
+    {
+      "type": "color",
+      "id": "highlight",
+      "label": "t:collab.settings.heading_accent",
+      "default": "#796950"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:collab.settings.maximum_content_width",
+      "default": 1464,
+      "min": 960,
+      "max": 1800,
+      "step": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "t:collab.settings.desktop_heading_size",
+      "default": 68,
+      "min": 28,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "t:collab.settings.mobile_heading_size",
+      "default": 48,
+      "min": 24,
+      "max": 64,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing_scale",
+      "label": "t:collab.settings.vertical_spacing_scale",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_default_media",
+      "label": "t:collab.settings.use_bundled_media_when_empty",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:collab.settings.typography"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_theme_fonts",
+      "label": "t:collab.settings.use_native_theme_fonts",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "heading_font_url",
+      "label": "t:collab.settings.heading_font_file_url",
+      "info": "t:collab.info.optional_shopify_files_url_defaults_to_bundled_oswald"
+    },
+    {
+      "type": "url",
+      "id": "body_font_url",
+      "label": "t:collab.settings.body_font_file_url",
+      "info": "t:collab.info.optional_shopify_files_url_defaults_to_bundled_inter"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:collab.names.collab_brand_story"
+    }
+  ]
+}
+{% endschema %}

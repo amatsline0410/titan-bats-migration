@@ -1,0 +1,528 @@
+{% comment %}
+  Section contract: affiliate landing content from titan-bats.goaffpro.com.
+  Native links hand signup, login, program details, and legal pages to GoAffPro.
+  This section does not collect affiliate credentials or submit contact forms.
+  Step blocks and grouped resource links are editable in the theme editor.
+  @example
+  Add "Titan affiliate" to a page template for the original Join / Promote / Earn flow.
+{% endcomment %}
+
+{% liquid
+  assign s = section.settings
+  assign color_id = 'titan-affiliate-' | append: section.id
+  assign button_text = '#ffffff'
+  assign light_contrast = s.accent | color_contrast: '#ffffff'
+  assign dark_contrast = s.accent | color_contrast: '#0a0a0a'
+  if dark_contrast > light_contrast
+    assign button_text = '#0a0a0a'
+  endif
+  assign image_loading = 'lazy'
+  if section.index == 1
+    assign image_loading = 'eager'
+  endif
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text, section_id: color_id, preset: 'content' %}
+
+{% style %}
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  #shopify-section-{{ section.id }} .titan-affiliate {
+    --ta-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --ta-heading-weight: {{ s.heading_font.weight }};
+    --ta-heading-style: {{ s.heading_font.style }};
+    --ta-body-font: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --ta-body-weight: {{ s.body_font.weight }};
+    --ta-body-style: {{ s.body_font.style }};
+    --ta-accent: {{ s.accent }};
+    --ta-button-text: {{ button_text }};
+    --ta-width: {{ s.content_width }}px;
+    --ta-padding: {{ s.padding | times: 11.2 }}px;
+  }
+{% endstyle %}
+
+<div class="titan-affiliate titan-side-mesh-host color-custom-{{ color_id }}">
+  {% render 'titan-side-mesh', content_width: s.content_width, enabled: s.side_mesh %}
+  <div class="titan-affiliate__shell">
+    <div class="titan-affiliate__hero{% if s.image == blank and s.use_original_image == false %} titan-affiliate__hero--text-only{% endif %}">
+      <div class="titan-affiliate__hero-copy">
+        {% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, note_html: s.intro, heading_tag: s.heading_tag %}
+
+        {% capture actions %}
+            {% if s.signup_url != blank and s.signup_label != blank %}<a class="titan-affiliate__button" href="{{ s.signup_url | escape }}">{{ s.signup_label | escape }}</a>{% endif %}
+            {% if s.login_url != blank and s.login_label != blank %}<a class="titan-affiliate__button titan-affiliate__button--secondary" href="{{ s.login_url | escape }}">{{ s.login_label | escape }}</a>{% endif %}
+        {% endcapture %}
+        {% assign actions = actions | strip %}
+        {% if actions != blank %}<div class="titan-affiliate__actions">{{ actions }}</div>{% endif %}
+      </div>
+      {% if s.image != blank or s.use_original_image %}
+        <div class="titan-affiliate__photo">
+          {% if s.image != blank %}
+            {% assign image_alt = s.image_alt | default: s.image.alt %}
+            {{ s.image | image_url: width: 1600 | image_tag:
+              widths: '320, 480, 640, 960, 1280, 1600',
+              sizes: '(min-width: 1440px) 610px, (min-width: 750px) 45vw, 94vw',
+              loading: image_loading,
+              alt: image_alt,
+              class: 'titan-affiliate__image'
+            }}
+          {% else %}
+            <img class="titan-affiliate__image"
+              src="{{ 'titan-affiliate-hero-1280.webp' | asset_url }}"
+              srcset="{{ 'titan-affiliate-hero-640.webp' | asset_url }} 640w, {{ 'titan-affiliate-hero-1280.webp' | asset_url }} 1280w"
+              sizes="(min-width: 1440px) 610px, (min-width: 750px) 45vw, 94vw"
+              width="1280" height="854" alt="{{ s.image_alt | escape }}" loading="{{ image_loading }}" decoding="async">
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% capture steps %}
+      {% for block in section.blocks %}
+        {% if block.type == 'step' %}
+          <div class="titan-affiliate__step" {{ block.shopify_attributes }}>
+            {% if block.settings.heading != blank %}
+              {% if s.heading_tag == 'h1' %}<h2 class="titan-affiliate__step-heading">{{ block.settings.heading | escape }}</h2>{% else %}<h3 class="titan-affiliate__step-heading">{{ block.settings.heading | escape }}</h3>{% endif %}
+            {% endif %}
+            {% if block.settings.body != blank %}<div class="titan-affiliate__body">{{ block.settings.body }}</div>{% endif %}
+            {% if block.settings.url != blank and block.settings.label != blank %}<a class="titan-affiliate__link" href="{{ block.settings.url | escape }}">{{ block.settings.label | escape }}</a>{% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% assign steps = steps | strip %}
+    {% if steps != blank %}<div class="titan-affiliate__steps">{{ steps }}</div>{% endif %}
+
+    {% if s.signup_url != blank and s.signup_label != blank %}
+      <div class="titan-affiliate__join">
+        {% if s.closing_heading != blank %}
+          {% if s.heading_tag == 'h1' %}<h2 class="titan-affiliate__closing-heading">{{ s.closing_heading | escape }}</h2>{% else %}<h3 class="titan-affiliate__closing-heading">{{ s.closing_heading | escape }}</h3>{% endif %}
+        {% endif %}
+        <a class="titan-affiliate__button" href="{{ s.signup_url | escape }}">{{ s.signup_label | escape }}</a>
+      </div>
+    {% endif %}
+
+    {% capture resource_groups %}
+      {% assign groups = 'learn,support,legal' | split: ',' %}
+      {% for group in groups %}
+        {% capture links %}
+          {% for block in section.blocks %}
+            {% if block.type == 'resource' and block.settings.group == group %}
+              {% if block.settings.url != blank and block.settings.label != blank %}
+                <li {{ block.shopify_attributes }}><a class="titan-affiliate__link" href="{{ block.settings.url | escape }}">{{ block.settings.label | escape }}</a></li>
+              {% elsif request.design_mode %}
+                <li {{ block.shopify_attributes }}>{{ 'titan_affiliate.choose_link' | t }}</li>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        {% endcapture %}
+        {% assign links = links | strip %}
+        {% if links != blank %}
+          {% assign group_key = 'titan_affiliate.' | append: group %}
+          <nav class="titan-affiliate__resource-group" aria-label="{{ group_key | t | escape }}">
+            {% if s.heading_tag == 'h1' %}<h2 class="titan-affiliate__resource-heading">{{ group_key | t }}</h2>{% else %}<h3 class="titan-affiliate__resource-heading">{{ group_key | t }}</h3>{% endif %}
+            <ul class="titan-affiliate__resource-list">{{ links }}</ul>
+          </nav>
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% assign resource_groups = resource_groups | strip %}
+    {% if resource_groups != blank %}<div class="titan-affiliate__resources">{{ resource_groups }}</div>{% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .titan-affiliate {
+    --titan-heading-font: var(--ta-heading-font);
+    --titan-heading-weight: var(--ta-heading-weight);
+    --titan-heading-style: var(--ta-heading-style);
+    --titan-heading-accent: var(--ta-accent);
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    --ta-unit: 11.2px;
+    --titan-side-mesh-gutter: 44.8px;
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(0px, 8vw, var(--ta-padding));
+    font-family: var(--ta-body-font);
+    font-weight: var(--ta-body-weight);
+    font-style: var(--ta-body-style);
+    line-height: 1.75;
+  }
+  .titan-affiliate *, .titan-affiliate *::before, .titan-affiliate *::after { box-sizing: border-box; }
+  .titan-affiliate__shell { position: relative; z-index: 1; inline-size: min(calc(100% - var(--ta-unit) * 4), var(--ta-width)); margin-inline: auto; }
+  .titan-affiliate__hero { display: grid; gap: calc(var(--ta-unit) * 4); align-items: center; }
+  .titan-affiliate__hero-copy, .titan-affiliate__photo, .titan-affiliate__step, .titan-affiliate__resource-group { min-inline-size: 0; }
+  .titan-affiliate__step-heading, .titan-affiliate__closing-heading, .titan-affiliate__resource-heading {
+    margin: 0;
+    color: var(--color-foreground);
+    font-family: var(--ta-heading-font);
+    font-weight: var(--ta-heading-weight);
+    font-style: var(--ta-heading-style);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .titan-affiliate__intro { max-inline-size: 36ch; margin-block-start: calc(var(--ta-unit) * 3); font-size: clamp(18px, 2vw, 22.4px); color: var(--color-foreground-muted); overflow-wrap: anywhere; }
+  .titan-affiliate__intro p, .titan-affiliate__body p { margin-block: 0 calc(var(--ta-unit) * 2); }
+  .titan-affiliate__intro > :last-child, .titan-affiliate__body > :last-child { margin-block-end: 0; }
+  .titan-affiliate__actions { display: flex; flex-wrap: wrap; gap: var(--ta-unit); margin-block-start: calc(var(--ta-unit) * 3); }
+  .titan-affiliate__button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-block-size: 54px;
+    max-inline-size: 100%;
+    padding: var(--button-padding-block) var(--button-padding-inline);
+    border: 1px solid var(--ta-accent);
+    border-radius: var(--style-border-radius-buttons-primary);
+    background: var(--ta-accent);
+    color: var(--ta-button-text);
+    font-family: var(--button-font-family-primary);
+    font-style: normal;
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
+    line-height: var(--button-line-height);
+    letter-spacing: var(--button-letter-spacing);
+    text-transform: var(--button-text-case-primary);
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+  .titan-affiliate__button--secondary { border-color: rgb(var(--color-foreground-rgb) / 0.18); border-radius: var(--style-border-radius-buttons-secondary); background: transparent; color: var(--color-foreground); font-family: var(--button-font-family-secondary); text-transform: var(--button-text-case-secondary); }
+  .titan-affiliate__button:hover { transform: translateY(-2px); }
+  .titan-affiliate__photo { overflow: hidden; border-radius: var(--style-border-radius-component); }
+  .titan-affiliate__image { display: block; inline-size: 100%; block-size: auto; }
+  .titan-affiliate__steps { display: grid; gap: calc(var(--ta-unit) * 4); margin-block-start: calc(var(--ta-unit) * 7); padding-block: calc(var(--ta-unit) * 5); border-block-start: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15)); }
+  .titan-affiliate__step-heading { font-size: 44.8px; }
+  .titan-affiliate__body { margin-block-start: calc(var(--ta-unit) * 2); color: var(--color-foreground-muted); font-size: 15px; overflow-wrap: anywhere; }
+  .titan-affiliate__link { display: inline-flex; align-items: center; min-block-size: 44px; max-inline-size: 100%; color: var(--color-foreground); font-size: 14px; text-decoration: underline; text-decoration-color: var(--ta-accent); text-underline-offset: 5px; overflow-wrap: anywhere; }
+  .titan-affiliate__step > .titan-affiliate__link { margin-block-start: var(--ta-unit); }
+  .titan-affiliate__body a, .titan-affiliate__intro a { color: var(--color-foreground); text-decoration: underline; text-underline-offset: 0.2em; }
+  .titan-affiliate__join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--ta-unit) * 3); padding: calc(var(--ta-unit) * 3); border-radius: var(--style-border-radius-component); background: rgb(var(--color-foreground-rgb) / var(--opacity-5)); }
+  .titan-affiliate__closing-heading { font-size: clamp(33.6px, 3vw, 44.8px); }
+  .titan-affiliate__resources { display: grid; gap: calc(var(--ta-unit) * 3); margin-block-start: calc(var(--ta-unit) * 5); padding-block-start: calc(var(--ta-unit) * 4); border-block-start: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15)); }
+  .titan-affiliate__resource-heading { font-size: 26px; }
+  .titan-affiliate__resource-list { list-style: none; margin: var(--ta-unit) 0 0; padding: 0; }
+  .titan-affiliate :focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+  @media (min-width: 750px) {
+    .titan-affiliate { --titan-side-mesh-gutter: 89.6px; }
+    .titan-affiliate__shell { inline-size: min(calc(100% - var(--ta-unit) * 8), var(--ta-width)); }
+    .titan-affiliate__hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .titan-affiliate__hero--text-only { grid-template-columns: minmax(0, 1fr); }
+    .titan-affiliate__steps, .titan-affiliate__resources { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .titan-affiliate__button { transition: none; }
+    .titan-affiliate__button:hover { transform: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_affiliate.name",
+  "tag": "section",
+  "class": "titan-affiliate-section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:content.heading",
+      "default": "Let's grow together!"
+    },
+    {"type": "text", "id": "eyebrow", "label": "t:titan_section_heading.eyebrow", "default": "Partner with Titan"},
+    {"type": "text", "id": "heading_muted", "label": "t:titan_section_heading.muted_heading", "info": "t:titan_section_heading.muted_info"},
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_affiliate.heading_tag",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_affiliate.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_affiliate.section_heading"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:titan_affiliate.intro",
+      "default": "<p>Get up to 10% in commissions on successful referrals!</p>"
+    },
+    {
+      "type": "text",
+      "id": "signup_label",
+      "label": "t:titan_affiliate.signup_label",
+      "default": "Sign Up Today"
+    },
+    {
+      "type": "url",
+      "id": "signup_url",
+      "label": "t:titan_affiliate.signup_url"
+    },
+    {
+      "type": "text",
+      "id": "login_label",
+      "label": "t:titan_affiliate.login_label",
+      "default": "Login"
+    },
+    {
+      "type": "url",
+      "id": "login_url",
+      "label": "t:titan_affiliate.login_url"
+    },
+    {
+      "type": "text",
+      "id": "closing_heading",
+      "label": "t:titan_affiliate.closing_heading",
+      "default": "Get up and running today."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:content.image"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_original_image",
+      "label": "t:titan_affiliate.use_original_image",
+      "default": true,
+      "visible_if": "{{ section.settings.image == blank }}"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:titan_affiliate.image_alt",
+      "default": "A wooden baseball bat resting on a stone ledge"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_affiliate.content_width",
+      "min": 960,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_affiliate.padding",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "t:content.colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_affiliate.background",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_affiliate.accent",
+      "default": "#e2231a"
+    },
+    {
+      "type": "checkbox",
+      "id": "side_mesh",
+      "label": "t:titan_affiliate.side_mesh",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:content.typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "t:titan_affiliate.heading_font",
+      "default": "oswald_n6"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "t:titan_affiliate.body_font",
+      "default": "inter_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:titan_affiliate.step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:content.heading"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "t:settings.text"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:titan_affiliate.label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:titan_affiliate.url"
+        }
+      ]
+    },
+    {
+      "type": "resource",
+      "name": "t:titan_affiliate.resource",
+      "settings": [
+        {
+          "type": "select",
+          "id": "group",
+          "label": "t:titan_affiliate.group",
+          "default": "learn",
+          "options": [
+            {
+              "value": "learn",
+              "label": "t:titan_affiliate.learn"
+            },
+            {
+              "value": "support",
+              "label": "t:titan_affiliate.support"
+            },
+            {
+              "value": "legal",
+              "label": "t:titan_affiliate.legal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:titan_affiliate.label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:titan_affiliate.url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:titan_affiliate.name",
+      "settings": {
+        "signup_url": "https://titan-bats.goaffpro.com/create-account",
+        "login_url": "https://titan-bats.goaffpro.com/login"
+      },
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "heading": "Join",
+            "body": "<p>It's free and easy to join and earn.</p><p>Get up and running today. Click on the link below to get started!</p>",
+            "label": "Join Now",
+            "url": "https://titan-bats.goaffpro.com/create-account"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "heading": "Promote",
+            "body": "<p>Choose from our products to market to your customers.</p><p>Use our simple linking tools to meet your marketing needs and help you monetize and earn.</p>",
+            "label": "Linking Tools",
+            "url": "https://titan-bats.goaffpro.com/program-details/tools"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "heading": "Earn",
+            "body": "<p>Get up to 10% in commissions on successful referrals.</p><p>Earn commissions from all qualifying purchases. Plus, our competitive conversion rates help maximize results.</p>",
+            "label": "Product Commissions",
+            "url": "https://titan-bats.goaffpro.com/program-details/commissions"
+          }
+        },
+        {
+          "type": "resource",
+          "settings": {
+            "group": "learn",
+            "label": "Commissions",
+            "url": "https://titan-bats.goaffpro.com/program-details/commissions"
+          }
+        },
+        {
+          "type": "resource",
+          "settings": {
+            "group": "learn",
+            "label": "Tools",
+            "url": "https://titan-bats.goaffpro.com/program-details/tools"
+          }
+        },
+        {
+          "type": "resource",
+          "settings": {
+            "group": "learn",
+            "label": "Reporting",
+            "url": "https://titan-bats.goaffpro.com/program-details/reports"
+          }
+        },
+        {
+          "type": "resource",
+          "settings": {
+            "group": "support",
+            "label": "Contact us",
+            "url": "https://titan-bats.goaffpro.com/contact"
+          }
+        },
+        {
+          "type": "resource",
+          "settings": {
+            "group": "legal",
+            "label": "Terms & Conditions",
+            "url": "https://titan-bats.goaffpro.com/program-legal/terms"
+          }
+        },
+        {
+          "type": "resource",
+          "settings": {
+            "group": "legal",
+            "label": "Privacy Policy",
+            "url": "https://titan-bats.goaffpro.com/program-legal/privacy"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

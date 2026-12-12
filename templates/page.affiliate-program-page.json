@@ -1,0 +1,181 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "titan_affiliate_iPffTc": {
+      "type": "titan-affiliate",
+      "blocks": {
+        "step_7cDrkm": {
+          "type": "step",
+          "settings": {
+            "heading": "Join",
+            "body": "<p>It's free and easy to join and earn.</p><p>Get up and running today. Click on the link below to get started!</p>",
+            "label": "Join Now",
+            "url": "https://titan-bats.goaffpro.com/create-account"
+          }
+        },
+        "step_NkyEwA": {
+          "type": "step",
+          "settings": {
+            "heading": "Promote",
+            "body": "<p>Choose from our products to market to your customers.</p><p>Use our simple linking tools to meet your marketing needs and help you monetize and earn.</p>",
+            "label": "Linking Tools",
+            "url": "https://titan-bats.goaffpro.com/program-details/tools"
+          }
+        },
+        "step_8mQ3yT": {
+          "type": "step",
+          "settings": {
+            "heading": "Earn",
+            "body": "<p>Get up to 10% in commissions on successful referrals.</p><p>Earn commissions from all qualifying purchases. Plus, our competitive conversion rates help maximize results.</p>",
+            "label": "Product Commissions",
+            "url": "https://titan-bats.goaffpro.com/program-details/commissions"
+          }
+        },
+        "resource_9BaRe6": {
+          "type": "resource",
+          "settings": {
+            "group": "learn",
+            "label": "Commissions",
+            "url": "https://titan-bats.goaffpro.com/program-details/commissions"
+          }
+        },
+        "resource_crdfVQ": {
+          "type": "resource",
+          "settings": {
+            "group": "learn",
+            "label": "Tools",
+            "url": "https://titan-bats.goaffpro.com/program-details/tools"
+          }
+        },
+        "resource_PW33y4": {
+          "type": "resource",
+          "settings": {
+            "group": "learn",
+            "label": "Reporting",
+            "url": "https://titan-bats.goaffpro.com/program-details/reports"
+          }
+        },
+        "resource_QKzLWK": {
+          "type": "resource",
+          "settings": {
+            "group": "support",
+            "label": "Contact us",
+            "url": "https://titan-bats.goaffpro.com/contact"
+          }
+        },
+        "resource_Vb84QD": {
+          "type": "resource",
+          "settings": {
+            "group": "legal",
+            "label": "Terms & Conditions",
+            "url": "https://titan-bats.goaffpro.com/program-legal/terms"
+          }
+        },
+        "resource_gfz4kR": {
+          "type": "resource",
+          "settings": {
+            "group": "legal",
+            "label": "Privacy Policy",
+            "url": "https://titan-bats.goaffpro.com/program-legal/privacy"
+          }
+        }
+      },
+      "block_order": [
+        "step_7cDrkm",
+        "step_NkyEwA",
+        "step_8mQ3yT",
+        "resource_9BaRe6",
+        "resource_crdfVQ",
+        "resource_PW33y4",
+        "resource_QKzLWK",
+        "resource_Vb84QD",
+        "resource_gfz4kR"
+      ],
+      "name": "Titan affiliate",
+      "settings": {
+        "heading": "Let's grow together!",
+        "eyebrow": "Partner with Titan",
+        "heading_muted": "",
+        "heading_tag": "h1",
+        "intro": "<p>Get up to 10% in commissions on successful referrals!</p>",
+        "signup_label": "Sign Up Today",
+        "signup_url": "https://titan-bats.goaffpro.com/create-account",
+        "login_label": "Login",
+        "login_url": "https://titan-bats.goaffpro.com/login",
+        "closing_heading": "Get up and running today.",
+        "use_original_image": true,
+        "image_alt": "A wooden baseball bat resting on a stone ledge",
+        "content_width": 1280,
+        "padding": 8,
+        "background": "#0a0a0a",
+        "text": "#ffffff",
+        "accent": "#e2231a",
+        "side_mesh": true,
+        "heading_font": "oswald_n6",
+        "body_font": "inter_n4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "titan_affiliate_iPffTc"
+  ]
+}

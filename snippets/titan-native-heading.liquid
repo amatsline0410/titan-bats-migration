@@ -1,0 +1,29 @@
+{% doc %}
+  Applies the Titan heading treatment to an existing native heading or header group.
+  Retains the captured block's markup, typography, links and editor attributes.
+  Empty content, utility content and already decorated headings pass through.
+
+  @param {string} content - Captured native heading or section header blocks.
+  @param {string} [alignment] - Optional center or right alignment for the marker and title.
+  @example
+  {% render 'titan-native-heading', content: heading_content %}
+{% enddoc %}
+
+{% liquid
+  assign has_heading = false
+  if content contains '<h1' or content contains '<h2' or content contains '<h3'
+    assign has_heading = true
+  endif
+  assign decorated = false
+  if content contains 'titan-section-heading'
+    assign decorated = true
+  endif
+%}
+{% if settings.titan_native_sections and has_heading and decorated == false %}
+  {% render 'titan-native-section-styles' %}
+  <div class="titan-native-heading"{% if alignment == 'center' %} style="--titan-heading-align: center; --titan-heading-marker-margin: auto;"{% elsif alignment == 'right' %} style="--titan-heading-align: end; --titan-heading-marker-margin: auto 0;"{% endif %}>
+    {% render 'titan-section-heading', heading_block: content %}
+  </div>
+{% else %}
+  {{ content }}
+{% endif %}

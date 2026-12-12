@@ -1,0 +1,733 @@
+{%- comment -%}
+  ============================================================
+  TITAN BAT COMPANY — Header + mobile drawer + scroll progress
+  Horizon header using native cart icon, cart announcements, and drawer.
+  @example Use Header + drawer in the header section group.
+  Everything scoped to #shopify-section-{{ section.id }}
+
+  Stacking notes:
+  · the scroll-progress bar and the drawer are position:fixed and MUST stay
+    outside .tb-header — .tb-header carries backdrop-filter, which makes it a
+    containing block for fixed children.
+  · the section root itself is the sticky element (Shopify wraps every section
+    in #shopify-section-ID, so sticking the inner <header> would do nothing).
+  · display:contents on the header group lets that root stick within the page,
+    matching Horizon’s native sticky-header layout.
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+
+  assign bg_a       = s.bg_opacity      | divided_by: 100.0
+  assign bg_a_stuck = s.bg_opacity_stuck | divided_by: 100.0
+  assign line_a     = s.line_opacity    | divided_by: 100.0
+
+  assign bg_rest  = s.bg_color   | color_modify: 'alpha', bg_a
+  assign bg_stuck = s.bg_color   | color_modify: 'alpha', bg_a_stuck
+  assign line     = s.line_color | color_modify: 'alpha', line_a
+
+  assign bp_collapse = s.collapse_breakpoint
+  assign bp_mobile   = s.mobile_breakpoint
+
+  assign gift_cards_url = s.gift_cards_url
+  if gift_cards_url == blank
+    assign gift_card_query = 'gift card' | url_encode
+    assign gift_cards_url = routes.search_url | append: '?type=product&q=' | append: gift_card_query
+  endif
+
+  assign cart_count = 0
+  if s.cart_count_live
+    assign cart_count = cart.item_count
+  endif
+-%}
+
+{%- if s.load_google_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<style>
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+
+  /* ---------- design tokens (section root) ---------- */
+  #shopify-section-{{ section.id }}{
+    --tb-ink:        {{ s.bg_color }};
+    --tb-bg:         {{ bg_rest }};
+    --tb-bg-stuck:   {{ bg_stuck }};
+    --tb-blur:       {{ s.blur }}px;
+    --tb-fg:         {{ s.text_color }};
+    --tb-fg-hover:   {{ s.text_hover }};
+    --tb-red:        {{ s.accent }};
+    --tb-red-hot:    {{ s.accent_hot }};
+    --tb-line:       {{ line }};
+    --tb-white:      #ffffff;
+
+    --tb-h:          {{ s.header_height }}px;
+    --tb-h-stuck:    {{ s.header_height_stuck }}px;
+    --tb-logo-h:     {{ s.logo_height }}px;
+    --tb-shell:      {{ s.shell_width }}px;
+    --tb-gutter:     40px;
+    --tb-progress-h: {{ s.progress_height }}px;
+
+    --tb-s1: 8px; --tb-s2: 16px; --tb-s3: 24px; --tb-s4: 32px; --tb-s5: 48px;
+
+    --tb-ease:     cubic-bezier(.22,.75,.24,1);
+    --tb-ease-out: cubic-bezier(.16,1,.3,1);
+
+    --tb-font-head: {% if s.load_google_fonts %}"Oswald", {% endif %}{{ s.heading_font.family }}, {{ s.heading_font.fallback_families }}, "Arial Narrow", sans-serif;
+    --tb-font-body: {% if s.load_google_fonts %}"Manrope", {% endif %}{{ s.body_font.family }}, {{ s.body_font.fallback_families }}, system-ui, "Helvetica Neue", Arial, sans-serif;
+
+    display: block;
+    {% if s.sticky %}position: sticky; top: 0;{% else %}position: relative;{% endif %}
+    z-index: 100;
+    font-family: var(--tb-font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  #shopify-section-{{ section.id }} *,
+  #shopify-section-{{ section.id }} *::before,
+  #shopify-section-{{ section.id }} *::after{ box-sizing: border-box; }
+
+  #shopify-section-{{ section.id }} a{ color: inherit; text-decoration: none; }
+  #shopify-section-{{ section.id }} button{ font: inherit; color: inherit; }
+  #shopify-section-{{ section.id }} img,
+  #shopify-section-{{ section.id }} svg{ max-width: 100%; display: block; }
+
+  #shopify-section-{{ section.id }} :focus-visible{ outline: 2px solid var(--tb-red-hot); outline-offset: 3px; }
+
+  #shopify-section-{{ section.id }} .tb-sr-only{
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  #shopify-section-{{ section.id }} .tb-shell{
+    width: min(100% - var(--tb-gutter), var(--tb-shell));
+    margin-inline: auto;
+  }
+
+  /* ---------- skip link ---------- */
+  #shopify-section-{{ section.id }} .tb-skip{
+    position: fixed; z-index: 200; top: 8px; left: 8px;
+    transform: translateY(-160%);
+    background: var(--tb-red); color: #fff; padding: 14px 22px;
+    font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+    transition: transform .25s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-skip:focus{ transform: none; }
+
+  /* ---------- scroll progress ---------- */
+  #shopify-section-{{ section.id }} .tb-progress{
+    position: fixed; inset: 0 0 auto 0; height: var(--tb-progress-h);
+    z-index: 120; background: transparent; pointer-events: none;
+  }
+  #shopify-section-{{ section.id }} .tb-progress span{
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--tb-red), var(--tb-red-hot));
+    box-shadow: 0 0 18px {{ s.accent | color_modify: 'alpha', 0.6 }};
+  }
+
+  /* ---------- header shell ---------- */
+  #shopify-section-{{ section.id }} .tb-header{
+    --tb-current-h: var(--tb-h);
+    background: var(--tb-bg);
+    {% if s.blur > 0 %}-webkit-backdrop-filter: blur(var(--tb-blur)); backdrop-filter: blur(var(--tb-blur));{% endif %}
+    border-bottom: 1px solid transparent;
+    transition: background .4s var(--tb-ease), border-color .4s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-header.is-stuck{
+    --tb-current-h: var(--tb-h-stuck);
+    background: var(--tb-bg-stuck);
+    border-color: var(--tb-line);
+  }
+  #shopify-section-{{ section.id }} .tb-header__inner{
+    display: var(--tb-header-display, flex); align-items: center; gap: var(--tb-header-gap, var(--tb-s4));
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 1.5fr) minmax(140px, 1fr);
+    grid-template-areas: "brand search actions" "navigation navigation navigation";
+    min-height: var(--tb-current-h);
+    padding-block: 6px;
+  }
+
+  /* ---------- brand ---------- */
+  #shopify-section-{{ section.id }} .tb-brand{ grid-area: brand; display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+  #shopify-section-{{ section.id }} .tb-brand__logo{
+    width: auto; height: var(--tb-logo-h); max-height: calc(var(--tb-current-h) - 12px); object-fit: contain;
+    {% if s.logo_white %}filter: brightness(0) invert(1);{% endif %}
+    transition: filter .35s var(--tb-ease), transform .35s var(--tb-ease);
+  }
+  {%- if s.logo_white -%}
+  #shopify-section-{{ section.id }} .tb-brand:hover .tb-brand__logo{ filter: none; transform: translateY(-1px); }
+  {%- else -%}
+  #shopify-section-{{ section.id }} .tb-brand:hover .tb-brand__logo{ transform: translateY(-1px); }
+  {%- endif -%}
+  #shopify-section-{{ section.id }} .tb-brand__fallback{
+    font-family: var(--tb-font-head); font-weight: 600; text-transform: uppercase;
+    font-size: 22px; line-height: 1; letter-spacing: -.02em; color: var(--tb-white);
+  }
+  #shopify-section-{{ section.id }} .tb-brand__text{
+    display: grid; line-height: 1.1;
+    padding-inline-start: 14px; border-inline-start: 1px solid var(--tb-line);
+  }
+  #shopify-section-{{ section.id }} .tb-brand__text em{
+    font-style: normal; font-size: 9px; letter-spacing: .28em;
+    text-transform: uppercase; color: var(--tb-red); font-weight: 800;
+  }
+
+  /* ---------- primary nav ---------- */
+  #shopify-section-{{ section.id }} .tb-nav{
+    grid-area: navigation; display: flex; align-items: center; flex: 0 0 auto;
+    flex-wrap: var(--tb-nav-wrap, nowrap); justify-content: center;
+    gap: var(--tb-s2) var(--tb-s4); margin-inline: auto;
+    width: var(--tb-nav-width, auto); min-width: 0;
+    padding-block: var(--tb-nav-padding, 0px); border-block-start: var(--tb-nav-border, 0);
+  }
+  #shopify-section-{{ section.id }} .tb-header-search{
+    grid-area: search; display: var(--tb-search-display, none); align-items: center;
+    width: 100%; max-width: 480px; justify-self: center;
+    min-width: 0; min-height: 44px; margin: 0;
+    border: var(--style-border-width-inputs, 1px) solid var(--tb-line);
+    border-radius: var(--style-border-radius-inputs); color: var(--tb-fg);
+    background: transparent;
+  }
+  #shopify-section-{{ section.id }} .tb-header-search__input{
+    width: 100%; min-width: 0; min-height: 44px; padding-inline: 12px;
+    border: 0; border-radius: inherit; background: transparent;
+    color: inherit; font: inherit; font-size: 16px;
+  }
+  #shopify-section-{{ section.id }} .tb-header-search__input::placeholder{ color: inherit; opacity: .7; }
+  #shopify-section-{{ section.id }} .tb-header-search .tb-icon-btn{ flex-shrink: 0; border: 0; }
+  #shopify-section-{{ section.id }} .tb-actions .tb-search-link{ display: var(--tb-search-icon-display, grid); }
+  #shopify-section-{{ section.id }} .tb-nav a{
+    position: relative;
+    font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--tb-fg); padding: 6px 0;
+    transition: color .3s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-nav a::after{
+    content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+    background: var(--tb-red);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform .45s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-nav a:hover{ color: var(--tb-fg-hover); }
+  #shopify-section-{{ section.id }} .tb-nav a:hover::after{ transform: scaleX(1); transform-origin: left; }
+
+  /* Keep nested menu links independent of the top-level navigation and drawer styles. */
+  #shopify-section-{{ section.id }} .tb-menu .tb-menu__link{
+    display: block; min-height: var(--minimum-touch-target); padding: var(--padding-sm);
+    font-family: var(--tb-font-body); font-size: 14px; font-weight: 500;
+    line-height: 1.5; letter-spacing: normal; text-transform: none; color: var(--tb-fg);
+    border: 0; opacity: 1; transform: none; animation: none; overflow-wrap: anywhere;
+  }
+  #shopify-section-{{ section.id }} .tb-menu .tb-menu__link::after{ content: none; }
+  #shopify-section-{{ section.id }} .tb-menu .tb-menu__link:hover,
+  #shopify-section-{{ section.id }} .tb-menu .tb-menu__link[aria-current="page"]{ color: var(--tb-fg-hover); text-decoration: underline; }
+
+  /* Desktop dropdown links match the primary nav links: uppercase, tracked, red underline on hover. */
+  #shopify-section-{{ section.id }} .tb-menu--dropdown_menu.tb-menu--desktop .tb-menu__link{
+    position: relative; width: fit-content;
+    font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+    transition: color .3s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-menu--dropdown_menu.tb-menu--desktop .tb-menu__link::after{
+    content: ""; position: absolute; inset-inline: var(--padding-sm); inset-block-end: var(--padding-xs); height: 2px;
+    background: var(--tb-red);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform .45s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-menu--dropdown_menu.tb-menu--desktop .tb-menu__link:hover,
+  #shopify-section-{{ section.id }} .tb-menu--dropdown_menu.tb-menu--desktop .tb-menu__link[aria-current="page"]{ text-decoration: none; }
+  #shopify-section-{{ section.id }} .tb-menu--dropdown_menu.tb-menu--desktop .tb-menu__link:hover::after,
+  #shopify-section-{{ section.id }} .tb-menu--dropdown_menu.tb-menu--desktop .tb-menu__link:focus-visible::after,
+  #shopify-section-{{ section.id }} .tb-menu--dropdown_menu.tb-menu--desktop .tb-menu__link[aria-current="page"]::after{ transform: scaleX(1); transform-origin: left; }
+  #shopify-section-{{ section.id }} .tb-actions{ grid-area: actions; margin-inline-start: auto; flex: 0 0 auto; }
+  #shopify-section-{{ section.id }} .tb-utility{ display: flex; gap: var(--gap-md); }
+  #shopify-section-{{ section.id }} .tb-utility:empty{ display: none; }
+
+  /* ---------- actions ---------- */
+  #shopify-section-{{ section.id }} .tb-actions{ display: flex; align-items: center; gap: 10px; }
+  #shopify-section-{{ section.id }} .tb-icon-btn{ border-radius: var(--style-border-radius-component);
+    position: relative; display: grid; place-items: center; width: 40px; height: 40px;
+    background: transparent; border: 1px solid var(--tb-line); cursor: pointer; padding: 0;
+    transition: background .3s var(--tb-ease), border-color .3s var(--tb-ease), transform .3s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-icon-btn svg{
+    width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round;
+  }
+  #shopify-section-{{ section.id }} .tb-icon-btn:hover{
+    background: var(--tb-red); border-color: var(--tb-red); transform: translateY(-2px);
+  }
+  #shopify-section-{{ section.id }} .tb-cart b{
+    position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px;
+    display: grid; place-items: center; background: var(--tb-red);
+    font-size: 10px; font-weight: 800; border-radius: var(--style-border-radius-component); padding: 0 5px; color: #fff;
+  }
+
+  /* ---------- burger ---------- */
+  #shopify-section-{{ section.id }} .tb-burger{ border-radius: var(--style-border-radius-component);
+    display: none; width: 40px; height: 40px;
+    background: transparent; border: 1px solid var(--tb-line); cursor: pointer; padding: 0;
+  }
+  #shopify-section-{{ section.id }} .tb-burger i{
+    display: block; width: 18px; height: 1.5px; background: #fff; margin: 4px auto;
+    transition: transform .35s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-burger[aria-expanded="true"] i:first-child{ transform: translateY(2.75px) rotate(45deg); }
+  #shopify-section-{{ section.id }} .tb-burger[aria-expanded="true"] i:last-child{ transform: translateY(-2.75px) rotate(-45deg); }
+
+  /* ---------- drawer ---------- */
+  #shopify-section-{{ section.id }} .tb-drawer{ border-radius: var(--style-border-radius-component);
+    position: fixed; inset: var(--tb-drawer-top, var(--tb-h)) 0 0 0; z-index: 99;
+    background: var(--tb-ink); color: var(--tb-fg); padding: var(--tb-s5) 0; overflow-y: auto;
+    margin: 0; border: 0; width: 100%; max-width: none; max-height: none; height: max(0px, calc(100dvh - var(--tb-drawer-top, var(--tb-h))));
+  }
+  #shopify-section-{{ section.id }} .tb-drawer:not([open]){ display: none; }
+  #shopify-section-{{ section.id }} .tb-drawer__nav{
+    width: min(100% - var(--tb-gutter), var(--tb-shell)); margin-inline: auto; display: grid;
+  }
+  #shopify-section-{{ section.id }} .tb-drawer__nav a{
+    display: flex; align-items: baseline; gap: 18px; padding: 18px 0;
+    border-bottom: 1px solid var(--tb-line);
+    font-family: var(--tb-font-head); font-size: clamp(26px, 7vw, 40px);
+    text-transform: uppercase; font-weight: 500; color: #fff;
+    opacity: 0; transform: translateY(18px);
+    animation: tbDrawerIn-{{ section.id }} .5s var(--tb-ease-out) forwards;
+    animation-delay: var(--tb-d, 0s);
+  }
+  @keyframes tbDrawerIn-{{ section.id }}{ to{ opacity: 1; transform: none; } }
+
+  /* Two rows above mobile: CSS handles the configured threshold before JS loads. */
+  @media (min-width: {{ bp_mobile | plus: 1 }}px) and (max-width: {{ bp_collapse }}px){
+    #shopify-section-{{ section.id }} tb-header-component:has(.tb-nav){
+      --tb-header-display: grid; --tb-header-gap: 16px;
+      --tb-nav-wrap: wrap; --tb-nav-width: 100%; --tb-nav-padding: 12px;
+      --tb-nav-border: 1px solid var(--tb-line);
+      --tb-search-display: flex; --tb-search-icon-display: none;
+    }
+  }
+  @media (min-width: {{ bp_mobile | plus: 1 }}px){
+    #shopify-section-{{ section.id }} [data-nav-stacked]{
+      --tb-header-display: grid; --tb-header-gap: 16px;
+      --tb-nav-wrap: wrap; --tb-nav-width: 100%; --tb-nav-padding: 12px;
+      --tb-nav-border: 1px solid var(--tb-line);
+      --tb-search-display: flex; --tb-search-icon-display: none;
+    }
+    #shopify-section-{{ section.id }} [data-nav-stacked][data-nav-hidden] .tb-header__inner{
+      grid-template-areas: "brand search actions"; row-gap: 0;
+    }
+    #shopify-section-{{ section.id }} [data-nav-stacked][data-nav-hidden] .tb-nav{ display: none; }
+    #shopify-section-{{ section.id }} .tb-brand,
+    #shopify-section-{{ section.id }} .tb-brand__logo{ min-width: 0; }
+    #shopify-section-{{ section.id }} .tb-brand__text{ min-width: 0; overflow-wrap: anywhere; }
+  }
+  /* Mobile retains the existing icon row and drawer. */
+  @media (max-width: {{ bp_mobile }}px){
+    #shopify-section-{{ section.id }} .tb-nav,
+    #shopify-section-{{ section.id }} .tb-hide-sm{ display: none; }
+    #shopify-section-{{ section.id }} .tb-burger{ display: block; }
+    #shopify-section-{{ section.id }} .tb-header__inner{ gap: var(--tb-s2); }
+    #shopify-section-{{ section.id }} .tb-brand{ flex: 0 1 auto; min-width: 0; }
+    #shopify-section-{{ section.id }} .tb-brand__logo{ min-width: 0; }
+    #shopify-section-{{ section.id }} .tb-brand__fallback,
+    #shopify-section-{{ section.id }} .tb-brand__text{ min-width: 0; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 1200px){
+    #shopify-section-{{ section.id }} .tb-nav{ gap: var(--tb-s3); }
+    #shopify-section-{{ section.id }} .tb-nav > a,
+    #shopify-section-{{ section.id }} .tb-menu--dropdown_menu.tb-menu--desktop > .tb-menu__summary{ font-size: 10px; letter-spacing: .14em; }
+  }
+
+  /* Content can outgrow the merchant's minimum collapse breakpoint. */
+  #shopify-section-{{ section.id }} [data-nav-collapsed] .tb-nav,
+  #shopify-section-{{ section.id }} [data-nav-collapsed] .tb-hide-sm { display: none; }
+  #shopify-section-{{ section.id }} [data-nav-collapsed] .tb-burger { display: block; }
+  #shopify-section-{{ section.id }} [data-nav-collapsed] .tb-header__inner { gap: var(--tb-s2); }
+  #shopify-section-{{ section.id }} [data-nav-collapsed] .tb-brand { flex: 0 1 auto; min-width: 0; }
+  #shopify-section-{{ section.id }} [data-nav-collapsed] .tb-brand__logo { min-width: 0; }
+  #shopify-section-{{ section.id }} [data-nav-collapsed] .tb-brand__fallback,
+  #shopify-section-{{ section.id }} [data-nav-collapsed] .tb-brand__text { min-width: 0; overflow-wrap: anywhere; }
+
+  /* ---------- mobile breakpoint ---------- */
+  @media (max-width: {{ bp_mobile }}px){
+    #shopify-section-{{ section.id }}{
+      --tb-h: {{ s.header_height_mobile }}px;
+      --tb-h-stuck: {{ s.header_height_mobile }}px;
+      --tb-logo-h: {{ s.logo_height_mobile }}px;
+      --tb-gutter: 32px;
+    }
+    {%- unless s.show_brand_text_mobile -%}
+    #shopify-section-{{ section.id }} .tb-brand__text{ display: none; }
+    {%- endunless -%}
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }} .tb-drawer__nav a{ animation: none; opacity: 1; transform: none; }
+    #shopify-section-{{ section.id }} .tb-header,
+    #shopify-section-{{ section.id }} .tb-header__inner,
+    #shopify-section-{{ section.id }} .tb-icon-btn,
+    #shopify-section-{{ section.id }} .tb-brand__logo,
+    #shopify-section-{{ section.id }} .tb-menu__link::after,
+    #shopify-section-{{ section.id }} .tb-nav a::after{ transition: none; }
+  }
+</style>
+
+<script type="module" src="{{ 'tb-header.js' | asset_url }}" fetchpriority="low"></script>
+<tb-header-component
+  data-sticky="{{ s.sticky }}"
+  data-stuck-offset="{{ s.stuck_offset }}"
+  data-collapse-breakpoint="{{ bp_collapse }}"
+  data-mobile-breakpoint="{{ bp_mobile }}"
+  data-menu-open-label="{{ s.menu_open_label | escape }}"
+  data-menu-close-label="{{ s.menu_close_label | escape }}"
+>
+{%- if s.show_skip -%}
+  <a class="tb-skip" href="{{ s.skip_target | escape }}">{{ s.skip_label | escape }}</a>
+{%- endif -%}
+
+{%- if s.show_progress -%}
+  <div class="tb-progress" aria-hidden="true"><span ref="progress"></span></div>
+{%- endif -%}
+
+<header class="tb-header titan-side-mesh-host" ref="header">
+  {% render 'titan-side-mesh', content_width: s.shell_width %}
+  <div class="tb-shell tb-header__inner" ref="inner">
+
+    <a class="tb-brand" href="{{ s.brand_url | default: routes.root_url }}" aria-label="{{ s.brand_aria | escape }}">
+      {%- if s.logo != blank -%}
+        {%- assign logo_alt = s.logo.alt | default: shop.name -%}
+        <img class="tb-brand__logo"
+             src="{{ s.logo | image_url: width: 460 }}"
+             srcset="{{ s.logo | image_url: width: 230 }} 230w,
+                     {{ s.logo | image_url: width: 460 }} 460w,
+                     {{ s.logo | image_url: width: 690 }} 690w"
+             sizes="{{ s.logo_height | times: 4 }}px"
+             width="{{ s.logo.width }}"
+             height="{{ s.logo.height }}"
+             alt="{{ logo_alt | escape }}"
+             loading="eager"
+             fetchpriority="high">
+      {%- else -%}
+        <span class="tb-brand__fallback">{{ shop.name | escape }}</span>
+      {%- endif -%}
+
+      {%- if s.brand_text != blank -%}
+        <span class="tb-brand__text"><em>{{ s.brand_text | escape }}</em></span>
+      {%- endif -%}
+    </a>
+
+    {%- capture primary_navigation -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'nav_link' -%}
+            <a href="{{ block.settings.url | default: '#' | escape }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+          {%- when 'dropdown_menu' -%}
+            {% render 'tb-header-menu', block: block, context: 'desktop' %}
+        {%- endcase -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if primary_navigation != blank -%}
+      <nav class="tb-nav" ref="navigation" aria-label="{{ s.nav_aria | escape }}">{{ primary_navigation }}</nav>
+    {%- endif -%}
+
+    {%- if s.show_search -%}
+      <form class="tb-header-search" action="{{ s.search_url | default: routes.search_url | escape }}" method="get" role="search" aria-label="{{ s.search_label | escape }}" ref="search">
+        <button class="tb-icon-btn" type="submit" aria-label="{{ s.search_label | escape }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        </button>
+        <input class="tb-header-search__input" type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'content.search_input_label' | t | escape }}" placeholder="{{ 'pattern_header.search_placeholder' | t | escape }}" autocomplete="off">
+      </form>
+    {%- endif -%}
+
+    <div class="tb-actions" ref="actions">
+      <div class="tb-utility tb-hide-sm">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'utility_menu' -%}
+            {% render 'tb-header-menu', block: block, context: 'desktop' %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if s.show_search -%}
+        <a class="tb-icon-btn tb-search-link" href="{{ s.search_url | default: routes.search_url }}" aria-label="{{ s.search_label | escape }}" ref="searchLink">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        </a>
+      {%- endif -%}
+
+      {%- if s.show_account -%}
+        <a class="tb-icon-btn" href="{{ s.account_url | default: routes.account_url }}" aria-label="{{ s.account_label | escape }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c1.3-3.7 4-5.5 7.2-5.5s5.9 1.8 7.2 5.5"/></svg>
+        </a>
+      {%- endif -%}
+
+      {%- if s.show_gift_cards -%}
+        <a class="tb-icon-btn tb-gift" href="{{ gift_cards_url | escape }}" aria-label="{{ 'gift_cards.shop' | t | escape }}" title="{{ 'gift_cards.shop' | t | escape }}">
+          {{ 'icon-gift.svg' | inline_asset_content }}
+        </a>
+      {%- endif -%}
+
+      {%- if s.show_cart -%}
+        <header-actions>
+          {%- capture cart_icon -%}
+            {% if s.cart_count_live %}<cart-icon class="tb-cart-icon header-actions__cart-icon">{% endif %}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.4 12.2a1.6 1.6 0 0 1-1.6 1.4H7a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M9 10V6.6A3 3 0 0 1 12 3.6a3 3 0 0 1 3 3V10"/></svg>
+              <b ref="cartBubble" {% if s.cart_count_live and cart_count == 0 %}class="visually-hidden"{% endif %}>
+                <span ref="cartBubbleText"><span ref="cartBubbleCount" aria-hidden="true">{% if cart_count < 100 %}{{ cart_count }}{% endif %}</span></span>
+              </b>
+            {% if s.cart_count_live %}</cart-icon>{% endif %}
+          {%- endcapture -%}
+          <a class="tb-icon-btn tb-cart"
+             href="{{ s.cart_url | default: routes.cart_url | escape }}"
+             aria-label="{{ s.cart_label | escape }}"
+             aria-describedby="PatternCartCount-{{ section.id }}"
+             {% if settings.cart_type == 'drawer' and template.name != 'cart' and s.cart_url == blank %}
+               on:click="tb-header-component/openCart" aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded="false"
+             {% endif %}
+          >{{ cart_icon }}</a>
+          <span id="PatternCartCount-{{ section.id }}" class="visually-hidden" role="status" ref="liveRegion">{{ 'accessibility.cart_count' | t }}: {{ cart_count }}</span>
+        </header-actions>
+        <script type="module" src="{{ 'cart-icon.js' | asset_url }}" fetchpriority="low"></script>
+        <script type="module" src="{{ 'header-actions.js' | asset_url }}" fetchpriority="low"></script>
+      {%- endif -%}
+
+      {%- liquid
+        # Drawer links render in merchant block order alongside the menus.
+        assign drawer_link_type = 'drawer_link'
+        assign drawer_blocks = section.blocks | where: 'type', 'drawer_link'
+        if drawer_blocks.size == 0
+          assign drawer_link_type = 'nav_link'
+          assign drawer_blocks = section.blocks | where: 'type', 'nav_link'
+        endif
+        assign has_drawer = false
+        if drawer_blocks.size > 0
+          assign has_drawer = true
+        endif
+        for block in section.blocks
+          if block.type == 'dropdown_menu' or block.type == 'utility_menu'
+            if block.settings.menu.links != blank or request.design_mode
+              assign has_drawer = true
+            endif
+          endif
+        endfor
+      -%}
+      {%- if has_drawer -%}
+        <button class="tb-burger" type="button" aria-label="{{ s.menu_open_label | escape }}" aria-expanded="false" aria-controls="tb-drawer-{{ section.id }}" ref="burger" on:click="tb-header-component/toggleMenu">
+          <i></i><i></i>
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+{%- if has_drawer -%}
+<dialog class="tb-drawer" id="tb-drawer-{{ section.id }}" ref="drawer" aria-label="{{ s.drawer_aria | escape }}" on:click="tb-header-component/handleMenuClick">
+  <button class="tb-drawer__close" type="button" on:click="tb-header-component/closeMenu">{{ s.menu_close_label | escape }}</button>
+  <nav class="tb-drawer__nav" aria-label="{{ s.drawer_aria | escape }}">
+    {%- assign drawer_link_index = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == drawer_link_type -%}
+        {%- assign drawer_link_index = drawer_link_index | plus: 1 -%}
+        {%- assign delay = drawer_link_index | times: 0.04 -%}
+        <a href="{{ block.settings.url | default: '#' | escape }}" style="--tb-d: {{ delay }}s" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+      {%- elsif block.type == 'dropdown_menu' or block.type == 'utility_menu' -%}
+        {% render 'tb-header-menu', block: block, context: 'mobile' %}
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+</dialog>
+{%- endif -%}
+
+</tb-header-component>
+
+{%- if s.apply_global -%}
+  <style>
+    body { background: {{ s.page_bg }}; color: {{ s.page_fg }}; overflow-x: hidden; }
+    {% if s.smooth_scroll %}@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }{% endif %}
+    {% if s.custom_scrollbar %}
+      html { scrollbar-color: #2a2a2a {{ s.page_bg }}; }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: {{ s.page_bg }}; }
+      ::-webkit-scrollbar-thumb { background: #2a2a2a; }
+      ::-webkit-scrollbar-thumb:hover { background: {{ s.accent }}; }
+    {% endif %}
+    {% if s.styled_selection %}::selection { background: {{ s.accent }}; color: #fff; }{% endif %}
+  </style>
+{%- endif -%}
+
+{% stylesheet %}
+  /* Match the native header: the group must not constrain the sticky section. */
+  #header-group:has(tb-header-component[data-sticky="true"]) { display: contents; }
+  /* Keep scroll anchoring stable as the menu hides; the empty reserved area
+     must let pointer input reach the page beneath the sticky header. */
+  .tb-section-header { flex-shrink: 0; min-block-size: var(--tb-header-expanded-height, 0px); pointer-events: none; }
+  tb-header-component { display: block; pointer-events: auto; }
+  .tb-section-header .tb-actions { color: var(--tb-fg); }
+  .tb-section-header .tb-cart-icon { display: grid; place-items: center; }
+  .tb-section-header .tb-drawer::backdrop { background: rgb(0 0 0 / var(--opacity-70)); }
+  .tb-section-header .tb-drawer__close { border-radius: var(--style-border-radius-component);
+    display: block;
+    margin-inline: auto var(--margin-lg);
+    min-height: var(--minimum-touch-target);
+    padding: var(--padding-sm);
+    border: 1px solid var(--tb-line);
+    background: var(--tb-ink);
+    color: var(--tb-fg);
+    cursor: pointer;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Header + drawer",
+  "tag": "section",
+  "class": "tb-section-header",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "sticky", "label": "Stick to top on scroll", "default": true },
+    { "type": "range", "id": "header_height", "label": "Header height — desktop", "min": 50, "max": 130, "step": 2, "unit": "px", "default": 82 },
+    { "type": "range", "id": "header_height_stuck", "label": "Header height — after scroll", "min": 40, "max": 110, "step": 2, "unit": "px", "default": 66 },
+    { "type": "range", "id": "header_height_mobile", "label": "Header height — mobile", "min": 44, "max": 110, "step": 2, "unit": "px", "default": 70 },
+    { "type": "range", "id": "stuck_offset", "label": "Shrink after scrolling", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 12 },
+    { "type": "range", "id": "shell_width", "label": "Content max width", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1280 },
+    { "type": "range", "id": "collapse_breakpoint", "label": "t:pattern_header.navigation_row_breakpoint", "min": 768, "max": 1280, "step": 16, "unit": "px", "default": 1024 },
+    { "type": "range", "id": "mobile_breakpoint", "label": "Mobile layout below", "min": 480, "max": 896, "step": 16, "unit": "px", "default": 640, "info": "The original design switches at 640px. Set 768px to follow the standard breakpoint." },
+
+    { "type": "header", "content": "Logo & brand" },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Falls back to the store name if empty." },
+    { "type": "range", "id": "logo_height", "label": "Logo height — desktop", "min": 16, "max": 90, "step": 1, "unit": "px", "default": 38 },
+    { "type": "range", "id": "logo_height_mobile", "label": "Logo height — mobile", "min": 14, "max": 70, "step": 1, "unit": "px", "default": 30 },
+    { "type": "checkbox", "id": "logo_white", "label": "Force logo white (color on hover)", "default": true, "info": "Matches the original. Turn off for a full-color logo." },
+    { "type": "text", "id": "brand_text", "label": "Tagline", "default": "Custom Wood Bats" },
+    { "type": "checkbox", "id": "show_brand_text_mobile", "label": "Show tagline on mobile", "default": false },
+    { "type": "url", "id": "brand_url", "label": "Logo link" },
+    { "type": "text", "id": "brand_aria", "label": "Logo accessible label", "default": "Titan Bat Company home" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#0a0a0a" },
+    { "type": "range", "id": "bg_opacity", "label": "Background opacity — at top", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 72 },
+    { "type": "range", "id": "bg_opacity_stuck", "label": "Background opacity — after scroll", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 92 },
+    { "type": "range", "id": "blur", "label": "Backdrop blur", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 14 },
+    { "type": "color", "id": "text_color", "label": "Nav text", "default": "#cfcfcf" },
+    { "type": "color", "id": "text_hover", "label": "Nav text — hover", "default": "#ffffff" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#e2231a" },
+    { "type": "color", "id": "accent_hot", "label": "Accent — hot", "default": "#ff3125" },
+    { "type": "color", "id": "line_color", "label": "Hairline", "default": "#ffffff" },
+    { "type": "range", "id": "line_opacity", "label": "Hairline opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 14 },
+
+    { "type": "header", "content": "Type" },
+    { "type": "font_picker", "id": "heading_font", "label": "Display font", "default": "assistant_n4" },
+    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
+    { "type": "checkbox", "id": "load_google_fonts", "label": "Load Oswald + Manrope from Google Fonts", "default": true, "info": "Matches the original design. Turn off to use only the theme fonts above." },
+
+    { "type": "header", "content": "Actions" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "url", "id": "search_url", "label": "Search link" },
+    { "type": "text", "id": "search_label", "label": "Search accessible label", "default": "Search" },
+    { "type": "checkbox", "id": "show_gift_cards", "label": "t:content.gift_card_products", "default": true },
+    { "type": "url", "id": "gift_cards_url", "label": "t:settings.link", "visible_if": "{{ section.settings.show_gift_cards }}" },
+    { "type": "checkbox", "id": "show_account", "label": "Show account", "default": true },
+    { "type": "url", "id": "account_url", "label": "Account link" },
+    { "type": "text", "id": "account_label", "label": "Account accessible label", "default": "Account" },
+    { "type": "checkbox", "id": "show_cart", "label": "Show cart", "default": true },
+    { "type": "url", "id": "cart_url", "label": "Cart link" },
+    { "type": "text", "id": "cart_label", "label": "Cart accessible label", "default": "Cart" },
+    { "type": "checkbox", "id": "cart_count_live", "label": "Use live cart count", "default": true, "info": "Off shows 0, matching the static demo." },
+
+    { "type": "header", "content": "Menu labels" },
+    { "type": "text", "id": "nav_aria", "label": "Desktop nav accessible label", "default": "Primary" },
+    { "type": "text", "id": "drawer_aria", "label": "Mobile nav accessible label", "default": "Mobile" },
+    { "type": "text", "id": "menu_open_label", "label": "Burger label — closed", "default": "Open menu" },
+    { "type": "text", "id": "menu_close_label", "label": "Burger label — open", "default": "Close menu" },
+
+    { "type": "header", "content": "Scroll progress" },
+    { "type": "checkbox", "id": "show_progress", "label": "Show scroll progress bar", "default": true },
+    { "type": "range", "id": "progress_height", "label": "Bar height", "min": 1, "max": 8, "step": 1, "unit": "px", "default": 3 },
+
+    { "type": "header", "content": "Skip link" },
+    { "type": "checkbox", "id": "show_skip", "label": "Show skip-to-content link", "default": true },
+    { "type": "text", "id": "skip_label", "label": "Skip link text", "default": "Skip to content" },
+    { "type": "text", "id": "skip_target", "label": "Skip link target", "default": "#MainContent", "info": "The id of your theme's main content wrapper." },
+
+    { "type": "header", "content": "Global page styles" },
+    { "type": "paragraph", "content": "These apply to the whole page (body background, smooth scroll, scrollbar, text selection). They cannot be section-scoped, so they are injected separately. Turn off if your theme already handles them." },
+    { "type": "checkbox", "id": "apply_global", "label": "Apply global page styles", "default": true },
+    { "type": "color", "id": "page_bg", "label": "Page background", "default": "#0a0a0a" },
+    { "type": "color", "id": "page_fg", "label": "Page text", "default": "#ffffff" },
+    { "type": "checkbox", "id": "smooth_scroll", "label": "Smooth anchor scrolling", "default": true },
+    { "type": "checkbox", "id": "custom_scrollbar", "label": "Dark custom scrollbar", "default": true },
+    { "type": "checkbox", "id": "styled_selection", "label": "Red text selection", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "dropdown_menu",
+      "name": "t:pattern_header.dropdown_menu",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:pattern_header.label",
+          "info": "t:pattern_header.label_info"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:pattern_header.menu",
+          "info": "t:pattern_header.menu_info"
+        }
+      ]
+    },
+    {
+      "type": "utility_menu",
+      "name": "t:pattern_header.utility_menu",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:pattern_header.label",
+          "info": "t:pattern_header.label_info"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:pattern_header.menu",
+          "info": "t:pattern_header.menu_info"
+        }
+      ]
+    },
+    {
+      "type": "nav_link",
+      "name": "Desktop nav link",
+      "limit": 10,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Baseball" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    },
+    {
+      "type": "drawer_link",
+      "name": "Mobile drawer link",
+      "limit": 12,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Baseball" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 30,
+  "presets": [
+    {
+      "name": "Header + drawer",
+      "blocks": [
+        { "type": "dropdown_menu", "settings": { "label": "Products" } },
+        { "type": "dropdown_menu", "settings": { "label": "Collaborations" } },
+        { "type": "nav_link", "settings": { "label": "Wood Matters" } },
+        { "type": "nav_link", "settings": { "label": "FAQ" } },
+        { "type": "nav_link", "settings": { "label": "About Us" } },
+        { "type": "nav_link", "settings": { "label": "Contact Us" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

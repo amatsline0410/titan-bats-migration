@@ -1,0 +1,186 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "titan_terms_VdMKcR": {
+      "type": "titan-terms",
+      "blocks": {
+        "topic_CEV3PE": {
+          "type": "topic",
+          "settings": {
+            "heading": "Using the website",
+            "body": "<p>Using the site signifies acceptance of the agreement.</p>"
+          }
+        },
+        "topic_gcwfDw": {
+          "type": "topic",
+          "settings": {
+            "heading": "Ownership and complaints",
+            "body": "<p>Content rights are reserved; report suspected infringement to Titan.</p>"
+          }
+        },
+        "topic_AzJzQB": {
+          "type": "topic",
+          "settings": {
+            "heading": "Accounts",
+            "body": "<p>Protect credentials; report compromise. Account activity remains your responsibility.</p>"
+          }
+        },
+        "topic_yrzVnn": {
+          "type": "topic",
+          "settings": {
+            "heading": "Orders",
+            "body": "<p>Prices and availability may change; the source defines order acceptance.</p>"
+          }
+        },
+        "topic_QnQ6bH": {
+          "type": "topic",
+          "settings": {
+            "heading": "Website information",
+            "body": "<p>Information is unguaranteed; fitness participation and testimonial results carry caveats.</p>"
+          }
+        },
+        "topic_F6CywA": {
+          "type": "topic",
+          "settings": {
+            "heading": "Limitations",
+            "body": "<p>The agreement excludes implied promises and restricts recoverable damages.</p>"
+          }
+        },
+        "topic_wkhD3t": {
+          "type": "topic",
+          "settings": {
+            "heading": "Governing law",
+            "body": "<p>This agreement is governed by the laws of the State of Indiana.</p>"
+          }
+        },
+        "topic_K7Mmmr": {
+          "type": "topic",
+          "settings": {
+            "heading": "External links",
+            "body": "<p>Third-party links carry no endorsement or responsibility for their content.</p>"
+          }
+        },
+        "topic_QT4qQw": {
+          "type": "topic",
+          "settings": {
+            "heading": "Privacy",
+            "body": "<p>Consult the separate <a href=\"/pages/privacy-policy\" target=\"_blank\" title=\"Privacy Policy\">Privacy Policy</a>.</p>"
+          }
+        },
+        "topic_YwJ4Gr": {
+          "type": "topic",
+          "settings": {
+            "heading": "Updates",
+            "body": "<p>Changes may be announced on the site.</p>"
+          }
+        },
+        "topic_MNrnXr": {
+          "type": "topic",
+          "settings": {
+            "heading": "Securities",
+            "body": "<p>The site is not an offering of company securities.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "topic_CEV3PE",
+        "topic_gcwfDw",
+        "topic_AzJzQB",
+        "topic_yrzVnn",
+        "topic_QnQ6bH",
+        "topic_F6CywA",
+        "topic_wkhD3t",
+        "topic_K7Mmmr",
+        "topic_QT4qQw",
+        "topic_YwJ4Gr",
+        "topic_MNrnXr"
+      ],
+      "name": "Titan terms of service",
+      "settings": {
+        "eyebrow": "The details",
+        "heading": "Terms",
+        "heading_muted": "of service.",
+        "heading_tag": "h1",
+        "intro": "<p>The terms governing use of the Titan website.</p>",
+        "content_source": "store_policy",
+        "overview_note": "<p>A summary of the key terms for using the Titan website.</p>",
+        "source_revision": "03/02/2021",
+        "source_label": "",
+        "source_url": "",
+        "contact_heading": "Contact Titan Bats Inc.",
+        "contact_email": "todd@titanbats.com",
+        "contact_label": "Contact us",
+        "contact_url": "shopify://pages/contact",
+        "content_width": 1280,
+        "padding": 8,
+        "background": "#0a0a0a",
+        "text": "#ffffff",
+        "accent": "#e2231a",
+        "heading_font": "oswald_n6",
+        "body_font": "inter_n4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "titan_terms_VdMKcR"
+  ]
+}

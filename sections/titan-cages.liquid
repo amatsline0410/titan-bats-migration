@@ -1,0 +1,447 @@
+{% comment %}
+  Section contract: memberships, rentals and lessons from titanbats.com/titan-cages/.
+  Prices and savings are editable source-page copy, not Shopify product prices.
+  Native external links hand booking and membership signup to SimplyBook.
+  @example
+  Add "Titan cages" to a page template; edit membership blocks and booking links.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign color_id = 'titan-cages-' | append: section.id
+  assign rental_heading_tag = 'h2'
+  if s.heading_tag == 'h2'
+    assign rental_heading_tag = 'h3'
+  endif
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text, section_id: color_id, preset: 'content' %}
+{% style %}
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  #shopify-section-{{ section.id }} .titan-cages {
+    --titan-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --titan-heading-weight: {{ s.heading_font.weight }};
+    --titan-heading-style: {{ s.heading_font.style }};
+    --titan-heading-accent: {{ s.accent }};
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    --tcg-body-font: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --tcg-body-weight: {{ s.body_font.weight }};
+    --tcg-body-style: {{ s.body_font.style }};
+    --tcg-accent: {{ s.accent }};
+    --tcg-width: {{ s.content_width }}px;
+    --tcg-padding: {{ s.padding | times: 11.2 }}px;
+  }
+{% endstyle %}
+
+<div class="titan-cages titan-side-mesh-host color-custom-{{ color_id }}">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+  <div class="titan-cages__shell">
+    {% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, heading_tag: s.heading_tag, note_html: s.intro %}
+    {% capture actions %}
+      {% if s.booking_url != blank and s.booking_label != blank %}
+        <div>
+          <a class="button titan-cages__button" href="{{ s.booking_url | escape }}"{% if s.booking_url contains '//titanbats.simplybook.me/' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ s.booking_label | escape }} <span aria-hidden="true">&nearr;</span></a>
+          {% render 'simplybook-note', url: s.booking_url %}
+        </div>
+      {% endif %}
+      {% if s.coaches_url != blank and s.coaches_label != blank %}<a class="button-secondary titan-cages__button" href="{{ s.coaches_url | escape }}">{{ s.coaches_label | escape }}</a>{% endif %}
+    {% endcapture %}
+    {% assign actions = actions | strip %}
+    {% if actions != blank %}<div class="titan-cages__actions">{{ actions }}</div>{% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="titan-cages__memberships">
+        {% for block in section.blocks %}
+          {% liquid
+            assign m = block.settings
+            assign image_loading = 'lazy'
+            if section.index == 1 and forloop.index <= 2
+              assign image_loading = 'eager'
+            endif
+            assign membership_url = m.url | default: s.membership_url
+            assign membership_sizes = '(min-width: 1440px) 703px, (min-width: 750px) 44vw, 90vw'
+            assign plan_count_remainder = section.blocks.size | modulo: 2
+            if forloop.last and plan_count_remainder == 1
+              assign membership_sizes = '(min-width: 1440px) 1440px, 94vw'
+            endif
+          %}
+          <article class="titan-cages__membership" {{ block.shopify_attributes }}>
+            {% if m.image != blank or m.original_image == 'individual' or m.original_image == 'family' %}
+              <div class="titan-cages__media">
+                {% render 'titan-cages-image', image: m.image, original_image: m.original_image, alt: m.image_alt, loading: image_loading, sizes: membership_sizes %}
+              </div>
+            {% endif %}
+            <div class="titan-cages__membership-copy">
+              <div class="titan-cages__plan-header">
+                {% if m.heading != blank %}
+                  {% if s.heading_tag == 'h1' %}<h2 class="titan-cages__plan-name">{{ m.heading | escape }}</h2>{% else %}<h3 class="titan-cages__plan-name">{{ m.heading | escape }}</h3>{% endif %}
+                {% endif %}
+                {% if m.price != blank %}<p class="titan-cages__price">{{ m.price | escape }}{% if m.period != blank %}<span>{{ m.period | escape }}</span>{% endif %}</p>{% endif %}
+              </div>
+              {% if m.benefits != blank %}<div class="titan-cages__benefits">{{ m.benefits }}</div>{% endif %}
+              {% if membership_url != blank and m.button_label != blank %}
+                <div class="titan-cages__join">
+                  <a class="button titan-cages__button" href="{{ membership_url | escape }}"{% if membership_url contains '//titanbats.simplybook.me/' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ m.button_label | escape }} <span aria-hidden="true">&nearr;</span></a>
+                  {% render 'simplybook-note', url: membership_url %}
+                </div>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% capture rental_image %}{% render 'titan-cages-image', image: s.rental_image, original_image: s.rental_original_image, alt: s.rental_image_alt, sizes: '(min-width: 1530px) 1440px, 94vw' %}{% endcapture %}
+    {% assign rental_image = rental_image | strip %}
+    {% if s.rental_heading != blank or s.rental_heading_muted != blank or s.rental_body != blank or rental_image != blank %}
+      <div class="titan-cages__rentals">
+        {% render 'titan-section-heading', eyebrow: s.rental_eyebrow, heading: s.rental_heading, muted_heading: s.rental_heading_muted, heading_tag: rental_heading_tag, note_html: s.rental_body %}
+        {% if rental_image != blank %}<div class="titan-cages__media titan-cages__rental-media">{{ rental_image }}</div>{% endif %}
+        {% if s.booking_url != blank and s.rental_button_label != blank %}
+          <a class="button titan-cages__button" href="{{ s.booking_url | escape }}"{% if s.booking_url contains '//titanbats.simplybook.me/' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ s.rental_button_label | escape }} <span aria-hidden="true">&nearr;</span></a>
+          {% render 'simplybook-note', url: s.booking_url %}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .titan-cages {
+    --titan-side-mesh-gutter: 44.8px;
+    padding-block: clamp(0px, 8vw, var(--tcg-padding));
+    font-family: var(--tcg-body-font);
+    font-weight: var(--tcg-body-weight);
+    font-style: var(--tcg-body-style);
+    line-height: 1.65;
+    isolation: isolate;
+  }
+  .titan-cages *, .titan-cages *::before, .titan-cages *::after { box-sizing: border-box; }
+  .titan-cages__shell { position: relative; z-index: 2; inline-size: min(calc(100% - 44.8px), var(--tcg-width)); margin-inline: auto; }
+  .titan-cages__actions { display: flex; flex-wrap: wrap; align-items: start; gap: 11.2px; margin-block-end: 56px; }
+  .titan-cages__button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; max-inline-size: 100%; overflow-wrap: anywhere; text-align: center; }
+  .titan-cages__button span { flex: 0 0 auto; transition: transform var(--animation-speed) var(--animation-easing); }
+  .titan-cages__button:hover span { transform: translateX(4px); }
+  [dir='rtl'] .titan-cages__button span { transform: scaleX(-1); }
+  [dir='rtl'] .titan-cages__button:hover span { transform: scaleX(-1) translateX(4px); }
+  .titan-cages__memberships { display: grid; grid-template-columns: minmax(0, 1fr); gap: 33.6px; }
+  .titan-cages__membership { border-radius: var(--style-border-radius-component); display: flex; flex-direction: column; min-inline-size: 0; border: 1px solid var(--titan-heading-border); background: rgb(var(--color-foreground-rgb) / var(--opacity-5)); }
+  .titan-cages__media { border-radius: var(--style-border-radius-component); overflow: hidden; }
+  .titan-cages__image { display: block; inline-size: 100%; block-size: auto; }
+  .titan-cages__membership-copy { display: flex; flex: 1; flex-direction: column; gap: 22.4px; padding: clamp(22.4px, 3vw, 33.6px); border-block-start: 3px solid var(--tcg-accent); min-inline-size: 0; }
+  .titan-cages__plan-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 11.2px 22.4px; align-items: end; }
+  .titan-cages__plan-name { margin: 0; font-family: var(--titan-heading-font); font-weight: var(--titan-heading-weight); font-style: var(--titan-heading-style); font-size: clamp(28px, 3vw, 40px); line-height: 1.1; text-transform: uppercase; letter-spacing: -0.025em; overflow-wrap: anywhere; color: var(--color-foreground); }
+  .titan-cages__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; font-family: var(--titan-heading-font); font-size: 56px; font-weight: var(--titan-heading-weight); line-height: 1; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+  .titan-cages__price span { font-family: var(--tcg-body-font); font-weight: var(--tcg-body-weight); font-size: 13px; letter-spacing: normal; color: var(--color-foreground-muted); line-height: 1.65; }
+  .titan-cages__benefits { color: var(--color-foreground-muted); font-size: 14px; overflow-wrap: anywhere; }
+  .titan-cages__benefits ul { display: grid; gap: 11.2px; margin: 0; padding-inline-start: 20px; }
+  .titan-cages__benefits li::marker { color: var(--tcg-accent); }
+  .titan-cages__benefits p { margin-block: 0 11.2px; }
+  .titan-cages__benefits > :last-child { margin-block-end: 0; }
+  .titan-cages__benefits a { color: inherit; text-decoration: underline; }
+  .titan-cages__join { align-self: start; margin-block-start: auto; }
+  .titan-cages__rentals { margin-block-start: clamp(56px, 8vw, 112px); }
+  .titan-cages__rental-media { margin-block-end: 33.6px; border-radius: var(--style-border-radius-component); }
+  .titan-cages :focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+  @media (min-width: 750px) {
+    .titan-cages { --titan-side-mesh-gutter: 89.6px; }
+    .titan-cages__shell { inline-size: min(calc(100% - 89.6px), var(--tcg-width)); }
+    .titan-cages__memberships { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .titan-cages__membership:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .titan-cages__button span { transition: none; }
+    .titan-cages__button:hover span { transform: none; }
+    [dir='rtl'] .titan-cages__button:hover span { transform: scaleX(-1); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_cages.name",
+  "tag": "section",
+  "class": "section-titan-cages",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:titan_cages.eyebrow",
+      "default": "Make time for your game"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:titan_cages.heading",
+      "default": "Titan"
+    },
+    {
+      "type": "text",
+      "id": "heading_muted",
+      "label": "t:titan_cages.heading_muted",
+      "default": "cages."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_cages.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_cages.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_cages.section_heading"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:titan_cages.intro",
+      "default": "<p>A place to practice, train with a coach, or bring the team. Explore cage rentals, lessons and memberships with Titan.</p>"
+    },
+    {
+      "type": "text",
+      "id": "booking_label",
+      "label": "t:titan_cages.booking_label",
+      "default": "Book a cage"
+    },
+    {
+      "type": "url",
+      "id": "booking_url",
+      "label": "t:titan_cages.booking_url"
+    },
+    {
+      "type": "text",
+      "id": "coaches_label",
+      "label": "t:titan_cages.coaches_label",
+      "default": "Meet our coaches"
+    },
+    {
+      "type": "url",
+      "id": "coaches_url",
+      "label": "t:titan_cages.coaches_url"
+    },
+    {
+      "type": "url",
+      "id": "membership_url",
+      "label": "t:titan_cages.membership_url"
+    },
+    {
+      "type": "text",
+      "id": "rental_eyebrow",
+      "label": "t:titan_cages.rental_eyebrow",
+      "default": "Step into the cage"
+    },
+    {
+      "type": "text",
+      "id": "rental_heading",
+      "label": "t:titan_cages.rental_heading",
+      "default": "Cage rentals"
+    },
+    {
+      "type": "text",
+      "id": "rental_heading_muted",
+      "label": "t:titan_cages.rental_heading_muted",
+      "default": "& lessons."
+    },
+    {
+      "type": "richtext",
+      "id": "rental_body",
+      "label": "t:titan_cages.rental_body",
+      "default": "<p>Work on your softball swing with a coach, rent a small cage for individual practice, or bring a group to the live cages. Experienced instructors offer personalized coaching, with small, live and multiple-cage rental options to fit your training.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rental_button_label",
+      "label": "t:titan_cages.rental_button_label",
+      "default": "Book a session"
+    },
+    {
+      "type": "image_picker",
+      "id": "rental_image",
+      "label": "t:titan_cages.rental_image"
+    },
+    {
+      "type": "select",
+      "id": "rental_original_image",
+      "label": "t:titan_cages.rental_original_image",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:titan_cages.none"
+        },
+        {
+          "value": "lessons",
+          "label": "t:titan_cages.lessons_image"
+        }
+      ],
+      "default": "lessons"
+    },
+    {
+      "type": "text",
+      "id": "rental_image_alt",
+      "label": "t:titan_cages.rental_image_alt",
+      "default": "Lessons at Titan ? a hand-crafted maple bat."
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_cages.content_width",
+      "min": 800,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_cages.padding",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_cages.background",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:titan_cages.text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_cages.accent",
+      "default": "#e2231a"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "t:titan_cages.heading_font",
+      "default": "oswald_n6"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "t:titan_cages.body_font",
+      "default": "inter_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "membership",
+      "name": "t:titan_cages.membership",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:titan_cages.heading",
+          "default": "Individual membership"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "t:titan_cages.price",
+          "default": "$59"
+        },
+        {
+          "type": "text",
+          "id": "period",
+          "label": "t:titan_cages.period",
+          "default": "/ month"
+        },
+        {
+          "type": "richtext",
+          "id": "benefits",
+          "label": "t:titan_cages.benefits",
+          "default": "<ul><li>Six one-hour cage rentals each month</li><li>15% off Titan bats and your first lesson</li><li>Exclusive access to clinics and events</li><li>Over $3,600 in annual savings</li></ul>"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:titan_cages.image"
+        },
+        {
+          "type": "select",
+          "id": "original_image",
+          "label": "t:titan_cages.original_image",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:titan_cages.none"
+            },
+            {
+              "value": "individual",
+              "label": "t:titan_cages.individual_image"
+            },
+            {
+              "value": "family",
+              "label": "t:titan_cages.family_image"
+            }
+          ],
+          "default": "individual"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "t:titan_cages.image_alt",
+          "default": "Individual membership ? a Titan bat being turned on a lathe."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:titan_cages.button_label",
+          "default": "Join now"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:titan_cages.url",
+          "info": "t:titan_cages.url_info"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "t:titan_cages.name",
+      "settings": {
+        "booking_url": "https://titanbats.simplybook.me/v2/#book",
+        "coaches_url": "https://titanbats.com/our-coaches/",
+        "membership_url": "https://titanbats.simplybook.me/v2/#membership"
+      },
+      "blocks": [
+        {
+          "type": "membership",
+          "settings": {
+            "heading": "Individual membership",
+            "price": "$59",
+            "period": "/ month",
+            "original_image": "individual"
+          }
+        },
+        {
+          "type": "membership",
+          "settings": {
+            "heading": "Family membership",
+            "price": "$79",
+            "period": "/ month",
+            "original_image": "family",
+            "image_alt": "Family membership ? a Titan bat being finished by hand.",
+            "benefits": "<ul><li>Eight one-hour cage rentals each month</li><li>15% off Titan bats and your first lesson</li><li>Exclusive access to clinics and events</li><li>Over $4,800 in annual savings</li></ul>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

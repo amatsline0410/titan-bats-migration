@@ -1,0 +1,1023 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_cinematic_c7TNLx": {
+      "type": "hero-cinematic",
+      "blocks": {
+        "stat_y7Rki4": {
+          "type": "stat",
+          "settings": {
+            "value": "4",
+            "suffix": "",
+            "label": "Bat lines"
+          }
+        },
+        "stat_kDK8cA": {
+          "type": "stat",
+          "settings": {
+            "value": "1",
+            "suffix": "",
+            "label": "Custom clone"
+          }
+        },
+        "stat_JNGhWP": {
+          "type": "stat",
+          "settings": {
+            "value": "2026",
+            "suffix": "",
+            "label": "Made to order"
+          }
+        },
+        "spec_n6YhYN": {
+          "type": "spec",
+          "settings": {
+            "value": "Ash · Maple · Birch",
+            "label": "Billet stock"
+          }
+        },
+        "spec_aqNYea": {
+          "type": "spec",
+          "settings": {
+            "value": "−3 to −10",
+            "label": "Drop range"
+          }
+        },
+        "spec_w4TqkE": {
+          "type": "spec",
+          "settings": {
+            "value": "2–3 weeks",
+            "label": "Typical build"
+          }
+        }
+      },
+      "block_order": [
+        "stat_y7Rki4",
+        "stat_kDK8cA",
+        "stat_JNGhWP",
+        "spec_n6YhYN",
+        "spec_aqNYea",
+        "spec_w4TqkE"
+      ],
+      "name": "Cinematic hero",
+      "settings": {
+        "lightweight_mode": true,
+        "hero_video": "shopify://files/videos/hero video_253ba5d7-b74d-436f-abc0-f6443b9c8b60.mp4",
+        "video_url": "",
+        "autoplay": true,
+        "video_pause_label": "Pause background video",
+        "video_play_label": "Play background video",
+        "min_height": 100,
+        "header_offset": 82,
+        "min_height_mobile": 70,
+        "shell_width": 1280,
+        "collapse_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "text_align": "left",
+        "text_align_mobile": "left",
+        "focal_x": 50,
+        "focal_y": 50,
+        "focal_x_mobile": 50,
+        "focal_y_mobile": 50,
+        "eyebrow": "Custom wood bats for serious swings",
+        "title_line_1": "Built for",
+        "title_line_1_muted": false,
+        "title_line_2": "the box.",
+        "title_line_2_muted": false,
+        "title_line_3": "Finished by",
+        "title_line_3_muted": true,
+        "title_line_4": "hand.",
+        "title_line_4_muted": true,
+        "lede": "Titan Bat Company creates baseball, youth, softball and award bats with a workshop-first process made for players, teams and collectors who care about feel.",
+        "title_min": 46,
+        "title_max": 104,
+        "title_min_mobile": 52,
+        "title_max_mobile": 78,
+        "cta1_label": "Shop popular products",
+        "cta1_url": "shopify://collections/all",
+        "cta2_label": "Explore wood matters",
+        "cta2_url": "shopify://pages/wood-matters",
+        "tag_eyebrow": "Titan standard",
+        "tag_title": "Balanced feel",
+        "show_art_bars": true,
+        "show_seal": true,
+        "seal_text": "Custom wood bats · Hand finished · Logansport, Indiana ·",
+        "rule_left": "34.5\"",
+        "rule_right": "−3",
+        "animate_counters": true,
+        "counter_duration": 1500,
+        "show_mattes": false,
+        "matte_color": "#050505",
+        "matte_max": 44,
+        "matte_mobile": 14,
+        "show_brackets": true,
+        "show_duotone": true,
+        "duotone_opacity": 72,
+        "show_grain": true,
+        "grain_opacity": 20,
+        "show_scan": true,
+        "show_vignette": true,
+        "scrim_opacity": 94,
+        "ken_burns": true,
+        "grade_desaturate": 90,
+        "grade_contrast": 122,
+        "grade_brightness": 60,
+        "show_glow": true,
+        "glow_opacity": 16,
+        "show_mesh": true,
+        "mesh_flare": true,
+        "mesh_color": "#ffffff",
+        "mesh_size": 34,
+        "parallax_bg": 6,
+        "parallax_glow": -12,
+        "show_scroll_hint": false,
+        "scroll_hint_label": "Scroll",
+        "bg_color": "#0a0a0a",
+        "accent": "#e2231a",
+        "accent_hot": "#ff3125",
+        "muted_color": "#7c7c7c",
+        "eyebrow_color": "#9a9a9a",
+        "lede_color": "#d6d6d6",
+        "line_opacity": 14,
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    },
+    "ticker_strip_FGaX6N": {
+      "type": "ticker-strip",
+      "blocks": {
+        "word_8nd4cC": {
+          "type": "word",
+          "settings": {
+            "text": "Premium"
+          }
+        },
+        "word_tpgtje": {
+          "type": "word",
+          "settings": {
+            "text": "American"
+          }
+        },
+        "word_4gYpeT": {
+          "type": "word",
+          "settings": {
+            "text": "Quality"
+          }
+        },
+        "word_NzQgGf": {
+          "type": "word",
+          "settings": {
+            "text": "Original"
+          }
+        },
+        "word_Kppfpw": {
+          "type": "word",
+          "settings": {
+            "text": "1776 Limited Edition"
+          }
+        }
+      },
+      "block_order": [
+        "word_8nd4cC",
+        "word_tpgtje",
+        "word_4gYpeT",
+        "word_NzQgGf",
+        "word_Kppfpw"
+      ],
+      "name": "Word ticker",
+      "settings": {
+        "bg_color": "#111111",
+        "show_borders": true,
+        "line_color": "#ffffff",
+        "line_opacity": 14,
+        "padding_block": 14,
+        "padding_block_mobile": 12,
+        "show_on_mobile": true,
+        "mobile_breakpoint": 640,
+        "heading_font": "assistant_n4",
+        "load_google_fonts": true,
+        "font_min": 26,
+        "font_max": 44,
+        "font_min_mobile": 22,
+        "font_max_mobile": 34,
+        "font_weight": 500,
+        "fill_words": false,
+        "fill_color": "#ffffff",
+        "stroke_color": "#ffffff",
+        "stroke_opacity": 32,
+        "stroke_width": 1,
+        "gap": 34,
+        "gap_mobile": 24,
+        "separator": "·",
+        "dot_color": "#e2231a",
+        "dot_size": 26,
+        "dot_size_mobile": 20,
+        "speed": 30,
+        "speed_mobile": 24,
+        "direction": "left",
+        "pause_on_hover": true,
+        "pause_label": "Pause the scrolling word strip",
+        "play_label": "Play the scrolling word strip"
+      }
+    },
+    "build_steps_MfGtzX": {
+      "type": "build-steps",
+      "blocks": {
+        "step_H99n3d": {
+          "type": "step",
+          "settings": {
+            "icon": "billet",
+            "title": "Hand-picked billets",
+            "text": "Straight grain, chosen by density — not pulled off a pallet."
+          }
+        },
+        "step_q4fNbr": {
+          "type": "step",
+          "settings": {
+            "icon": "lathe",
+            "title": "Turned to your profile",
+            "text": "Barrel, taper and knob cut to your model or your cloned gamer."
+          }
+        },
+        "step_4hVD6k": {
+          "type": "step",
+          "settings": {
+            "icon": "scale",
+            "title": "Weighed and balanced",
+            "text": "Swing-checked so the drop you order is the drop you feel."
+          }
+        },
+        "step_R4M4CH": {
+          "type": "step",
+          "settings": {
+            "icon": "engrave",
+            "title": "Engraved in-house",
+            "text": "Logos, names and dates finished on-site before it ships."
+          }
+        }
+      },
+      "block_order": [
+        "step_H99n3d",
+        "step_q4fNbr",
+        "step_4hVD6k",
+        "step_R4M4CH"
+      ],
+      "name": "Build steps strip",
+      "settings": {
+        "aria_label": "How a Titan bat is built",
+        "columns": 4,
+        "columns_tablet": 2,
+        "columns_mobile": 1,
+        "shell_width": 1280,
+        "pad_min": 48,
+        "pad_max": 72,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true,
+        "title_min": 19,
+        "title_max": 19,
+        "bg_color": "#0a0a0a",
+        "text_color": "#ffffff",
+        "body_color": "#9c9c9c",
+        "accent": "#e2231a",
+        "line_color": "#ffffff",
+        "line_opacity": 14,
+        "show_art": true,
+        "art_color": "#ffffff",
+        "art_opacity": 55,
+        "stagger": 80
+      }
+    },
+    "product_favorites_XnXTdJ": {
+      "type": "product-favorites",
+      "blocks": {
+        "product_card_UjG8RY": {
+          "type": "product_card",
+          "settings": {
+            "layout": "feature",
+            "span_override": 0,
+            "product": "",
+            "media_style": "photo",
+            "focal_x": 50,
+            "focal_y": 50,
+            "flag": "Featured",
+            "eyebrow": "Teams & sponsors",
+            "title": "Award Bats",
+            "description": "Celebrate your company or season with a personalized award bat engraved with your logo. Presentation-grade finish for milestone moments.",
+            "price": "$135.00",
+            "url": "",
+            "link_label": "View options",
+            "quick_action": "add"
+          }
+        },
+        "product_card_zkCqbn": {
+          "type": "product_card",
+          "settings": {
+            "layout": "wide",
+            "span_override": 0,
+            "product": "",
+            "media_style": "bat",
+            "focal_x": 50,
+            "focal_y": 50,
+            "flag": "",
+            "eyebrow": "Custom profile",
+            "title": "Clone Your Bat",
+            "description": "Send the swing you trust. Titan recreates the profile with careful balance and hand finish detail.",
+            "price": "$175.00",
+            "url": "",
+            "link_label": "View product",
+            "quick_action": "add"
+          }
+        },
+        "product_card_D43mUg": {
+          "type": "product_card",
+          "settings": {
+            "layout": "standard",
+            "span_override": 0,
+            "product": "",
+            "media_style": "bat",
+            "focal_x": 50,
+            "focal_y": 50,
+            "flag": "",
+            "eyebrow": "",
+            "title": "AY85 — (Mookie Model)",
+            "description": "Medium barrel, balanced swing — quick and powerful through the zone.",
+            "price": "$155.00",
+            "url": "",
+            "link_label": "View",
+            "quick_action": "add"
+          }
+        },
+        "product_card_YUTnpx": {
+          "type": "product_card",
+          "settings": {
+            "layout": "standard",
+            "span_override": 0,
+            "product": "",
+            "media_style": "bat",
+            "focal_x": 50,
+            "focal_y": 50,
+            "flag": "",
+            "eyebrow": "",
+            "title": "L1:37 Baseball — (AP5)",
+            "description": "The most popular Titan bat: balanced feel with a larger barrel.",
+            "price": "$155.00",
+            "url": "",
+            "link_label": "View",
+            "quick_action": "add"
+          }
+        }
+      },
+      "block_order": [
+        "product_card_UjG8RY",
+        "product_card_zkCqbn",
+        "product_card_D43mUg",
+        "product_card_YUTnpx"
+      ],
+      "name": "Product favorites",
+      "settings": {
+        "eyebrow": "Most popular products",
+        "heading": "Player favorites,",
+        "heading_muted": "shop-ready.",
+        "note": "The catalog highlights, redesigned with a sharper product hierarchy for players, coaches and sports buyers.",
+        "h2_min": 34,
+        "h2_max": 60,
+        "shell_width": 1280,
+        "pad_min": 64,
+        "pad_max": 128,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "stagger": 80,
+        "quick_label": "Quick view",
+        "quick_adding_label": "Adding…",
+        "quick_added_label": "Added to cart",
+        "quick_error_label": "Try again",
+        "bg_color": "#f2f2f0",
+        "text_color": "#0d0d0d",
+        "muted_color": "#9d9d9d",
+        "body_color": "#7c7c7c",
+        "card_color": "#ffffff",
+        "card_text": "#0d0d0d",
+        "card_eyebrow": "#6d6d6d",
+        "card_body": "#6b6b6b",
+        "accent": "#e2231a",
+        "accent_hot": "#ff3125",
+        "line_color": "#000000",
+        "line_opacity": 12,
+        "rule_color": "#000000",
+        "show_art_word": true,
+        "art_word": "Favorites",
+        "show_art_dots": true,
+        "art_color": "#000000",
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    },
+    "category_tiles_bT984g": {
+      "type": "category-tiles",
+      "blocks": {
+        "tile_Tn9V7y": {
+          "type": "tile",
+          "settings": {
+            "style": "banner",
+            "focal_x": 50,
+            "focal_y": 50,
+            "url": "",
+            "aria_label": "Shop Titan Cages",
+            "eyebrow": "Titan cages",
+            "text": "Training environments, cage setups and practice solutions for players who repeat the right swing.",
+            "link_label": "Explore cages"
+          }
+        },
+        "tile_JpdXA4": {
+          "type": "tile",
+          "settings": {
+            "style": "tile",
+            "focal_x": 50,
+            "focal_y": 50,
+            "url": "",
+            "aria_label": "Shop baseball bats",
+            "eyebrow": "",
+            "text": "",
+            "link_label": ""
+          }
+        },
+        "tile_rQbUzp": {
+          "type": "tile",
+          "settings": {
+            "style": "tile",
+            "focal_x": 50,
+            "focal_y": 50,
+            "url": "",
+            "aria_label": "Shop youth bats",
+            "eyebrow": "",
+            "text": "",
+            "link_label": ""
+          }
+        },
+        "tile_fBnPBF": {
+          "type": "tile",
+          "settings": {
+            "style": "tile",
+            "focal_x": 50,
+            "focal_y": 50,
+            "url": "",
+            "aria_label": "Shop softball bats",
+            "eyebrow": "",
+            "text": "",
+            "link_label": ""
+          }
+        },
+        "tile_ycCxVy": {
+          "type": "tile",
+          "settings": {
+            "style": "tile",
+            "focal_x": 50,
+            "focal_y": 50,
+            "url": "",
+            "aria_label": "Shop award bats",
+            "eyebrow": "",
+            "text": "",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "tile_Tn9V7y",
+        "tile_JpdXA4",
+        "tile_rQbUzp",
+        "tile_fBnPBF",
+        "tile_ycCxVy"
+      ],
+      "name": "Category tiles",
+      "settings": {
+        "eyebrow": "Shop by discipline",
+        "heading": "Built around",
+        "heading_muted": "your game.",
+        "note": "Bold imagery, hard edges and quick paths to the right product — cages, baseball, youth, softball and award.",
+        "h2_min": 34,
+        "h2_max": 60,
+        "columns": 2,
+        "columns_mobile": 1,
+        "gap": 10,
+        "banner_ratio": "2240/800",
+        "banner_min_tablet": 300,
+        "banner_min_mobile": 280,
+        "tile_ratio_mobile": "1/1",
+        "shell_width": 1280,
+        "pad_min": 64,
+        "pad_max": 128,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "stagger": 60,
+        "grayscale": 100,
+        "show_spotlight": true,
+        "show_sheen": true,
+        "show_grain": true,
+        "bg_color": "#0a0a0a",
+        "text_color": "#ffffff",
+        "muted_color": "#7c7c7c",
+        "body_color": "#7c7c7c",
+        "accent": "#e2231a",
+        "line_color": "#ffffff",
+        "line_opacity": 14,
+        "rule_color": "#ffffff",
+        "show_art": true,
+        "art_color": "#ffffff",
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    },
+    "wood_species_iM3cCj": {
+      "type": "wood-species",
+      "blocks": {
+        "wood_H6kHhi": {
+          "type": "wood",
+          "settings": {
+            "species": "ash",
+            "title": "Ash",
+            "text": "Flexible with a wide grain and a forgiving feel through contact. Lighter for its length, so it suits a longer barrel.",
+            "spec1_label": "Grain",
+            "spec1_value": "Open, visible",
+            "spec2_label": "Density",
+            "spec2_value": "Lighter",
+            "spec3_label": "Feel",
+            "spec3_value": "Flexible",
+            "custom_base": "#cdb68c",
+            "custom_light": "#dccaa4",
+            "custom_dark": "#b39a70",
+            "custom_gap": 13,
+            "custom_gap2": 29,
+            "custom_grain_a": 20,
+            "custom_grain_b": 13
+          }
+        },
+        "wood_ThY9Qe": {
+          "type": "wood",
+          "settings": {
+            "species": "maple",
+            "title": "Maple",
+            "text": "Dense and hard with a tight closed grain. Stiff through the zone, which is why most pro-profile bats start here.",
+            "spec1_label": "Grain",
+            "spec1_value": "Tight, closed",
+            "spec2_label": "Density",
+            "spec2_value": "Heaviest",
+            "spec3_label": "Feel",
+            "spec3_value": "Stiff, hard",
+            "custom_base": "#cdb68c",
+            "custom_light": "#dccaa4",
+            "custom_dark": "#b39a70",
+            "custom_gap": 13,
+            "custom_gap2": 29,
+            "custom_grain_a": 20,
+            "custom_grain_b": 13
+          }
+        },
+        "wood_gAUaCk": {
+          "type": "wood",
+          "settings": {
+            "species": "birch",
+            "title": "Birch",
+            "text": "Sits between the two — some give on contact, and the surface hardens over the first weeks of use.",
+            "spec1_label": "Grain",
+            "spec1_value": "Fine, even",
+            "spec2_label": "Density",
+            "spec2_value": "Middle",
+            "spec3_label": "Feel",
+            "spec3_value": "Balanced",
+            "custom_base": "#cdb68c",
+            "custom_light": "#dccaa4",
+            "custom_dark": "#b39a70",
+            "custom_gap": 13,
+            "custom_gap2": 29,
+            "custom_grain_a": 20,
+            "custom_grain_b": 13
+          }
+        }
+      },
+      "block_order": [
+        "wood_H6kHhi",
+        "wood_ThY9Qe",
+        "wood_gAUaCk"
+      ],
+      "name": "Wood species",
+      "settings": {
+        "eyebrow": "Pick your blank",
+        "heading": "Three woods,",
+        "heading_muted": "three feels.",
+        "heading_tag": "h2",
+        "note": "General characteristics of each species. Tell the shop how you swing and they will point you at the right blank.",
+        "h2_min": 34,
+        "h2_max": 60,
+        "columns": 3,
+        "columns_tablet": 1,
+        "swatch_height": 132,
+        "card_title_size": 30,
+        "card_title_size_mobile": 26,
+        "shell_width": 1280,
+        "pad_min": 64,
+        "pad_max": 128,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "stagger": 80,
+        "bg_color": "#0a0a0a",
+        "text_color": "#ffffff",
+        "muted_color": "#7c7c7c",
+        "body_color": "#7c7c7c",
+        "card_color": "#171717",
+        "card_hover_color": "#1e1e1e",
+        "card_body": "#a8a8a8",
+        "spec_label_color": "#7c7c7c",
+        "accent": "#e2231a",
+        "line_color": "#ffffff",
+        "line_opacity": 14,
+        "rule_color": "#ffffff",
+        "show_art": true,
+        "art_color": "#ffffff",
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    },
+    "process_steps_iR7HT8": {
+      "type": "process-steps",
+      "blocks": {
+        "step_hfaqa3": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Select the right blank",
+            "text": "Ash, maple or birch chosen for straight grain and density that matches the swing you describe — not the one on a spec sheet.",
+            "rail_label": "Select",
+            "focal_x": 50,
+            "focal_y": 50
+          }
+        },
+        "step_y4krHk": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Turn the profile",
+            "text": "Barrel diameter, handle taper and knob shape cut to your model or cloned from the gamer you send in.",
+            "rail_label": "Turn",
+            "focal_x": 50,
+            "focal_y": 50
+          }
+        },
+        "step_jnkmmR": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Balance and weigh",
+            "text": "Every bat is weighed and swing-checked so the drop you order is the drop you feel in the box.",
+            "rail_label": "Balance",
+            "focal_x": 50,
+            "focal_y": 50
+          }
+        },
+        "step_nEtPPU": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Finish by hand",
+            "text": "Sanded, sealed, branded and engraved in-house. Cupped on request, boxed and shipped from Logansport.",
+            "rail_label": "Finish",
+            "focal_x": 50,
+            "focal_y": 50
+          }
+        }
+      },
+      "block_order": [
+        "step_hfaqa3",
+        "step_y4krHk",
+        "step_jnkmmR",
+        "step_nEtPPU"
+      ],
+      "name": "Process steps",
+      "settings": {
+        "eyebrow": "Wood matters",
+        "heading": "Every bat,",
+        "heading_muted": "built the same way.",
+        "lede": "Every Titan starts as a hand-picked billet and ends as a bat with a number on it. Four steps, no shortcuts.",
+        "cta_label": "Talk to the shop",
+        "cta_url": "",
+        "show_meter": true,
+        "show_rail": true,
+        "sticky_top": 120,
+        "h2_min": 34,
+        "h2_max": 60,
+        "media_width": 210,
+        "media_on_mobile": false,
+        "media_grayscale": 100,
+        "shell_width": 1280,
+        "pad_min": 64,
+        "pad_max": 128,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "bg_color": "#f2f2f0",
+        "text_color": "#0d0d0d",
+        "muted_color": "#9d9d9d",
+        "body_color": "#5f5f5f",
+        "card_color": "#ffffff",
+        "card_text": "#0d0d0d",
+        "card_body": "#6b6b6b",
+        "rail_color": "#9a9a9a",
+        "rail_number_color": "#b5b5b5",
+        "accent": "#e2231a",
+        "accent_hot": "#ff3125",
+        "btn_bg": "#0a0a0a",
+        "btn_fg": "#ffffff",
+        "line_color": "#000000",
+        "line_opacity": 12,
+        "show_art_word": true,
+        "art_word": "Wood",
+        "art_color": "#000000",
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    },
+    "about_collage_HrXLXH": {
+      "type": "about-collage",
+      "blocks": {
+        "check_qWpVFQ": {
+          "type": "check",
+          "settings": {
+            "title": "FAQ-ready guidance",
+            "text": "Clear answers on sizing, order timing, cage questions and custom bat details."
+          }
+        },
+        "check_JxLaak": {
+          "type": "check",
+          "settings": {
+            "title": "Direct contact",
+            "text": "Reach the shop for special orders, team awards and product questions."
+          }
+        },
+        "check_kqeHUk": {
+          "type": "check",
+          "settings": {
+            "title": "Made in Indiana",
+            "text": "Turned, balanced and hand-finished in Logansport — never drop-shipped."
+          }
+        }
+      },
+      "block_order": [
+        "check_qWpVFQ",
+        "check_JxLaak",
+        "check_kqeHUk"
+      ],
+      "name": "About collage",
+      "settings": {
+        "eyebrow": "About us",
+        "heading": "A workshop store",
+        "heading_muted": "with a player mindset.",
+        "body": "Titan Bat Company keeps the focus clear: baseball, youth, award bats, softball and cages. The experience gives every visitor a faster path to products, information and contact.",
+        "cta_label": "Contact us",
+        "cta_url": "",
+        "h2_min": 34,
+        "h2_max": 60,
+        "image_1_alt": "Titan craftsman turning a bat on the lathe",
+        "image_1_focal_x": 50,
+        "image_1_focal_y": 50,
+        "image_2_alt": "Hand-marked billets stacked in the shop",
+        "image_2_focal_x": 50,
+        "image_2_focal_y": 50,
+        "photo_ratio": "21/9",
+        "photo_grayscale": 100,
+        "parallax_top": 5,
+        "parallax_bottom": -4,
+        "quote_eyebrow": "Wood matters",
+        "quote": "Grain. Weight. Balance. Sound.",
+        "quote_bg": "#0a0a0a",
+        "quote_fg": "#ffffff",
+        "stat_number": "100",
+        "stat_label": "% made to order",
+        "animate_counter": true,
+        "counter_duration": 1500,
+        "stat_bg": "#f2f2f0",
+        "stat_label_color": "#6d6d6d",
+        "collage_side": "left",
+        "shell_width": 1280,
+        "pad_min": 64,
+        "pad_max": 128,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "stagger": 60,
+        "bg_color": "#ffffff",
+        "text_color": "#0d0d0d",
+        "muted_color": "#9d9d9d",
+        "body_color": "#5f5f5f",
+        "check_body_color": "#6f6f6f",
+        "accent": "#e2231a",
+        "accent_hot": "#ff3125",
+        "btn_bg": "#0a0a0a",
+        "btn_fg": "#ffffff",
+        "line_color": "#000000",
+        "line_opacity": 12,
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    },
+    "numbers_band_fmB3EY": {
+      "type": "numbers-band",
+      "blocks": {
+        "stat_9T7zQE": {
+          "type": "stat",
+          "settings": {
+            "value": "4",
+            "suffix": "",
+            "label": "Bat lines"
+          }
+        },
+        "stat_cRWm9t": {
+          "type": "stat",
+          "settings": {
+            "value": "12",
+            "suffix": "+",
+            "label": "Stock profiles"
+          }
+        },
+        "stat_FzzXzQ": {
+          "type": "stat",
+          "settings": {
+            "value": "14",
+            "suffix": "days",
+            "label": "Typical build"
+          }
+        },
+        "stat_xqcyeL": {
+          "type": "stat",
+          "settings": {
+            "value": "1",
+            "suffix": "",
+            "label": "Shop, Logansport IN"
+          }
+        }
+      },
+      "block_order": [
+        "stat_9T7zQE",
+        "stat_cRWm9t",
+        "stat_FzzXzQ",
+        "stat_xqcyeL"
+      ],
+      "name": "Numbers band",
+      "settings": {
+        "bg_color": "#e2231a",
+        "text_color": "#ffffff",
+        "label_opacity": 85,
+        "rule_color": "#ffffff",
+        "rule_opacity": 35,
+        "chevron_opacity": 16,
+        "pad_min": 40,
+        "pad_max": 64,
+        "shell_width": 1280,
+        "columns": 4,
+        "columns_tablet": 2,
+        "columns_mobile": 2,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "number_min": 38,
+        "number_max": 64,
+        "number_max_mobile": 44,
+        "animate_counters": true,
+        "counter_duration": 1500,
+        "stagger": 80,
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    },
+    "testimonials_HzEy7g": {
+      "type": "testimonials",
+      "blocks": {
+        "quote_BCt39R": {
+          "type": "quote",
+          "settings": {
+            "quote": "Sent in my gamer, got back a clone that felt identical off the barrel. Same balance point, same sound.",
+            "name": "Marcus D.",
+            "role": "College infielder",
+            "initials": ""
+          }
+        },
+        "quote_nWynxW": {
+          "type": "quote",
+          "settings": {
+            "quote": "We ordered award bats for the whole sponsor group. Engraving was clean and the finish looked like a display piece.",
+            "name": "Erin T.",
+            "role": "Team coordinator",
+            "initials": ""
+          }
+        },
+        "quote_LrR4mW": {
+          "type": "quote",
+          "settings": {
+            "quote": "My son moved to the youth L1:37 and stopped fighting the barrel. The weight was exactly what they said.",
+            "name": "Ray P.",
+            "role": "Travel-ball parent",
+            "initials": ""
+          }
+        }
+      },
+      "block_order": [
+        "quote_BCt39R",
+        "quote_nWynxW",
+        "quote_LrR4mW"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "eyebrow": "From the dugout",
+        "heading": "Swings that",
+        "heading_muted": "came back for more.",
+        "note": "",
+        "h2_min": 34,
+        "h2_max": 60,
+        "columns": 3,
+        "columns_tablet": 1,
+        "shell_width": 1280,
+        "pad_min": 64,
+        "pad_max": 128,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "stagger": 80,
+        "bg_color": "#0a0a0a",
+        "text_color": "#ffffff",
+        "muted_color": "#7c7c7c",
+        "quote_color": "#e2e2e2",
+        "card_color": "#171717",
+        "card_hover_color": "#1e1e1e",
+        "accent": "#e2231a",
+        "line_color": "#ffffff",
+        "line_opacity": 14,
+        "rule_color": "#ffffff",
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    },
+    "newsletter_signup_wtQYXH": {
+      "type": "newsletter-signup",
+      "name": "Newsletter signup",
+      "settings": {
+        "eyebrow": "Newsletter signup",
+        "heading": "Get shop drops",
+        "heading_muted": "and bat notes.",
+        "h3_min": 26,
+        "h3_max": 38,
+        "email_label": "Email address",
+        "placeholder": "Enter your email address",
+        "button_label": "Subscribe",
+        "customer_tag": "newsletter",
+        "success_message": "You are on the list — shop drops incoming.",
+        "error_message": "Enter a valid email address.",
+        "success_color": "#4ade80",
+        "shell_width": 1280,
+        "pad_min": 48,
+        "pad_max": 72,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "bg_color": "#0a0a0a",
+        "panel_color": "#171717",
+        "text_color": "#ffffff",
+        "muted_color": "#7c7c7c",
+        "placeholder_color": "#767676",
+        "accent": "#e2231a",
+        "accent_hot": "#ff3125",
+        "line_color": "#ffffff",
+        "line_opacity": 14,
+        "show_glow": true,
+        "show_art": true,
+        "art_color": "#ffffff",
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    }
+  },
+  "order": [
+    "hero_cinematic_c7TNLx",
+    "ticker_strip_FGaX6N",
+    "build_steps_MfGtzX",
+    "product_favorites_XnXTdJ",
+    "category_tiles_bT984g",
+    "wood_species_iM3cCj",
+    "process_steps_iR7HT8",
+    "about_collage_HrXLXH",
+    "numbers_band_fmB3EY",
+    "testimonials_HzEy7g",
+    "newsletter_signup_wtQYXH"
+  ]
+}

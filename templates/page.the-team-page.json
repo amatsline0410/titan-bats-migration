@@ -1,0 +1,145 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "titan_team_WaUKi4": {
+      "type": "titan-team",
+      "blocks": {
+        "member_MArA84": {
+          "type": "member",
+          "settings": {
+            "original_portrait": "todd-stephens",
+            "image_alt": "",
+            "name": "Todd Stephens",
+            "role": "Entrepreneur & collegiate player",
+            "biography": "<p>Todd Stephens is a successful entrepreneur with over 23 years of experience in the medical device industry. After playing collegiate baseball at Indiana State University, he started his career with Stryker, a Fortune 500 company, before continuing as an area sales director for start-up spine implant companies. Todd is currently a manager at SurGenTec, where he actively manages the Midwest and East Coast regions.</p><p>Alongside that career, Todd invested in and started the Titan Bat Company, which manufactures baseball bats and recently opened indoor batting cages to the community. </p>\n\n<p>Throughout his career, Todd has remained passionate about sports and dedicated to helping people. He believes that his success is rooted in his commitment to teamwork, collaboration, and innovation. Today, he continues to inspire others through his entrepreneurial ventures.</p>"
+          }
+        },
+        "member_HMfNpN": {
+          "type": "member",
+          "settings": {
+            "original_portrait": "trampas-young",
+            "image_alt": "",
+            "name": "Trampas Young",
+            "role": "Craftsmanship & community",
+            "biography": "<p>Trampas Young began his journey of faith over two decades ago when he accepted Jesus Christ as his Savior at a Christian rock concert. This moment transformed his life, guiding his professional and personal mission. With nearly 30 years of experience as a juvenile correctional professional in Indiana, Trampas has impacted countless lives, mentoring troubled youth and becoming a respected role model known affectionately as &ldquo;Superman.&rdquo;</p>\n\n<p>Beyond his career, Trampas has shared his faith through youth ministry, life groups, and coaching youth sports. His passion for baseball and a conversation with his grandfather inspired him to start crafting wooden bats, which grew into Titan Bats. From its humble beginnings, Titan Bats has become a platform for sharing Trampas&rsquo; faith and providing high-quality bats to players while fostering personal growth both on and off the field.</p>"
+          }
+        },
+        "member_V8AkHt": {
+          "type": "member",
+          "settings": {
+            "original_portrait": "phil-williams",
+            "image_alt": "",
+            "name": "Phil Williams",
+            "role": "Leadership & team development",
+            "biography": "<p>With more than 25 years of performance-based management experience within top firms and public institutions, Phil Williams offers well-honed, proven abilities as the creator, forward-thinker, and driver of initiatives that have consistently delivered outstanding results.</p>\n\n<p>Phil's career has been accelerated based on his ability to deliver solutions, build and coach teams, and create strategies that continually improve and expand company operations amidst rigid challenges. It is through this experience that he has developed exceptional leadership, communication and interpersonal capabilities that allow Phil to lead teams to exceptional results while creating an environment of continual improvement for the client experience.</p>"
+          }
+        },
+        "member_LURtxn": {
+          "type": "member",
+          "settings": {
+            "original_portrait": "sherard-clinkscales",
+            "image_alt": "",
+            "name": "Sherard Clinkscales",
+            "role": "President, Titan Bats",
+            "biography": "<p>Sherard Clinkscales is a respected sports executive and former professional athlete whose career spans collegiate athletics, Major League Baseball, and entrepreneurial leadership. As President of Titan Bats, he brings a legacy of strategic vision, talent development, and a deep respect for the game&rsquo;s traditions.</p>\n\n<p>A 1992 first-round draft pick of the Kansas City Royals (31st overall), Sherard began his journey in professional baseball with firsthand experience of elite competition. He later served as a scout for the Atlanta Braves and held a front office role with the Tampa Bay Rays, gaining a comprehensive view of player evaluation and organizational strategy. His coaching tenure at Notre Dame further sharpened his leadership skills and commitment to athlete development.</p>\n\n<p>As Athletic Director at Indiana State University, Sherard led initiatives that elevated program standards and fostered a culture of excellence. Today, at Titan Bats, he channels his multifaceted experience into building a brand that honors the spirit of sport and inspires the next generation on and off the field.</p>"
+          }
+        },
+        "member_JakeSa": {
+          "type": "member",
+          "settings": {
+            "original_portrait": "placeholder",
+            "image_alt": "",
+            "name": "Jake",
+            "role": "Sales Associate",
+            "biography": "<p>Jake is a Sales Associate at Titan Bat Company and is often the first person players, parents and coaches talk to. He helps customers choose the right wood, model, length and finish for their swing, and guides them through custom orders from the first question to the day their bat ships.</p><p>Jake shares the team&rsquo;s love of the game and its commitment to the people who play it. Whether you are ordering your first wood bat or outfitting a whole team, he is happy to help you find the bat that fits.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "member_MArA84",
+        "member_HMfNpN",
+        "member_V8AkHt",
+        "member_LURtxn",
+        "member_JakeSa"
+      ],
+      "name": "Titan team",
+      "settings": {
+        "heading": "The team.",
+        "eyebrow": "Meet Titan",
+        "heading_muted": "",
+        "heading_tag": "h1",
+        "intro": "<p>A shared love of baseball. A commitment to the people who play it. Meet the people behind Titan Bat Company.</p>",
+        "content_width": 1280,
+        "padding": 8,
+        "alternate": true,
+        "background": "#0a0a0a",
+        "text": "#ffffff",
+        "accent": "#e2231a",
+        "heading_font": "oswald_n6",
+        "body_font": "inter_n4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "titan_team_WaUKi4"
+  ]
+}

@@ -1,0 +1,19 @@
+{% comment %}
+  Prints a whole number with a comma thousands separator (1776 -> 1,776).
+
+  @param {number} number - Whole number below one million.
+
+  @example
+  {% render 'collab-number', number: 1776 %}
+{% endcomment %}
+{%- liquid
+  assign whole = number | floor
+  if whole >= 1000
+    assign thousands = whole | divided_by: 1000
+    assign rest = whole | modulo: 1000
+    assign rest_padded = rest | prepend: '00' | slice: -3, 3
+    echo thousands | append: ',' | append: rest_padded
+  else
+    echo whole
+  endif
+-%}

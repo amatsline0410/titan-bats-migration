@@ -1,0 +1,16 @@
+{% doc %}
+  Renders all levels of Shopify menu links as semantic nested lists.
+  @param {object[]} links - Navigation links, including any nested children.
+  @example
+  {% render 'tb-header-menu-links', links: block.settings.menu.links %}
+{% enddoc %}
+<ul class="tb-menu__list">
+  {% for link in links %}
+    <li>
+      <a class="tb-menu__link" href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {% if link.links != blank %}
+        {% render 'tb-header-menu-links', links: link.links %}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

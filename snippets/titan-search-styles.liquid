@@ -1,0 +1,101 @@
+{% doc %}
+  Shared search page and predictive-overlay presentation. Render in the modal
+  before suggestions arrive so response fragments already have their CSS.
+
+  @param {boolean} [load_fonts] - Emit the shared font once from the global search modal.
+
+  @example
+  {% render 'titan-search-styles', load_fonts: true %}
+{% enddoc %}
+
+{% if load_fonts and settings.search_use_theme_fonts == false %}
+  {% style %}
+    @font-face {
+      font-family: 'TitanSearchHeading';
+      src: url({{ 'collab-font-7.ttf' | asset_url }}) format('truetype');
+      font-weight: 600;
+      font-display: swap;
+    }
+    .titan-search {
+      --font-heading--family: 'TitanSearchHeading', sans-serif;
+      --font-heading--weight: 600;
+    }
+  {% endstyle %}
+{% endif %}
+
+{% stylesheet %}
+  .titan-search {
+    --titan-side-mesh-gutter: calc(var(--page-margin) * 2);
+    --titan-heading-accent: var(--color-primary-button-background);
+    --titan-heading-color: var(--color-foreground);
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+
+    min-inline-size: 0;
+    color: var(--color-foreground);
+    font-family: var(--font-body--family);
+  }
+
+  .titan-search > .titan-side-mesh { grid-column: 1 / -1; }
+  .titan-search .search-page__header { min-inline-size: 0; }
+  .titan-search .titan-section-heading { margin-block-end: 22.4px; }
+  .titan-search .titan-section-heading__block h1 { margin: 0; overflow-wrap: anywhere; }
+  .titan-search .titan-section-heading__row { padding-block-end: 22.4px; }
+  .titan-search .search-page-input__parent { gap: 11.2px; margin-block: 0; }
+  .titan-search search-page-input-component { gap: 11.2px; margin-block: 0; background: transparent; }
+  .titan-search .search-page-input { min-block-size: 56px; font-size: 16px; }
+  .titan-search .search-page-input__submit { min-block-size: 56px; padding-inline: 22.4px; }
+  .titan-search search-page-input-component .search__reset-button { min-inline-size: 44px; min-block-size: 44px; inset-inline-end: 6px; }
+  .titan-search .search-page-input:focus-visible { outline: 2px solid var(--color-input-text); outline-offset: 3px; }
+  .titan-search .search-results__no-results { max-inline-size: 70ch; color: var(--color-foreground-muted); opacity: 1; overflow-wrap: anywhere; }
+  .titan-search .main-collection-grid__title { margin-block: 0 22.4px; font-family: var(--font-heading--family); font-size: 26px; font-weight: 600; text-transform: uppercase; }
+
+  .titan-search.search-modal__content {
+    --titan-side-mesh-gutter: 44.8px;
+
+    color: var(--color-foreground);
+    background: var(--color-background);
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+  }
+
+  .titan-search .predictive-search { min-inline-size: 0; background: transparent; }
+  .titan-search .predictive-search-form__header { padding: 11.2px; gap: 11.2px; }
+  .titan-search .predictive-search-form__header-inner { min-inline-size: 0; background: transparent; }
+  .titan-search .predictive-search-form__header-inner:focus-within { box-shadow: inset 0 -2px var(--color-foreground); }
+  .titan-search input.search-input { min-inline-size: 0; min-block-size: 56px; font-size: 16px; padding-inline-end: 11.2px; }
+  .titan-search .predictive-search__close-modal-button { flex-shrink: 0; min-inline-size: 44px; min-block-size: 44px; margin-inline: 0; }
+  .titan-search .predictive-search__close-modal-button:focus-visible,
+  .titan-search .predictive-search__reset-button:focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 2px; }
+  .titan-search .predictive-search-results__inner { padding-block: 22.4px; }
+  .titan-search .predictive-search-results__title { margin-block: 0 22.4px; font-family: var(--font-heading--family); font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-transform: uppercase; }
+  .titan-search .predictive-search-results__products { padding-inline: 22.4px; }
+  @container (min-width: 550px) {
+    .titan-search .predictive-search-results__wrapper-products { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  }
+  .titan-search .resource-card__title.paragraph { font-family: var(--font-heading--family); font-size: 20px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .titan-search .predictive-search-results__card:has(.resource-card:focus-visible),
+  .titan-search .predictive-search-results__card:focus-within { outline: 2px solid var(--color-foreground); outline-offset: 3px; }
+  .titan-search .predictive-search-results__no-results { padding-inline: 22.4px; color: var(--color-foreground-muted); overflow-wrap: anywhere; }
+  .titan-search .predictive-search-form__footer { text-align: center; padding-inline: 22.4px; }
+  .titan-search .predictive-search__search-button { min-block-size: 48px; }
+  .titan-search .predictive-search__error { margin: 0; padding: 22.4px; color: var(--color-foreground); }
+  .titan-search .predictive-search[data-search-error] .predictive-search-form__content { display: none; }
+  .titan-search .predictive-search[data-search-error] .predictive-search-form__footer { display: block; position: static; padding-block: 11.2px 22.4px; }
+
+  @media screen and (min-width: 750px) {
+    .titan-search.search-modal__content { --modal-width: min(1080px, calc(100vw - 89.6px)); max-inline-size: 1080px; }
+  }
+
+  @media screen and (max-width: 749px) {
+    .titan-search.product-grid-container .main-collection-grid__title { margin-inline: var(--page-margin); }
+    .titan-search.search-modal__content { border: 0; }
+    .titan-search .predictive-search-form__header { padding-inline: 11.2px; }
+    .titan-search .search-page-input__submit { padding-inline: 16px; font-size: 10px; letter-spacing: 0.12em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .titan-search .predictive-search-results__wrapper,
+    .titan-search .predictive-search-results__card,
+    .titan-search .resource-card { animation: none; transition: none; opacity: 1; }
+    .titan-search.search-modal__content[open] { animation: none; }
+  }
+{% endstylesheet %}

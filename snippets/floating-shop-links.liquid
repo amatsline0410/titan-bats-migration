@@ -1,0 +1,125 @@
+{% doc %}
+  Site-wide Gift Cards and Coupon shortcuts, placed through the footer section
+  and configured through the supplied section settings.
+  Unset links preview as disabled items only in the theme editor.
+
+  @param {object} [link_settings] - Section settings for links and visibility; defaults to legacy theme settings.
+
+  @example
+  {% render 'floating-shop-links', link_settings: section.settings %}
+{% enddoc %}
+
+{% assign link_settings = link_settings | default: settings %}
+
+{% if link_settings.enable_floating_shop_links %}
+  {% if link_settings.floating_gift_cards_url != blank or link_settings.floating_voucher_url != blank or request.design_mode %}
+    <floating-shop-links class="floating-shop-links">
+      <nav class="floating-shop-links__nav" aria-label="{{ 'floating_shop_links.label' | t | escape }}">
+        {% if link_settings.floating_gift_cards_url != blank %}
+          <a class="floating-shop-links__link floating-shop-links__link--gift" href="{{ link_settings.floating_gift_cards_url | escape }}">
+            <span class="floating-shop-links__icon">{{ 'icon-gift.svg' | inline_asset_content }}</span>
+            <span class="floating-shop-links__label">{{ 'floating_shop_links.gift_cards' | t }}</span>
+          </a>
+        {% elsif request.design_mode %}
+          <span class="floating-shop-links__link floating-shop-links__link--gift" role="link" aria-disabled="true">
+            <span class="floating-shop-links__icon">{{ 'icon-gift.svg' | inline_asset_content }}</span>
+            <span class="floating-shop-links__label">{{ 'floating_shop_links.gift_cards' | t }}</span>
+          </span>
+        {% endif %}
+        {% if link_settings.floating_voucher_url != blank %}
+          <a class="floating-shop-links__link" href="{{ link_settings.floating_voucher_url | escape }}">
+            <span class="floating-shop-links__icon">{{ 'icon-discount.svg' | inline_asset_content }}</span>
+            <span class="floating-shop-links__label">{{ 'floating_shop_links.coupon' | t }}</span>
+          </a>
+        {% elsif request.design_mode %}
+          <span class="floating-shop-links__link" role="link" aria-disabled="true">
+            <span class="floating-shop-links__icon">{{ 'icon-discount.svg' | inline_asset_content }}</span>
+            <span class="floating-shop-links__label">{{ 'floating_shop_links.coupon' | t }}</span>
+          </span>
+        {% endif %}
+      </nav>
+    </floating-shop-links>
+    <script src="{{ 'floating-shop-links.js' | asset_url }}" type="module" fetchpriority="low"></script>
+  {% endif %}
+{% endif %}
+
+{% stylesheet %}
+  .floating-shop-links {
+    position: fixed;
+    /* Match Titan's highest utility layer, above its header and sticky bars. */
+    z-index: 200;
+    inset-inline-start: max(22.4px, env(safe-area-inset-left), env(safe-area-inset-right));
+    inset-block-end: max(22.4px, env(safe-area-inset-bottom));
+    display: block;
+    max-inline-size: calc(100% - 44.8px);
+    opacity: 1;
+    transition: opacity var(--animation-speed-slow) var(--animation-easing);
+  }
+
+  .floating-shop-links.is-scrolling { opacity: 0.4; }
+  .floating-shop-links:focus-within,
+  .floating-shop-links:hover,
+  .floating-shop-links:active { opacity: 1; }
+
+  .floating-shop-links__nav {
+    display: grid;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  .floating-shop-links__link {
+    display: flex;
+    align-items: center;
+    gap: 11.2px;
+    min-inline-size: 0;
+    min-block-size: 48px;
+    padding: 11.2px 16px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-35-55));
+    border-radius: var(--style-border-radius-buttons-primary);
+    color: var(--color-foreground);
+    background: var(--color-background);
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: transform var(--animation-speed) var(--animation-easing), border-color var(--animation-speed) var(--animation-easing);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .floating-shop-links__link--gift {
+    color: var(--color-primary-button-text);
+    background: var(--color-primary-button-background);
+    border-color: var(--color-primary-button-border);
+  }
+
+  .floating-shop-links__link[href]:hover { transform: translateY(-2px); border-color: currentColor; }
+  .floating-shop-links__link[href]:active { transform: translateY(0) scale(0.98); }
+  .floating-shop-links__link:focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+  .floating-shop-links__link[aria-disabled='true'] { cursor: default; }
+  .floating-shop-links__label { min-inline-size: 0; overflow-wrap: anywhere; }
+  .floating-shop-links__icon { display: flex; flex: 0 0 20px; }
+  .floating-shop-links__icon svg { inline-size: 20px; block-size: 20px; stroke-width: var(--icon-stroke-width); }
+
+  @media screen and (max-width: 749px) {
+    .floating-shop-links {
+      inset-inline-start: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+      inset-block-end: calc(16px + env(safe-area-inset-bottom));
+      max-inline-size: calc(100% - 32px);
+    }
+    .floating-shop-links__nav { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .floating-shop-links__link { gap: 8px; padding-inline: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-shop-links,
+    .floating-shop-links__link { transition: none; }
+    .floating-shop-links.is-scrolling { opacity: 1; }
+    .floating-shop-links__link[href]:hover,
+    .floating-shop-links__link[href]:active { transform: none; }
+  }
+
+  @media print {
+    .floating-shop-links { display: none; }
+  }
+{% endstylesheet %}

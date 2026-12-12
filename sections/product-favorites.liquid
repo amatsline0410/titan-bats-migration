@@ -1,0 +1,543 @@
+{%- comment -%}
+  ============================================================
+  TITAN BAT COMPANY — Product favorites grid
+  Horizon section. Uses native product forms and cart events.
+
+  Each card can either be typed in by hand (title / price / image / link) or
+  bound to a real product — pick a product and any field left blank is filled
+  from it. Direct add is limited to single-variant products without selling plans.
+  @example Add Product favorites in the theme editor and select products per card.
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign line_a = s.line_opacity | divided_by: 100.0
+  assign line = s.line_color | color_modify: 'alpha', line_a
+-%}
+
+{%- if s.load_google_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<style>
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+
+  #shopify-section-{{ section.id }}{
+    --tb-bg:      {{ s.bg_color }};
+    --tb-fg:      {{ s.text_color }};
+    --tb-muted:   {{ s.muted_color }};
+    --tb-body:    {{ s.body_color }};
+    --tb-red:     {{ s.accent }};
+    --tb-red-hot: {{ s.accent_hot }};
+    --tb-card:    {{ s.card_color }};
+    --tb-line:    {{ line }};
+    --tb-shell:   {{ s.shell_width }}px;
+    --titan-heading-size: clamp({{ s.h2_min }}px, 4.6vw, {{ s.h2_max }}px);
+    --tb-gutter:  40px;
+    --tb-s1: 8px; --tb-s2: 16px; --tb-s3: 24px; --tb-s4: 32px; --tb-s5: 48px; --tb-s6: 64px;
+    --tb-sh-1: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+    --tb-sh-2: 0 8px 10px -6px rgba(0,0,0,.10), 0 20px 40px -12px rgba(0,0,0,.18);
+    --tb-ease:     cubic-bezier(.22,.75,.24,1);
+    --tb-ease-out: cubic-bezier(.16,1,.3,1);
+    --tb-font-head: {% if s.load_google_fonts %}"Oswald", {% endif %}{{ s.heading_font.family }}, {{ s.heading_font.fallback_families }}, "Arial Narrow", sans-serif;
+    --tb-font-body: {% if s.load_google_fonts %}"Manrope", {% endif %}{{ s.body_font.family }}, {{ s.body_font.fallback_families }}, system-ui, "Helvetica Neue", Arial, sans-serif;
+
+    display: block;
+    background: var(--tb-bg); color: var(--tb-fg);
+    font-family: var(--tb-font-body); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  #shopify-section-{{ section.id }} *,
+  #shopify-section-{{ section.id }} *::before,
+  #shopify-section-{{ section.id }} *::after{ box-sizing: border-box; }
+  #shopify-section-{{ section.id }} a{ color: inherit; text-decoration: none; }
+  #shopify-section-{{ section.id }} button{ font: inherit; color: inherit; }
+  #shopify-section-{{ section.id }} img{ max-width: 100%; display: block; }
+  #shopify-section-{{ section.id }} svg{ max-width: 100%; display: block; }
+  #shopify-section-{{ section.id }} :focus-visible{ outline: 2px solid var(--tb-red); outline-offset: 3px; }
+
+  #shopify-section-{{ section.id }} .tb-sec{
+    position: relative; overflow: hidden; overflow: clip;
+    padding-block: clamp({{ s.pad_min }}px, 8vw, {{ s.pad_max }}px);
+  }
+  #shopify-section-{{ section.id }} .tb-shell{
+    position: relative; z-index: 2;
+    width: min(100% - var(--tb-gutter), var(--tb-shell)); margin-inline: auto;
+  }
+
+  /* ---------- background art ---------- */
+  #shopify-section-{{ section.id }} .tb-art-dots{
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image: radial-gradient({{ s.art_color | color_modify: 'alpha', 0.20 }} 1.1px, transparent 1.2px);
+    background-size: 14px 14px;
+    -webkit-mask-image: radial-gradient(46% 52% at 90% 14%, #000, transparent 70%);
+            mask-image: radial-gradient(46% 52% at 90% 14%, #000, transparent 70%);
+    opacity: .5;
+  }
+  #shopify-section-{{ section.id }} .tb-art-word{
+    position: absolute; left: -2%; bottom: -4%; z-index: 0; pointer-events: none; user-select: none;
+    font-family: var(--tb-font-head); font-size: clamp(140px, 20vw, 300px); font-weight: 700;
+    text-transform: uppercase; letter-spacing: -.05em; line-height: .72;
+    color: transparent; -webkit-text-stroke: 1.5px {{ s.art_color | color_modify: 'alpha', 0.07 }};
+  }
+
+  /* ---------- section head ---------- */
+  #shopify-section-{{ section.id }} .tb-eyebrow{
+    font-size: 11px; font-weight: 800; letter-spacing: .28em;
+    text-transform: uppercase; color: var(--tb-red); margin: 0;
+  }
+  #shopify-section-{{ section.id }} .tb-muted{ color: var(--tb-muted); }
+
+  /* ---------- grid ---------- */
+  #shopify-section-{{ section.id }} .tb-pgrid{
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--tb-s3);
+  }
+  #shopify-section-{{ section.id }} .tb-pcard{
+    position: relative;
+    min-inline-size: 0;
+    grid-column: span var(--tb-span, 3);
+    background: var(--tb-card); display: flex; flex-direction: column;
+    border-radius: var(--style-border-radius-component, 0px);
+    /* clip the cut corner and media to the rounded card */
+    overflow: hidden; overflow: clip;
+    box-shadow: var(--tb-sh-1);
+    transition: transform .5s var(--tb-ease), box-shadow .5s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-pcard--feature{ grid-row: span 2; align-self: start; }
+  #shopify-section-{{ section.id }} .tb-pcard--wide{ flex-direction: row; }
+  #shopify-section-{{ section.id }} .tb-pcard:hover{ transform: translateY(-8px); box-shadow: var(--tb-sh-2); }
+
+  /* cut corner */
+  #shopify-section-{{ section.id }} .tb-pcard::before{
+    content: ""; position: absolute; z-index: 3; top: 0; right: 0; width: 22px; height: 22px;
+    background: linear-gradient(225deg, var(--tb-red) 50%, transparent 50%);
+    opacity: 0; transform: translate(6px,-6px); transition: opacity .45s var(--tb-ease), transform .45s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-pcard:hover::before{ opacity: 1; transform: none; }
+
+  /* ---------- media ---------- */
+  /* every source image is 21:9, so every image box is 21:9 — no second crop */
+  #shopify-section-{{ section.id }} .tb-media{ border-radius: var(--style-border-radius-component);
+    position: relative; overflow: hidden; background-color: #171717;
+    background-size: cover; background-position: center;
+  }
+  #shopify-section-{{ section.id }} .tb-pcard__media{ aspect-ratio: 21/9; border-radius: 0; }
+  #shopify-section-{{ section.id }} .tb-pcard--feature .tb-pcard__media{ flex: 0 0 auto; }
+  #shopify-section-{{ section.id }} .tb-pcard--wide .tb-pcard__media{ flex: 0 0 42%; aspect-ratio: auto; align-self: stretch; }
+  #shopify-section-{{ section.id }} .tb-pcard__media img{
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-position: var(--tb-focal-x, 50%) var(--tb-focal-y, 50%);
+  }
+  /* product photography — full colour, never cropped past the brand mark */
+  #shopify-section-{{ section.id }} .tb-media--photo img{ object-fit: cover; }
+  #shopify-section-{{ section.id }} .tb-media--bat{ background-color: #0e0e0e; }
+  #shopify-section-{{ section.id }} .tb-media--bat img{ object-fit: contain; }
+  /* placeholder when no image is set */
+  #shopify-section-{{ section.id }} .tb-media__ph{
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.055) 0 2px, transparent 2px 9px),
+      radial-gradient(120% 90% at 22% 8%, rgba(255,255,255,.16), transparent 60%),
+      linear-gradient(200deg, #2b2b2b 0%, #141414 46%, #050505 100%);
+  }
+
+  #shopify-section-{{ section.id }} .tb-flag{
+    position: absolute; top: 14px; left: 14px; z-index: 2; background: var(--tb-red); color: #fff;
+    font-size: 9px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; padding: 7px 12px;
+  }
+  #shopify-section-{{ section.id }} .tb-quick{
+    --button-color: var(--color-primary-button-text);
+    width: auto; min-height: var(--minimum-touch-target); border-radius: var(--style-border-radius-buttons-primary);
+    position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; padding: var(--button-padding-block) var(--button-padding-inline);
+    background: var(--color-primary-button-background); color: var(--button-color); border: 0; cursor: pointer; text-align: center;
+    font-family: var(--button-font-family-primary); font-size: var(--button-font-size); font-weight: var(--button-font-weight); letter-spacing: var(--button-letter-spacing); text-transform: var(--button-text-case-primary); line-height: var(--button-line-height); overflow-wrap: anywhere;
+    opacity: 0; transform: translateY(12px);
+    transition: opacity .45s var(--tb-ease), transform .45s var(--tb-ease), background .45s var(--tb-ease), color .45s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-pcard:hover .tb-quick,
+  #shopify-section-{{ section.id }} .tb-quick:focus-visible{ opacity: 1; transform: none; }
+  #shopify-section-{{ section.id }} .tb-quick:hover{ background: var(--tb-red); color: #fff; }
+  #shopify-section-{{ section.id }} .tb-quick[disabled]{ cursor: default; opacity: .6; }
+
+  #shopify-section-{{ section.id }} .tb-quick[data-added="true"]{ color: transparent; }
+
+  #shopify-section-{{ section.id }} .tb-pcard:focus-within .tb-quick{ opacity: 1; transform: none; }
+  @media (hover: none){
+    #shopify-section-{{ section.id }} .tb-quick{ opacity: 1; transform: none; }
+  }
+
+  /* ---------- body ---------- */
+  #shopify-section-{{ section.id }} .tb-pcard__body{
+    padding: var(--tb-s3); display: grid; gap: 10px; align-content: start; flex: 1; min-inline-size: 0;
+    color: {{ s.card_text }};
+  }
+  #shopify-section-{{ section.id }} .tb-pcard--feature .tb-pcard__body{ padding: var(--tb-s4); }
+  #shopify-section-{{ section.id }} .tb-pcard h3{
+    overflow-wrap: anywhere;
+    font-family: var(--tb-font-head); font-weight: 600; text-transform: none; margin: 0;
+    line-height: 1.3; font-size: var(--font-size--lg); letter-spacing: 0; color: {{ s.card_text }};
+  }
+  #shopify-section-{{ section.id }} .tb-pcard .tb-eyebrow{ color: {{ s.card_eyebrow }}; }
+  #shopify-section-{{ section.id }} .tb-pcard__desc{ margin: 0; font-size: 13.5px; line-height: 1.6; color: {{ s.card_body }}; }
+  #shopify-section-{{ section.id }} .tb-pcard__foot{
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tb-s2);
+    margin-top: auto; padding-top: var(--tb-s2); border-top: 1px solid var(--tb-line);
+  }
+  #shopify-section-{{ section.id }} .tb-price{
+    overflow-wrap: anywhere;
+    font-family: var(--font-body--family); font-size: var(--font-size--lg); font-weight: var(--font-body--weight); color: {{ s.card_text }}; letter-spacing: normal; line-height: 1.4;
+  }
+  #shopify-section-{{ section.id }} .tb-link-arrow{
+    display: inline-flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 800;
+    letter-spacing: .2em; text-transform: uppercase; color: {{ s.card_text }};
+  }
+  #shopify-section-{{ section.id }} .tb-link-arrow svg{
+    width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-link-arrow:hover svg{ transform: translateX(6px); }
+
+  /* ---------- reveal ---------- */
+  #shopify-section-{{ section.id }} .is-js [data-tb-reveal]{
+    opacity: 0; transform: translateY(46px);
+    transition: opacity .9s var(--tb-ease-out), transform .9s var(--tb-ease-out);
+    transition-delay: var(--tb-d, 0s); will-change: transform, opacity;
+  }
+  #shopify-section-{{ section.id }} .is-js [data-tb-reveal].is-in{ opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: {{ s.tablet_breakpoint }}px){
+    #shopify-section-{{ section.id }} .tb-pgrid{ grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    #shopify-section-{{ section.id }} .tb-pcard{ grid-column: span 3; grid-row: auto; }
+    #shopify-section-{{ section.id }} .tb-pcard--feature,
+    #shopify-section-{{ section.id }} .tb-pcard--wide{ grid-column: span 6; }
+    #shopify-section-{{ section.id }} .tb-pcard--feature .tb-pcard__media{ min-height: 280px; }
+  }
+  @media (max-width: {{ s.mobile_breakpoint }}px){
+    #shopify-section-{{ section.id }} .tb-pgrid{ grid-template-columns: minmax(0, 1fr); }
+    #shopify-section-{{ section.id }} .tb-pcard,
+    #shopify-section-{{ section.id }} .tb-pcard--feature,
+    #shopify-section-{{ section.id }} .tb-pcard--wide{ grid-column: span 1; }
+    #shopify-section-{{ section.id }} .tb-pcard--wide{ flex-direction: column; }
+    #shopify-section-{{ section.id }} .tb-pcard--wide .tb-pcard__media{ flex: auto; aspect-ratio: 4/3; }
+    #shopify-section-{{ section.id }} .tb-art-word{ font-size: clamp(96px, 32vw, 150px); }
+    #shopify-section-{{ section.id }} .tb-quick{ opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }} .is-js [data-tb-reveal]{ opacity: 1 !important; transform: none !important; transition: none; }
+    #shopify-section-{{ section.id }} .tb-pcard{ transition: none; }
+  }
+</style>
+
+{% render 'add-to-cart-button-styles' %}
+{% render 'fly-to-cart-styles' %}
+<script type="module" src="{{ 'tb-favorites.js' | asset_url }}" fetchpriority="low"></script>
+<tb-favorites-component
+  data-adding-label="{{ s.quick_adding_label | escape }}"
+  data-added-label="{{ s.quick_added_label | escape }}"
+  data-error-label="{{ s.quick_error_label | escape }}"
+  data-network-error="{{ 'products.product.add_to_cart_error' | t | escape }}"
+>
+<div class="tb-sec titan-side-mesh-host">
+  {% render 'titan-side-mesh', content_width: s.shell_width %}
+  {%- if s.show_art_word and s.art_word != blank -%}
+    <span class="tb-art-word" aria-hidden="true">{{ s.art_word | escape }}</span>
+  {%- endif -%}
+  {%- if s.show_art_dots -%}<div class="tb-art-dots" aria-hidden="true"></div>{%- endif -%}
+
+  <div class="tb-shell">
+    {%- if s.eyebrow != blank or s.heading != blank or s.heading_muted != blank or s.note != blank -%}
+      <div data-tb-reveal>{% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, note: s.note %}</div>
+    {%- endif -%}
+
+    <div class="tb-pgrid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign product = b.product
+
+          # layout -> default column span
+          case b.layout
+            when 'feature'
+              assign span = 5
+            when 'wide'
+              assign span = 7
+            else
+              assign span = 3
+          endcase
+          if b.span_override > 0
+            assign span = b.span_override
+          endif
+
+          # fields fall back to the linked product
+          assign title = b.title
+          if title == blank and product != blank
+            assign title = product.title
+          endif
+
+          assign desc = b.description
+          if desc == blank and product != blank
+            assign desc = product.description | strip_html | truncatewords: 26
+          endif
+
+          assign price = b.price
+          if price == blank and product != blank
+            assign price = product.price | money
+            if product.price_varies
+              assign price = 'content.price_from' | t: price: price
+            endif
+          endif
+
+          assign url = b.url
+          if url == blank and product != blank
+            assign url = product.url
+          endif
+          if url == blank
+            assign url = '#'
+          endif
+
+          assign img = b.image
+          if img == blank and product != blank
+            assign img = product.featured_image
+          endif
+
+          assign variant = product.selected_or_first_available_variant
+          # A `coming-soon` tag reads as upcoming instead of sold out.
+          assign coming_soon = false
+          if product.tags contains 'coming-soon'
+            assign coming_soon = true
+          endif
+          assign can_buy = variant.available
+          assign unavailable_label = 'products.product.sold_out' | t
+          if coming_soon
+            assign can_buy = false
+            assign unavailable_label = 'products.product.coming_soon' | t
+          endif
+          assign direct_add = false
+          if product != blank and product.variants_count == 1 and product.requires_selling_plan == false and product.selling_plan_groups.size == 0
+            assign direct_add = true
+          endif
+          assign form_id = 'PatternProduct-' | append: section.id | append: '-' | append: block.id
+
+          assign delay = forloop.index0 | times: s.stagger | divided_by: 1000.0
+        -%}
+
+        <article class="tb-pcard tb-pcard--{{ b.layout }}"
+                 style="--tb-d: {{ delay }}s; --tb-span: {{ span }}; --tb-focal-x: {{ b.focal_x }}%; --tb-focal-y: {{ b.focal_y }}%;"
+                 data-tb-reveal
+                 {{ block.shopify_attributes }}>
+
+          <div class="tb-media tb-media--{{ b.media_style }} tb-pcard__media">
+            {%- if img != blank -%}
+              <img src="{{ img | image_url: width: 1200 }}"
+                   srcset="{{ img | image_url: width: 400 }} 400w,
+                           {{ img | image_url: width: 800 }} 800w,
+                           {{ img | image_url: width: 1200 }} 1200w,
+                           {{ img | image_url: width: 1800 }} 1800w,
+                           {{ img | image_url: width: 2400 }} 2400w"
+                   sizes="(max-width: {{ s.mobile_breakpoint }}px) 100vw, (max-width: {{ s.tablet_breakpoint }}px) 50vw, {{ span | times: 100 | divided_by: 12 }}vw"
+                   width="{{ img.width }}" height="{{ img.height }}"
+                   alt="{{ img.alt | default: title | escape }}"
+                   loading="lazy">
+            {%- else -%}
+              <span class="tb-media__ph" aria-hidden="true"></span>
+            {%- endif -%}
+
+            {%- if b.flag != blank -%}<span class="tb-flag">{{ b.flag | escape }}</span>{%- endif -%}
+
+            {%- if b.quick_action != 'none' -%}
+              {%- if b.quick_action == 'add' and direct_add -%}
+                <product-form-component
+                  id="{{ form_id }}-component"
+                  data-section-id="{{ section.id }}"
+                  data-product-id="{{ product.id }}"
+                  data-quantity-default="{{ variant.quantity_rule.min | default: 1 }}"
+                  on:submit="/handleSubmit"
+                >
+                  <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" ref="liveRegion"></div>
+                  {%- form 'product', product, id: form_id, data-type: 'add-to-cart-form' -%}
+                    <input type="hidden" name="id" ref="variantId" value="{{ variant.id }}" {% unless can_buy %}disabled{% endunless %}>
+                    <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min | default: 1 }}">
+                    {%- capture quick_text -%}
+                      <span data-tb-button-label>{% if can_buy %}{{ s.quick_label | escape }}{% else %}{{ unavailable_label }}{% endif %}</span>
+                      <span class="visually-hidden add-to-cart-text--added" aria-hidden="true">{{ s.quick_added_label | escape }}</span>
+                    {%- endcapture -%}
+                    {% render 'add-to-cart-button',
+                      add_to_cart_text: quick_text,
+                      class: 'tb-quick add-to-cart-button',
+                      can_add_to_cart: can_buy,
+                      show_icon: false,
+                      product: product
+                    %}
+                    <span class="tb-quick-error hidden" ref="addToCartTextError"><span aria-hidden="true">{{ 'icon-error.svg' | inline_asset_content }}</span> </span>
+                  {%- endform -%}
+                </product-form-component>
+              {%- elsif b.quick_action == 'add' and product != blank -%}
+                <a class="tb-quick" href="{{ product.url | escape }}">{% if coming_soon %}{{ unavailable_label }}{% elsif product.available %}{{ 'actions.choose' | t }}{% else %}{{ unavailable_label }}{% endif %}</a>
+              {%- else -%}
+                <a class="tb-quick" href="{{ url | escape }}">{{ s.quick_label | escape }}</a>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+
+          <div class="tb-pcard__body">
+            {%- if b.eyebrow != blank -%}<p class="tb-eyebrow">{{ b.eyebrow | escape }}</p>{%- endif -%}
+            <div class="tb-pcard__summary">
+              {%- if title != blank -%}<h3>{{ title | escape }}</h3>{%- endif -%}
+              {%- if price != blank -%}<span class="tb-price">{{ price }}</span>{%- endif -%}
+            </div>
+            {%- if desc != blank -%}<p class="tb-pcard__desc">{{ desc | escape }}</p>{%- endif -%}
+
+            <div class="tb-pcard__foot">
+              <a class="tb-link-arrow" href="{{ url | escape }}">
+                {{ b.link_label | default: 'View' | escape }}
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+</tb-favorites-component>
+
+{% stylesheet %}
+  tb-favorites-component { display: block; }
+  .tb-section-products .tb-pcard { min-width: 0; overflow-wrap: anywhere; }
+  .tb-section-products .tb-pcard__summary {
+    display: grid;
+    gap: var(--gap-2xs);
+    min-inline-size: 0;
+  }
+  .tb-section-products .tb-quick-error:not(.hidden) {
+    position: relative;
+    z-index: 4;
+    display: block;
+    margin: var(--margin-sm);
+    padding: var(--padding-sm);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+  .tb-section-products .tb-quick-error svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product favorites",
+  "tag": "section",
+  "class": "tb-section-products",
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Most popular products" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Player favorites," },
+    { "type": "text", "id": "heading_muted", "label": "Heading — muted tail", "default": "shop-ready." },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "The catalog highlights, redesigned with a sharper product hierarchy for players, coaches and sports buyers." },
+    { "type": "range", "id": "h2_min", "label": "Heading size min", "min": 22, "max": 60, "step": 1, "unit": "px", "default": 34 },
+    { "type": "range", "id": "h2_max", "label": "Heading size max", "min": 30, "max": 110, "step": 2, "unit": "px", "default": 60 },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "shell_width", "label": "Content max width", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1280 },
+    { "type": "range", "id": "pad_min", "label": "Vertical padding min", "min": 24, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "pad_max", "label": "Vertical padding max", "min": 48, "max": 240, "step": 4, "unit": "px", "default": 128 },
+    { "type": "range", "id": "tablet_breakpoint", "label": "Tablet layout below", "min": 768, "max": 1280, "step": 16, "unit": "px", "default": 1024 },
+    { "type": "range", "id": "mobile_breakpoint", "label": "Mobile layout below", "min": 480, "max": 896, "step": 16, "unit": "px", "default": 640 },
+    { "type": "range", "id": "stagger", "label": "Reveal stagger", "min": 0, "max": 300, "step": 10, "unit": "ms", "default": 80 },
+
+    { "type": "header", "content": "Quick view button" },
+    { "type": "text", "id": "quick_label", "label": "Label", "default": "Quick view" },
+    { "type": "text", "id": "quick_adding_label", "label": "Label while adding", "default": "Adding…" },
+    { "type": "text", "id": "quick_added_label", "label": "Label after adding", "default": "Added to cart" },
+    { "type": "text", "id": "quick_error_label", "label": "Label on failure", "default": "Try again" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#f2f2f0" },
+    { "type": "color", "id": "text_color", "label": "Section text", "default": "#0d0d0d" },
+    { "type": "color", "id": "muted_color", "label": "Muted heading tail", "default": "#9d9d9d" },
+    { "type": "color", "id": "body_color", "label": "Note text", "default": "#7c7c7c" },
+    { "type": "color", "id": "card_color", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "card_text", "label": "Card title", "default": "#0d0d0d" },
+    { "type": "color", "id": "card_eyebrow", "label": "Card eyebrow", "default": "#6d6d6d" },
+    { "type": "color", "id": "card_body", "label": "Card body text", "default": "#6b6b6b" },
+    { "type": "color", "id": "accent", "label": "Accent / price", "default": "#e2231a" },
+    { "type": "color", "id": "accent_hot", "label": "Accent — hot", "default": "#ff3125" },
+    { "type": "color", "id": "line_color", "label": "Hairline", "default": "#000000" },
+    { "type": "range", "id": "line_opacity", "label": "Hairline opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 12 },
+    { "type": "color", "id": "rule_color", "label": "Head rule marks", "default": "#000000" },
+
+    { "type": "header", "content": "Background art" },
+    { "type": "checkbox", "id": "show_art_word", "label": "Show watermark word", "default": true },
+    { "type": "text", "id": "art_word", "label": "Watermark word", "default": "Favorites" },
+    { "type": "checkbox", "id": "show_art_dots", "label": "Show halftone dots", "default": true },
+    { "type": "color", "id": "art_color", "label": "Art color", "default": "#000000" },
+
+    { "type": "header", "content": "Type" },
+    { "type": "font_picker", "id": "heading_font", "label": "Display font", "default": "assistant_n4" },
+    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
+    { "type": "checkbox", "id": "load_google_fonts", "label": "Load Oswald + Manrope from Google Fonts", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product card",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select", "id": "layout", "label": "Card size", "default": "standard",
+          "options": [
+            { "value": "feature", "label": "Feature (tall, 5 of 12 columns)" },
+            { "value": "wide", "label": "Wide (horizontal, 7 of 12 columns)" },
+            { "value": "standard", "label": "Standard (3 of 12 columns)" }
+          ]
+        },
+        { "type": "range", "id": "span_override", "label": "Column span override", "min": 0, "max": 12, "step": 1, "default": 0, "info": "0 = use the card size above. The 12-column grid means 5 + 7 fills row one, 3 + 3 leaves one column spare on row two — set overrides to close it." },
+        { "type": "product", "id": "product", "label": "Product", "info": "Optional. Any field left blank below is pulled from this product." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select", "id": "media_style", "label": "Image style", "default": "bat",
+          "options": [
+            { "value": "photo", "label": "Photo (fills the frame)" },
+            { "value": "bat", "label": "Product on dark (fits inside)" }
+          ]
+        },
+        { "type": "range", "id": "focal_x", "label": "Focal point X", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "focal_y", "label": "Focal point Y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "text", "id": "flag", "label": "Badge", "info": "e.g. Featured. Leave blank for none." },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "text", "id": "price", "label": "Price", "info": "Leave blank to use the product's live price." },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "View" },
+        {
+          "type": "select", "id": "quick_action", "label": "Quick view button", "default": "add",
+          "options": [
+            { "value": "add", "label": "Add to cart (needs a product)" },
+            { "value": "link", "label": "Link to the product" },
+            { "value": "none", "label": "Hidden" }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Product favorites",
+      "blocks": [
+        { "type": "product_card", "settings": { "layout": "feature", "media_style": "photo", "flag": "Featured", "eyebrow": "Teams & sponsors", "title": "Award Bats", "description": "Celebrate your company or season with a personalized award bat engraved with your logo. Presentation-grade finish for milestone moments.", "price": "$135.00", "link_label": "View options" } },
+        { "type": "product_card", "settings": { "layout": "wide", "media_style": "bat", "eyebrow": "Custom profile", "title": "Clone Your Bat", "description": "Send the swing you trust. Titan recreates the profile with careful balance and hand finish detail.", "price": "$175.00", "link_label": "View product" } },
+        { "type": "product_card", "settings": { "layout": "standard", "media_style": "bat", "title": "AY85 — (Mookie Model)", "description": "Medium barrel, balanced swing — quick and powerful through the zone.", "price": "$155.00", "link_label": "View" } },
+        { "type": "product_card", "settings": { "layout": "standard", "media_style": "bat", "title": "L1:37 Baseball — (AP5)", "description": "The most popular Titan bat: balanced feel with a larger barrel.", "price": "$155.00", "link_label": "View" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

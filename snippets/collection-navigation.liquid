@@ -1,0 +1,87 @@
+{% doc %}
+  Separate Collections, Collaborations and Gift Cards links for all facet layouts.
+  Switching collections navigates to its own catalog and clears unrelated facets.
+
+  @param {object} current_collection - Current collection for the active link.
+  @param {object} [collection_list] - Merchant-selected collections; otherwise storefront collections.
+  @param {object} [collaboration_collections] - Independently selected collaboration collections; empty hides the group.
+  @param {object} [gift_card_collections] - Gift card collections, excluded from the other groups.
+  @param {boolean} [show_all_products] - Include All products in Collections; defaults to true.
+  @param {string} [direction] - horizontal or vertical; defaults to vertical.
+
+  @example
+  {% render 'collection-navigation', current_collection: collection,
+    collection_list: block.settings.collection_list,
+    collaboration_collections: block.settings.collaboration_collections,
+    gift_card_collections: block.settings.gift_card_collections, direction: 'vertical' %}
+{% enddoc %}
+
+{% liquid
+  assign navigation_collections = collection_list | default: collections
+  assign show_all_products = show_all_products | default: true, allow_false: true
+  assign collections_heading = 'titan_collection.collections' | t
+  assign collaborations_heading = 'titan_collection.collaborations' | t
+  assign gift_cards_heading = 'titan_collection.gift_cards' | t
+  # Use existing catalog groups until the merchant selects specific collections.
+  if gift_card_collections == blank
+    assign gift_card_collections = collections | where: 'handle', 'gift-cards'
+  endif
+  if collaboration_collections == blank
+    for candidate in collections
+      if candidate.handle contains 'american-legion'
+        assign collaboration_collections = collections | where: 'handle', candidate.handle
+        break
+      endif
+    endfor
+  endif
+  assign gift_card_handles = gift_card_collections | map: 'handle'
+  assign collaboration_handles = collaboration_collections | map: 'handle'
+  assign separate_handles = gift_card_handles | concat: collaboration_handles
+%}
+
+<div class="collection-navigation collection-navigation--{{ direction | default: 'vertical' }}{% if collaboration_collections != blank or gift_card_collections != blank %} collection-navigation--paired{% endif %}{% if gift_card_collections != blank %} collection-navigation--with-gift-cards{% endif %}">
+  {% if navigation_collections != blank or show_all_products %}
+    {% render 'collection-navigation-group', current_collection: current_collection,
+      collection_list: navigation_collections, heading: collections_heading, show_all_products: show_all_products,
+      excluded_handles: separate_handles %}
+  {% endif %}
+  {% if collaboration_collections != blank %}
+    {% render 'collection-navigation-group', current_collection: current_collection,
+      collection_list: collaboration_collections, heading: collaborations_heading, excluded_handles: gift_card_handles %}
+  {% endif %}
+  {% if gift_card_collections != blank %}
+    {% render 'collection-navigation-group', current_collection: current_collection,
+      collection_list: gift_card_collections, heading: gift_cards_heading %}
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .collection-navigation { display: grid; gap: 22.4px; min-inline-size: 0; color: var(--color-foreground); }
+  .collection-navigation__group { min-inline-size: 0; }
+  .collection-navigation__heading { margin: 0 0 11.2px; font-size: 11px; font-weight: 700; line-height: 1.65; letter-spacing: 0.16em; text-transform: uppercase; }
+  .collection-navigation__list > li { min-inline-size: 0; max-inline-size: 100%; }
+  .collection-navigation__list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; }
+  .collection-navigation__link { display: flex; align-items: center; min-block-size: 44px; padding: 11.2px; border: 1px solid transparent; border-radius: var(--style-border-radius-component); color: var(--color-foreground-muted); font-size: 13px; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; transition: color var(--animation-speed) var(--animation-easing), border-color var(--animation-speed) var(--animation-easing); }
+  .collection-navigation__link:hover { color: var(--color-foreground); border-color: rgb(var(--color-foreground-rgb) / var(--opacity-35-55)); }
+  .collection-navigation__link[aria-current='page'] { border-inline-start: 3px solid var(--titan-heading-accent, var(--color-foreground)); background: rgb(var(--color-foreground-rgb) / var(--opacity-5)); color: var(--color-foreground); font-weight: 700; }
+  .collection-navigation__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .collection-navigation--horizontal { grid-column: 2 / -2; padding-block: 0 22.4px; }
+  .collection-navigation--horizontal .collection-navigation__list { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .collection-navigation--horizontal .collection-navigation__link { padding-inline: 22.4px; font-weight: 600; border-color: rgb(var(--color-foreground-rgb) / var(--opacity-10-25)); }
+  .collection-navigation--horizontal .collection-navigation__link[aria-current='page'] { border-inline-start-width: 1px; border-block-end: 3px solid var(--titan-heading-accent, var(--color-foreground)); }
+  .facets--vertical .collection-navigation { padding-block-end: 22.4px; }
+  .facets--drawer .collection-navigation { padding: 22.4px var(--theme-drawer-padding); }
+  @media screen and (min-width: 750px) {
+    .collection-navigation--horizontal.collection-navigation--paired { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44.8px; }
+    .collection-navigation--horizontal.collection-navigation--paired > .collection-navigation__group + .collection-navigation__group { border-inline-start: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10-25)); padding-inline-start: 33.6px; }
+  }
+  @media screen and (max-width: 749px) {
+    .collection-navigation--horizontal { padding-inline: var(--page-margin); }
+  }
+  @media screen and (min-width: 1100px) {
+    .collection-navigation--horizontal.collection-navigation--with-gift-cards { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.55fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .collection-navigation__link { transition: none; }
+  }
+{% endstylesheet %}

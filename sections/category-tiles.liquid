@@ -1,0 +1,485 @@
+{%- comment -%}
+  ============================================================
+  TITAN BAT COMPANY — Category tiles
+  Standalone Shopify 2.0 section. Scoped to #shopify-section-{{ section.id }}
+
+  Two columns; a banner tile spans both. Hover stack, from the bottom up:
+  image scale + regrade, pointer spotlight, sheen sweep, grain, inset hairline,
+  corner wedge, red bar draw, arrow badge.
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign line_a = s.line_opacity | divided_by: 100.0
+  assign line = s.line_color | color_modify: 'alpha', line_a
+-%}
+
+{%- if s.load_google_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<style>
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+
+  #shopify-section-{{ section.id }}{
+    --tb-bg:      {{ s.bg_color }};
+    --tb-fg:      {{ s.text_color }};
+    --tb-muted:   {{ s.muted_color }};
+    --tb-body:    {{ s.body_color }};
+    --tb-red:     {{ s.accent }};
+    --tb-line:    {{ line }};
+    --tb-shell:   {{ s.shell_width }}px;
+    --titan-heading-size: clamp({{ s.h2_min }}px, 4.6vw, {{ s.h2_max }}px);
+    --tb-gutter:  40px;
+    --tb-gap:     {{ s.gap }}px;
+    --tb-s1: 8px; --tb-s2: 16px; --tb-s3: 24px; --tb-s4: 32px; --tb-s5: 48px; --tb-s6: 64px;
+    --tb-sh-3: 0 24px 70px -20px rgba(0,0,0,.55);
+    --tb-ease:     cubic-bezier(.22,.75,.24,1);
+    --tb-ease-out: cubic-bezier(.16,1,.3,1);
+    --tb-font-head: {% if s.load_google_fonts %}"Oswald", {% endif %}{{ s.heading_font.family }}, {{ s.heading_font.fallback_families }}, "Arial Narrow", sans-serif;
+    --tb-font-body: {% if s.load_google_fonts %}"Manrope", {% endif %}{{ s.body_font.family }}, {{ s.body_font.fallback_families }}, system-ui, "Helvetica Neue", Arial, sans-serif;
+
+    display: block;
+    background: var(--tb-bg); color: var(--tb-fg);
+    font-family: var(--tb-font-body); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  #shopify-section-{{ section.id }} *,
+  #shopify-section-{{ section.id }} *::before,
+  #shopify-section-{{ section.id }} *::after{ box-sizing: border-box; }
+  #shopify-section-{{ section.id }} a{ color: inherit; text-decoration: none; }
+  #shopify-section-{{ section.id }} img,
+  #shopify-section-{{ section.id }} svg{ max-width: 100%; display: block; }
+  #shopify-section-{{ section.id }} :focus-visible{ outline: 2px solid var(--tb-red); outline-offset: 3px; }
+
+  #shopify-section-{{ section.id }} .tb-sec{
+    position: relative; overflow: hidden; overflow: clip;
+    padding-block: clamp({{ s.pad_min }}px, 8vw, {{ s.pad_max }}px);
+  }
+  #shopify-section-{{ section.id }} .tb-shell{
+    position: relative; z-index: 2;
+    width: min(100% - var(--tb-gutter), var(--tb-shell)); margin-inline: auto;
+  }
+
+  /* blueprint grid, fading out from its origin */
+  #shopify-section-{{ section.id }} .tb-art-grid{
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient({{ s.art_color | color_modify: 'alpha', 0.055 }} 1px, transparent 1px),
+      linear-gradient(90deg, {{ s.art_color | color_modify: 'alpha', 0.055 }} 1px, transparent 1px);
+    background-size: 96px 96px;
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 62%);
+            mask-image: linear-gradient(180deg, #000, transparent 62%);
+  }
+
+  /* ---------- section head ---------- */
+  #shopify-section-{{ section.id }} .tb-eyebrow{
+    font-size: 11px; font-weight: 800; letter-spacing: .28em;
+    text-transform: uppercase; color: var(--tb-red); margin: 0;
+  }
+  #shopify-section-{{ section.id }} .tb-muted{ color: var(--tb-muted); }
+
+  /* ---------- tiles ---------- */
+  #shopify-section-{{ section.id }} .tb-cats{
+    display: grid; grid-template-columns: repeat({{ s.columns }}, 1fr); gap: var(--tb-gap);
+  }
+  #shopify-section-{{ section.id }} .tb-cat{ border-radius: var(--style-border-radius-component);
+    position: relative; overflow: hidden; display: grid; isolation: isolate;
+    transition: transform .5s var(--tb-ease), box-shadow .5s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-cat:hover{ transform: translateY(-4px); box-shadow: var(--tb-sh-3); }
+  #shopify-section-{{ section.id }} .tb-cat--banner{
+    grid-column: 1 / -1; aspect-ratio: {{ s.banner_ratio }}; align-content: end;
+  }
+  #shopify-section-{{ section.id }} .tb-cat--tile{ aspect-ratio: 1/1; }
+  @media (min-width: 1100px){
+    #shopify-section-{{ section.id }} .tb-cat--tile{ aspect-ratio: 4/3; }
+  }
+
+  #shopify-section-{{ section.id }} .tb-cat__media{
+    position: absolute; inset: 0; z-index: 0; overflow: hidden;
+    background-color: #171717;
+    transform: scale(1.04);
+    filter: grayscale({{ s.grayscale }}%) contrast(1.06) brightness(.82);
+    transition: transform 1.2s var(--tb-ease), filter .6s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-cat:hover .tb-cat__media{
+    transform: scale(1.1); filter: grayscale(0) contrast(1.04) brightness(.94);
+  }
+  #shopify-section-{{ section.id }} .tb-cat__media img{
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: var(--tb-focal-x, 50%) var(--tb-focal-y, 50%);
+  }
+  #shopify-section-{{ section.id }} .tb-cat__media .tb-ph{
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.055) 0 2px, transparent 2px 9px),
+      radial-gradient(120% 90% at 22% 8%, rgba(255,255,255,.16), transparent 60%),
+      linear-gradient(200deg, #2b2b2b 0%, #141414 46%, #050505 100%);
+  }
+
+  #shopify-section-{{ section.id }} .tb-cat::after{
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,.30) 0%, rgba(0,0,0,.10) 42%, rgba(0,0,0,.86) 100%);
+    transition: opacity .5s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-cat--tile::after{ background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.55)); }
+  #shopify-section-{{ section.id }} .tb-cat--tile:hover::after{ opacity: .55; }
+
+  /* pointer spotlight — --tb-cx/--tb-cy come from the delegated handler below.
+     it stays at 0 opacity until the pointer is over the tile, so the default
+     centre never flashes on the way in. */
+  #shopify-section-{{ section.id }} .tb-cat__spot{
+    position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+    background: radial-gradient(30% 34% at var(--tb-cx,50%) var(--tb-cy,50%), rgba(255,255,255,.22), transparent 70%);
+    mix-blend-mode: soft-light; transition: opacity .45s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-cat.is-live .tb-cat__spot{ opacity: 1; }
+
+  /* single diagonal sheen, fired once per hover rather than looping */
+  #shopify-section-{{ section.id }} .tb-cat__sheen{
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.22) 50%, transparent 60%);
+    background-size: 250% 100%; background-position: 160% 0;
+    transition: background-position 1.05s var(--tb-ease-out);
+  }
+  #shopify-section-{{ section.id }} .tb-cat:hover .tb-cat__sheen{ background-position: -60% 0; }
+
+  #shopify-section-{{ section.id }} .tb-cat__grain{
+    position: absolute; inset: -60px; z-index: 2; pointer-events: none; mix-blend-mode: overlay; opacity: .12;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23g)' opacity='.55'/></svg>");
+    animation: tbGrain-{{ section.id }} 1.2s steps(6) infinite;
+    transition: opacity .5s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-cat:hover .tb-cat__grain{ opacity: .2; }
+  @keyframes tbGrain-{{ section.id }}{
+    0%{ transform: translate3d(0,0,0); }        20%{ transform: translate3d(-9px,5px,0); }
+    40%{ transform: translate3d(6px,-8px,0); }  60%{ transform: translate3d(-5px,-6px,0); }
+    80%{ transform: translate3d(8px,7px,0); }   100%{ transform: translate3d(0,0,0); }
+  }
+
+  /* red rule that draws across the bottom edge on hover */
+  #shopify-section-{{ section.id }} .tb-cat__bar{
+    position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 4; pointer-events: none;
+    background: var(--tb-red); transform: scaleX(0); transform-origin: left;
+    transition: transform .55s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-cat:hover .tb-cat__bar{ transform: scaleX(1); }
+
+  /* red corner wedge, folded away until hover */
+  #shopify-section-{{ section.id }} .tb-cat__corner{
+    position: absolute; top: 0; right: 0; z-index: 3; pointer-events: none;
+    width: 0; height: 0; border-top: 0 solid var(--tb-red); border-left: 0 solid transparent;
+    transition: border-width .5s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-cat:hover .tb-cat__corner{ border-top-width: 56px; border-left-width: 56px; }
+
+  /* inset hairline that tightens and turns red on hover */
+  #shopify-section-{{ section.id }} .tb-cat--tile::before{
+    content: ""; position: absolute; z-index: 3; inset: 14px; pointer-events: none;
+    border: 1px solid rgba(255,255,255,.30);
+    transition: inset .5s var(--tb-ease), border-color .5s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-cat--tile:hover::before{ inset: 8px; border-color: var(--tb-red); }
+
+  #shopify-section-{{ section.id }} .tb-cat__go{
+    position: relative; z-index: 4; align-self: end; justify-self: end; margin: var(--tb-s3);
+    width: 46px; height: 46px; display: grid; place-items: center;
+    background: var(--tb-red); opacity: 0; transform: translateY(10px) scale(.85);
+    transition: opacity .45s var(--tb-ease), transform .45s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-cat__go svg{
+    width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  #shopify-section-{{ section.id }} .tb-cat:hover .tb-cat__go,
+  #shopify-section-{{ section.id }} .tb-cat:focus-visible .tb-cat__go{ opacity: 1; transform: none; }
+
+  #shopify-section-{{ section.id }} .tb-cat__copy{
+    position: relative; z-index: 4; padding: clamp(24px, 3vw, 48px); max-width: 620px; display: grid; gap: 12px;
+  }
+  #shopify-section-{{ section.id }} .tb-cat__copy p{ margin: 0; color: #d2d2d2; font-size: 14px; max-width: 52ch; }
+  #shopify-section-{{ section.id }} .tb-link-arrow{
+    display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800;
+    letter-spacing: .2em; text-transform: uppercase; color: #fff;
+  }
+  #shopify-section-{{ section.id }} .tb-link-arrow svg{
+    width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-cat:hover .tb-link-arrow svg{ transform: translateX(6px); }
+
+  /* ---------- reveal ---------- */
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal]{
+    transition-delay: var(--tb-d, 0s); will-change: transform, opacity;
+    opacity: 0; transform: translateY(46px);
+    transition: opacity .9s var(--tb-ease-out), transform .9s var(--tb-ease-out);
+  }
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal="mask"]{
+    opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(28px);
+    transition: opacity .9s var(--tb-ease-out), clip-path 1.05s var(--tb-ease-out), transform 1.05s var(--tb-ease-out);
+  }
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal].is-in{ opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: {{ s.tablet_breakpoint }}px){
+    /* the banner is a wide crop — at tablet width that leaves a strip too short
+       to hold its copy block, so it gets a floor */
+    #shopify-section-{{ section.id }} .tb-cat--banner{ aspect-ratio: auto; min-height: {{ s.banner_min_tablet }}px; }
+  }
+  @media (max-width: {{ s.mobile_breakpoint }}px){
+    #shopify-section-{{ section.id }} .tb-cats{ grid-template-columns: repeat({{ s.columns_mobile }}, 1fr); }
+    #shopify-section-{{ section.id }} .tb-cat--tile{ aspect-ratio: {{ s.tile_ratio_mobile }}; }
+    #shopify-section-{{ section.id }} .tb-cat--banner{ min-height: {{ s.banner_min_mobile }}px; }
+    #shopify-section-{{ section.id }} .tb-cat__go{ opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }} .tb-cat__sheen{ background: none; }
+    #shopify-section-{{ section.id }} .tb-cat__grain{ animation: none; }
+    #shopify-section-{{ section.id }} .tb-cat:hover{ transform: none; }
+    #shopify-section-{{ section.id }}.is-js [data-tb-reveal]{ opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none; }
+  }
+</style>
+
+<div class="tb-sec titan-side-mesh-host">
+  {% render 'titan-side-mesh', content_width: s.shell_width %}
+  {%- if s.show_art -%}<div class="tb-art-grid" aria-hidden="true"></div>{%- endif -%}
+
+  <div class="tb-shell">
+    {%- if s.eyebrow != blank or s.heading != blank or s.heading_muted != blank or s.note != blank -%}
+      <div data-tb-reveal>{% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, note: s.note %}</div>
+    {%- endif -%}
+
+    <div class="tb-cats" data-tb-cats>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign img = b.image
+          assign delay = forloop.index0 | times: s.stagger | divided_by: 1000.0
+          assign is_banner = false
+          if b.style == 'banner'
+            assign is_banner = true
+          endif
+        -%}
+        <a class="tb-cat tb-cat--{{ b.style }}"
+           href="{{ b.url | default: '#' }}"
+           style="--tb-d: {{ delay }}s; --tb-focal-x: {{ b.focal_x }}%; --tb-focal-y: {{ b.focal_y }}%;"
+           data-tb-reveal="mask"
+           aria-label="{{ b.aria_label | default: b.eyebrow | escape }}"
+           {{ block.shopify_attributes }}>
+
+          <div class="tb-cat__media" aria-hidden="true">
+            {%- if img != blank -%}
+              <img src="{{ img | image_url: width: 1600 }}"
+                   srcset="{{ img | image_url: width: 500 }} 500w,
+                           {{ img | image_url: width: 900 }} 900w,
+                           {{ img | image_url: width: 1400 }} 1400w,
+                           {{ img | image_url: width: 2000 }} 2000w,
+                           {{ img | image_url: width: 2400 }} 2400w"
+                   sizes="{% if is_banner %}(max-width: {{ s.mobile_breakpoint }}px) 100vw, {{ s.shell_width }}px{% else %}(max-width: {{ s.mobile_breakpoint }}px) 100vw, {{ s.shell_width | divided_by: 2 }}px{% endif %}"
+                   width="{{ img.width }}" height="{{ img.height }}"
+                   alt="" loading="lazy">
+            {%- else -%}
+              <span class="tb-ph"></span>
+            {%- endif -%}
+          </div>
+
+          {%- if s.show_spotlight -%}<span class="tb-cat__spot" aria-hidden="true"></span>{%- endif -%}
+          {%- if s.show_sheen -%}<span class="tb-cat__sheen" aria-hidden="true"></span>{%- endif -%}
+          {%- if s.show_grain -%}<span class="tb-cat__grain" aria-hidden="true"></span>{%- endif -%}
+          {%- unless is_banner -%}<span class="tb-cat__corner" aria-hidden="true"></span>{%- endunless -%}
+          <span class="tb-cat__bar" aria-hidden="true"></span>
+
+          {%- if is_banner -%}
+            <div class="tb-cat__copy">
+              {%- if b.eyebrow != blank -%}<p class="tb-eyebrow">{{ b.eyebrow | escape }}</p>{%- endif -%}
+              {%- if b.text != blank -%}<p>{{ b.text | escape }}</p>{%- endif -%}
+              {%- if b.link_label != blank -%}
+                <span class="tb-link-arrow">
+                  {{ b.link_label | escape }}
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                </span>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            <span class="tb-cat__go" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </span>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var section = document.querySelector('#shopify-section-{{ section.id }}');
+    if(!section) return;
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine    = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    section.classList.add('is-js');
+
+    /* ---------- reveal ---------- */
+    var revealables = section.querySelectorAll('[data-tb-reveal]');
+
+    if(!('IntersectionObserver' in window) || reduced){
+      [].forEach.call(revealables, function(el){ el.classList.add('is-in'); });
+    } else {
+      var reveal = function(entries, obs){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          obs.unobserve(entry.target);
+        });
+      };
+
+      var io = new IntersectionObserver(reveal, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+      /* the "mask" reveals start at clip-path: inset(0 0 100% 0), and a browser
+         clips an element's intersection rect by its own clip-path — so their
+         ratio is pinned at 0 and a fractional threshold is never met. They get
+         their own observer at threshold 0, with a deeper bottom margin to make
+         up for firing on the first pixel instead of the first 15%. */
+      var ioMask = new IntersectionObserver(reveal, { threshold: 0, rootMargin: '0px 0px -14% 0px' });
+
+      [].forEach.call(revealables, function(el){
+        (el.getAttribute('data-tb-reveal') === 'mask' ? ioMask : io).observe(el);
+      });
+    }
+
+    /* ---------- pointer spotlight ---------- */
+    /* one delegated listener on the grid rather than one per tile. the is-live
+       class gates the spotlight's opacity so it fades in where the pointer
+       entered instead of flashing at the tile's centre first. */
+    var cats = section.querySelector('[data-tb-cats]');
+
+    if(cats && fine && !reduced){
+      var lit = null;
+      var tracking = false;
+
+      cats.addEventListener('pointermove', function(e){
+        if(tracking) return;
+        tracking = true;
+        window.requestAnimationFrame(function(){
+          var tile = e.target.closest ? e.target.closest('.tb-cat') : null;
+
+          if(tile !== lit){
+            if(lit) lit.classList.remove('is-live');
+            lit = tile;
+          }
+          if(tile){
+            var r = tile.getBoundingClientRect();
+            tile.style.setProperty('--tb-cx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+            tile.style.setProperty('--tb-cy', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+            tile.classList.add('is-live');
+          }
+          tracking = false;
+        });
+      });
+
+      cats.addEventListener('pointerleave', function(){
+        if(lit){ lit.classList.remove('is-live'); lit = null; }
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Category tiles",
+  "tag": "section",
+  "class": "tb-section-cats",
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by discipline" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Built around" },
+    { "type": "text", "id": "heading_muted", "label": "Heading — muted tail", "default": "your game." },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "Bold imagery, hard edges and quick paths to the right product — cages, baseball, youth, softball and award." },
+    { "type": "range", "id": "h2_min", "label": "Heading size min", "min": 22, "max": 60, "step": 1, "unit": "px", "default": 34 },
+    { "type": "range", "id": "h2_max", "label": "Heading size max", "min": 30, "max": 110, "step": 2, "unit": "px", "default": 60 },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "columns", "label": "Columns — desktop", "min": 2, "max": 4, "step": 1, "default": 2 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns — mobile", "min": 1, "max": 3, "step": 1, "default": 1 },
+    { "type": "range", "id": "gap", "label": "Gap", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 10 },
+    { "type": "text", "id": "banner_ratio", "label": "Banner aspect ratio", "default": "2240/800", "info": "CSS aspect-ratio, e.g. 2240/800 or 21/9." },
+    { "type": "range", "id": "banner_min_tablet", "label": "Banner min height — tablet", "min": 160, "max": 600, "step": 10, "unit": "px", "default": 300 },
+    { "type": "range", "id": "banner_min_mobile", "label": "Banner min height — mobile", "min": 140, "max": 600, "step": 10, "unit": "px", "default": 280 },
+    { "type": "text", "id": "tile_ratio_mobile", "label": "Tile aspect ratio — mobile", "default": "1/1" },
+    { "type": "range", "id": "shell_width", "label": "Content max width", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1280 },
+    { "type": "range", "id": "pad_min", "label": "Vertical padding min", "min": 24, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "pad_max", "label": "Vertical padding max", "min": 48, "max": 240, "step": 4, "unit": "px", "default": 128 },
+    { "type": "range", "id": "tablet_breakpoint", "label": "Tablet layout below", "min": 768, "max": 1280, "step": 16, "unit": "px", "default": 1024 },
+    { "type": "range", "id": "mobile_breakpoint", "label": "Mobile layout below", "min": 480, "max": 896, "step": 16, "unit": "px", "default": 640 },
+    { "type": "range", "id": "stagger", "label": "Reveal stagger", "min": 0, "max": 300, "step": 10, "unit": "ms", "default": 60 },
+
+    { "type": "header", "content": "Tile treatment" },
+    { "type": "range", "id": "grayscale", "label": "Desaturation at rest", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 100, "info": "Tiles return to full colour on hover." },
+    { "type": "checkbox", "id": "show_spotlight", "label": "Pointer spotlight", "default": true },
+    { "type": "checkbox", "id": "show_sheen", "label": "Sheen sweep on hover", "default": true },
+    { "type": "checkbox", "id": "show_grain", "label": "Film grain", "default": true },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#0a0a0a" },
+    { "type": "color", "id": "text_color", "label": "Section text", "default": "#ffffff" },
+    { "type": "color", "id": "muted_color", "label": "Muted heading tail", "default": "#7c7c7c" },
+    { "type": "color", "id": "body_color", "label": "Note text", "default": "#7c7c7c" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#e2231a" },
+    { "type": "color", "id": "line_color", "label": "Hairline", "default": "#ffffff" },
+    { "type": "range", "id": "line_opacity", "label": "Hairline opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 14 },
+    { "type": "color", "id": "rule_color", "label": "Head rule marks", "default": "#ffffff" },
+    { "type": "checkbox", "id": "show_art", "label": "Blueprint grid background", "default": true },
+    { "type": "color", "id": "art_color", "label": "Grid color", "default": "#ffffff" },
+
+    { "type": "header", "content": "Type" },
+    { "type": "font_picker", "id": "heading_font", "label": "Display font", "default": "assistant_n4" },
+    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
+    { "type": "checkbox", "id": "load_google_fonts", "label": "Load Oswald + Manrope from Google Fonts", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select", "id": "style", "label": "Tile size", "default": "tile",
+          "options": [
+            { "value": "banner", "label": "Banner (full width, carries copy)" },
+            { "value": "tile", "label": "Tile (square, arrow badge only)" }
+          ]
+        },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "range", "id": "focal_x", "label": "Focal point X", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "focal_y", "label": "Focal point Y", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "text", "id": "aria_label", "label": "Accessible link label", "default": "Shop this category", "info": "Required — the tile artwork carries its own label, so the markup has no visible text to read." },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow (banner only)" },
+        { "type": "textarea", "id": "text", "label": "Text (banner only)" },
+        { "type": "text", "id": "link_label", "label": "Link label (banner only)" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Category tiles",
+      "blocks": [
+        { "type": "tile", "settings": { "style": "banner", "aria_label": "Shop Titan Cages", "eyebrow": "Titan cages", "text": "Training environments, cage setups and practice solutions for players who repeat the right swing.", "link_label": "Explore cages" } },
+        { "type": "tile", "settings": { "style": "tile", "aria_label": "Shop baseball bats" } },
+        { "type": "tile", "settings": { "style": "tile", "aria_label": "Shop youth bats" } },
+        { "type": "tile", "settings": { "style": "tile", "aria_label": "Shop softball bats" } },
+        { "type": "tile", "settings": { "style": "tile", "aria_label": "Shop award bats" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+{% doc %}
+  Renders an editable cage-page image or a bundled original banner, without cropping
+  its embedded label. Outputs nothing when neither source is selected.
+  @param {image} [image] - Merchant-selected replacement image.
+  @param {string} [original_image] - individual, family, lessons or none.
+  @param {string} [alt] - Accessible description; defaults to the selected image's alt.
+  @param {string} [loading] - eager or lazy; defaults to lazy.
+  @param {string} sizes - Responsive rendered image width.
+  @example
+  {% render 'titan-cages-image', original_image: 'individual', alt: 'Individual membership', sizes: '(min-width: 750px) 45vw, 90vw' %}
+{% enddoc %}
+{% liquid
+  assign image_loading = loading | default: 'lazy'
+  assign image_alt = alt | default: image.alt
+  assign original = ''
+  case original_image
+    when 'individual'
+      assign original = 'titan-cages-individual-'
+    when 'family'
+      assign original = 'titan-cages-family-'
+    when 'lessons'
+      assign original = 'titan-cages-lessons-'
+  endcase
+%}
+{% if image != blank %}
+  {{ image | image_url: width: 2240 | image_tag:
+    widths: '320, 480, 640, 960, 1120, 1680, 2240',
+    sizes: sizes,
+    loading: image_loading,
+    alt: image_alt,
+    class: 'titan-cages__image'
+  }}
+{% elsif original != blank %}
+  {% liquid
+    assign small_asset = original | append: '640.webp'
+    assign medium_asset = original | append: '1120.webp'
+    assign large_asset = original | append: '2240.webp'
+  %}
+  <img class="titan-cages__image"
+    src="{{ medium_asset | asset_url }}"
+    srcset="{{ small_asset | asset_url }} 640w, {{ medium_asset | asset_url }} 1120w, {{ large_asset | asset_url }} 2240w"
+    sizes="{{ sizes | escape }}" width="2240" height="800" alt="{{ image_alt | escape }}" loading="{{ image_loading }}" decoding="async">
+{% endif %}

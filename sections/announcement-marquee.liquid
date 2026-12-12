@@ -1,0 +1,490 @@
+{%- comment -%}
+  ============================================================
+  TITAN BAT COMPANY — Announcement marquee
+  Standalone Shopify 2.0 section with shared side mesh styling.
+  Everything scoped to #shopify-section-{{ section.id }}
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign ls = s.letter_spacing | divided_by: 100.0
+  assign sep_offset = s.sep_gap
+  assign anim_name = 'tbSlide'
+  if s.direction == 'right'
+    assign anim_name = 'tbSlideR'
+  endif
+-%}
+
+{%- if s.load_google_font -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<style>
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+
+  /* ---------- design tokens (section root) ---------- */
+  #shopify-section-{{ section.id }}{
+    --tb-bg: {{ s.bg_color }};
+    --tb-fg: {{ s.text_color }};
+    --tb-sep: {{ s.sep_color }};
+    --tb-fs: {{ s.font_size }}px;
+    --tb-ls: {{ ls }}em;
+    --tb-pad: {{ s.padding_block }}px;
+    --tb-sep-size: {{ s.sep_size }}px;
+    --tb-sep-gap: {{ sep_offset }}px;
+    --tb-speed: {{ s.speed }}s;
+    --tb-ease: cubic-bezier(.22,.75,.24,1);
+    --tb-font-body: {% if s.load_google_font %}"Manrope", {% endif %}{{ s.body_font.family }}, {{ s.body_font.fallback_families }}, system-ui, "Helvetica Neue", Arial, sans-serif;
+
+    display: block;
+  }
+
+  /* ---------- bar ---------- */
+  #shopify-section-{{ section.id }} .tb-announce{
+    background: var(--tb-bg);
+    color: var(--tb-fg);
+    overflow: hidden;
+    padding: var(--tb-pad) 0;
+    font-family: var(--tb-font-body);
+    font-size: var(--tb-fs);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+  }
+  #shopify-section-{{ section.id }} .tb-announce *,
+  #shopify-section-{{ section.id }} .tb-announce *::before,
+  #shopify-section-{{ section.id }} .tb-announce *::after{ box-sizing: border-box; }
+
+  #shopify-section-{{ section.id }} .tb-announce__track{
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    width: max-content;
+    animation: {{ anim_name }}-{{ section.id }} var(--tb-speed) linear infinite;
+    will-change: transform;
+  }
+
+  #shopify-section-{{ section.id }} .tb-announce__msg{
+    font-size: var(--tb-fs);
+    font-weight: 800;
+    letter-spacing: var(--tb-ls);
+    text-transform: uppercase;
+    color: var(--tb-fg);
+  }
+
+  #shopify-section-{{ section.id }} .tb-announce__sep{
+    flex: 0 0 auto;
+    align-self: center;
+    width: var(--tb-sep-size);
+    height: var(--tb-sep-size);
+    margin: 0 var(--tb-sep-gap);
+    background: var(--tb-sep);
+  }
+  {%- case s.sep_shape -%}
+    {%- when 'diamond' -%}
+      #shopify-section-{{ section.id }} .tb-announce__sep{ transform: rotate(45deg); }
+    {%- when 'dot' -%}
+      #shopify-section-{{ section.id }} .tb-announce__sep{ border-radius: 999px; }
+    {%- when 'bar' -%}
+      #shopify-section-{{ section.id }} .tb-announce__sep{ width: 1px; height: calc(var(--tb-sep-size) * 1.6); }
+    {%- when 'none' -%}
+      #shopify-section-{{ section.id }} .tb-announce__sep{ background: transparent; }
+  {%- endcase -%}
+
+  /* ---------- pause on hover / focus ---------- */
+  {%- if s.pause_on_hover -%}
+  #shopify-section-{{ section.id }} .tb-announce:hover .tb-announce__track,
+  #shopify-section-{{ section.id }} .tb-announce:focus-within .tb-announce__track{ animation-play-state: paused; }
+  {%- endif -%}
+
+  /* off-screen: stop burning frames (class set by the observer below) */
+  #shopify-section-{{ section.id }} .tb-announce.is-off .tb-announce__track{ animation-play-state: paused; }
+
+  /* ---------- scroll reveal ---------- */
+  {%- if s.fade_in -%}
+  #shopify-section-{{ section.id }} .tb-announce.is-js{ opacity: 0; transform: translateY(-8px); transition: opacity .6s var(--tb-ease), transform .6s var(--tb-ease); transition-delay: .05s; }
+  #shopify-section-{{ section.id }} .tb-announce.is-js.is-in{ opacity: 1; transform: none; }
+  {%- endif -%}
+
+  /* ---------- pause button (WCAG 2.2.2 — motion over 5s needs a stop) ---------- */
+  #shopify-section-{{ section.id }} .tb-announce{ position: relative; }
+  #shopify-section-{{ section.id }} .tb-announce__stop{
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.45);
+    color: var(--tb-fg);
+    font: inherit;
+    opacity: 0;
+    transition: opacity .3s var(--tb-ease), background .3s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-announce:hover .tb-announce__stop,
+  #shopify-section-{{ section.id }} .tb-announce__stop:focus-visible{ opacity: 1; }
+  #shopify-section-{{ section.id }} .tb-announce__stop:hover{ background: rgba(0,0,0,.25); }
+  #shopify-section-{{ section.id }} .tb-announce__stop svg{ width: 12px; height: 12px; display: block; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  #shopify-section-{{ section.id }} .tb-announce__stop .tb-ico-play{ display: none; }
+  #shopify-section-{{ section.id }} .tb-announce.is-stopped .tb-announce__track{ animation-play-state: paused; }
+  #shopify-section-{{ section.id }} .tb-announce.is-stopped .tb-announce__stop{ opacity: 1; }
+  #shopify-section-{{ section.id }} .tb-announce.is-stopped .tb-announce__stop .tb-ico-pause{ display: none; }
+  #shopify-section-{{ section.id }} .tb-announce.is-stopped .tb-announce__stop .tb-ico-play{ display: block; }
+
+  #shopify-section-{{ section.id }} .tb-sr-only{
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  /* ---------- keyframes (name carries section.id so two copies never clash) ---------- */
+  @keyframes tbSlide-{{ section.id }}{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+  @keyframes tbSlideR-{{ section.id }}{ from{ transform: translateX(-50%); } to{ transform: translateX(0); } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 768px){
+    #shopify-section-{{ section.id }}{
+      --tb-fs: {{ s.font_size_mobile }}px;
+      --tb-pad: {{ s.padding_block_mobile }}px;
+      --tb-sep-gap: {{ s.sep_gap_mobile }}px;
+      --tb-speed: {{ s.speed_mobile }}s;
+    }
+    {%- unless s.show_on_mobile -%}
+    #shopify-section-{{ section.id }}{ display: none; }
+    {%- endunless -%}
+    #shopify-section-{{ section.id }} .tb-announce__stop{ opacity: 1; }
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }} .tb-announce__track{ animation: none; }
+    #shopify-section-{{ section.id }} .tb-announce.is-js{ opacity: 1; transform: none; transition: none; }
+    #shopify-section-{{ section.id }} .tb-announce__stop{ display: none; }
+  }
+</style>
+
+{%- if section.blocks.size > 0 -%}
+<div class="tb-announce titan-side-mesh-host" role="region" aria-label="{{ s.aria_label | escape }}">
+  {% render 'titan-side-mesh', content_width: s.shell_width %}
+  <div class="tb-announce__track">
+    {%- comment -%} copy 1 — the readable one {%- endcomment -%}
+    {%- for block in section.blocks -%}
+      <span class="tb-announce__msg" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+      <i class="tb-announce__sep" aria-hidden="true"></i>
+    {%- endfor -%}
+    {%- comment -%}
+      copy 2 — exact duplicate. the -50% translate only loops seamlessly when
+      the track holds precisely two identical passes. hidden from AT so the
+      messages are not announced twice.
+    {%- endcomment -%}
+    {%- for block in section.blocks -%}
+      <span class="tb-announce__msg" aria-hidden="true">{{ block.settings.text | escape }}</span>
+      <i class="tb-announce__sep" aria-hidden="true"></i>
+    {%- endfor -%}
+  </div>
+
+  <button class="tb-announce__stop" type="button" aria-pressed="false">
+    <svg class="tb-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+    <svg class="tb-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    <span class="tb-sr-only">Pause announcements</span>
+  </button>
+</div>
+{%- endif -%}
+
+<script>
+  (function(){
+    var section = document.querySelector('#shopify-section-{{ section.id }}');
+    if(!section) return;
+
+    var bar = section.querySelector('.tb-announce');
+    if(!bar) return;
+
+    var track   = bar.querySelector('.tb-announce__track');
+    var stopBtn = bar.querySelector('.tb-announce__stop');
+    var srLabel = stopBtn ? stopBtn.querySelector('.tb-sr-only') : null;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* the fade-in only exists when scripting does — without it the bar stays visible */
+    bar.classList.add('is-js');
+
+    /* ---------- manual pause ---------- */
+    var stopped = false;
+
+    if(stopBtn){
+      stopBtn.addEventListener('click', function(){
+        stopped = !stopped;
+        bar.classList.toggle('is-stopped', stopped);
+        stopBtn.setAttribute('aria-pressed', stopped ? 'true' : 'false');
+        if(srLabel) srLabel.textContent = stopped ? 'Play announcements' : 'Pause announcements';
+      });
+    }
+
+    /* ---------- reveal + off-screen throttle ---------- */
+    if(!('IntersectionObserver' in window) || reduced){
+      bar.classList.add('is-in');
+      return;
+    }
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-in');
+          entry.target.classList.remove('is-off');
+        } else {
+          /* only throttle once it has already shown — never pre-pause the reveal */
+          if(entry.target.classList.contains('is-in')) entry.target.classList.add('is-off');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    io.observe(bar);
+
+    /* the theme editor re-renders the section on every setting change; the
+       observer above is created fresh each time, so drop the old one */
+    document.addEventListener('shopify:section:unload', function(e){
+      if(e.detail && e.detail.sectionId === '{{ section.id }}') io.disconnect();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Announcement marquee",
+  "tag": "section",
+  "class": "tb-section-announce",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Bar"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Accessible region label",
+      "default": "Store announcements",
+      "info": "Read by screen readers to identify the bar. Not shown on screen."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#e2231a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on mobile",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Type"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Font",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "checkbox",
+      "id": "load_google_font",
+      "label": "Load Manrope from Google Fonts",
+      "default": true,
+      "info": "Matches the original design. Turn off to use only the theme font above."
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size — desktop",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Font size — mobile",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "Letter spacing",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 22,
+      "info": "In hundredths of an em. 22 = 0.22em."
+    },
+    {
+      "type": "range",
+      "id": "padding_block",
+      "label": "Vertical padding — desktop",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "padding_block_mobile",
+      "label": "Vertical padding — mobile",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 9
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Loop duration — desktop",
+      "min": 10,
+      "max": 90,
+      "step": 1,
+      "unit": "s",
+      "default": 38,
+      "info": "Higher is slower."
+    },
+    {
+      "type": "range",
+      "id": "speed_mobile",
+      "label": "Loop duration — mobile",
+      "min": 10,
+      "max": 90,
+      "step": 1,
+      "unit": "s",
+      "default": 38
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "options": [
+        { "value": "left", "label": "Right to left" },
+        { "value": "right", "label": "Left to right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "fade_in",
+      "label": "Fade in on load",
+      "default": false,
+      "info": "Off by default so the bar matches the original design exactly."
+    },
+    {
+      "type": "header",
+      "content": "Separator"
+    },
+    {
+      "type": "select",
+      "id": "sep_shape",
+      "label": "Shape",
+      "options": [
+        { "value": "diamond", "label": "Diamond" },
+        { "value": "dot", "label": "Dot" },
+        { "value": "bar", "label": "Bar" },
+        { "value": "none", "label": "None (spacing only)" }
+      ],
+      "default": "diamond"
+    },
+    {
+      "type": "color",
+      "id": "sep_color",
+      "label": "Separator color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "sep_size",
+      "label": "Separator size",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "sep_gap",
+      "label": "Separator spacing — desktop",
+      "min": 4,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "sep_gap_mobile",
+      "label": "Separator spacing — mobile",
+      "min": 4,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Message",
+          "default": "Free engraving on award bats"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Announcement marquee",
+      "blocks": [
+        { "type": "message", "settings": { "text": "Free engraving on award bats" } },
+        { "type": "message", "settings": { "text": "Hand-finished in Logansport, Indiana" } },
+        { "type": "message", "settings": { "text": "Made to order — 2–3 week build time" } },
+        { "type": "message", "settings": { "text": "Clone your gamer, profile for profile" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

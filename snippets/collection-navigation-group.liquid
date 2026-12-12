@@ -1,0 +1,44 @@
+{% doc %}
+  One named group of merchant-selected collection links. Preserves picker order.
+
+  @param {object} current_collection - Current collection for the active link.
+  @param {object} collection_list - Collections to include in this group.
+  @param {string} heading - Translated group heading and navigation label.
+  @param {boolean} [show_all_products] - Include an All products link; defaults to false.
+  @param {string[]} [excluded_handles] - Collection handles owned by a separate navigation group.
+
+  @example
+  {% render 'collection-navigation-group', current_collection: collection,
+    collection_list: block.settings.collaboration_collections, heading: heading %}
+{% enddoc %}
+
+{% capture collection_links %}
+    {% if show_all_products %}
+      <li>
+        <a class="collection-navigation__link" href="{{ routes.all_products_collection_url }}"{% if current_collection.handle == 'all' %} aria-current="page"{% endif %}>
+          {{ 'titan_collection.all_products' | t }}
+        </a>
+      </li>
+    {% endif %}
+    {% for navigation_collection in collection_list %}
+      {% if excluded_handles contains navigation_collection.handle %}
+        {% continue %}
+      {% endif %}
+      {% unless navigation_collection.handle == 'all' and show_all_products %}
+        <li>
+          <a class="collection-navigation__link" href="{{ navigation_collection.url }}"{% if navigation_collection.handle == current_collection.handle %} aria-current="page"{% endif %}>
+            {{ navigation_collection.title | escape }}
+          </a>
+        </li>
+      {% endunless %}
+    {% endfor %}
+{% endcapture %}
+{% assign collection_links = collection_links | strip %}
+{% if collection_links != blank %}
+<nav class="collection-navigation__group" aria-label="{{ heading | escape }}">
+  <p class="collection-navigation__heading">{{ heading | escape }}</p>
+  <ul class="collection-navigation__list list-unstyled" role="list">
+    {{ collection_links }}
+  </ul>
+</nav>
+{% endif %}

@@ -1,0 +1,173 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "titan_coaches_JmQ3xX": {
+      "type": "titan-coaches",
+      "blocks": {
+        "coach_f3WiAH": {
+          "type": "coach",
+          "disabled": true,
+          "settings": {
+            "name": "Sydney Lowe",
+            "focus": "Hitting, fielding & pitching",
+            "biography": "<p>Brownsburg (2017) and Indiana Wesleyan. Four varsity softball letters, 2.0 ERA, and MVP honors in two of four years.</p>",
+            "original_portrait": "sydney-lowe",
+            "image_alt": "Sydney Lowe",
+            "booking_label": "Book a session",
+            "booking_url": ""
+          }
+        },
+        "coach_PVed8H": {
+          "type": "coach",
+          "settings": {
+            "name": "Baylee Young",
+            "focus": "Pitcher / first base",
+            "biography": "<p>Logansport (2017) and Goshen College. All-State and All-Conference recognition; 1.6 senior-year ERA and 2015 Notre Dame Great Lakes tournament MVP.</p>",
+            "original_portrait": "baylee-young",
+            "image_alt": "Baylee Young",
+            "booking_label": "Book a session",
+            "booking_url": ""
+          }
+        },
+        "coach_cz3NXQ": {
+          "type": "coach",
+          "settings": {
+            "name": "John Curl",
+            "focus": "Outfield / first base",
+            "biography": "<p>1991 Logansport state champion; 1995 Texas A&amp;M All-American and College World Series player. Toronto's 12th-round draft pick; seven professional seasons.</p>",
+            "original_portrait": "john-curl",
+            "image_alt": "John Curl",
+            "booking_label": "Book a session",
+            "booking_url": ""
+          }
+        },
+        "coach_FjUWXf": {
+          "type": "coach",
+          "disabled": true,
+          "settings": {
+            "name": "Cohen Nies",
+            "focus": "Pitching",
+            "biography": "<p>Lewis Cass (2017) and Defiance College. Career strikeout and innings records, top-ten career wins, plus All-HCAC and academic honors.</p>",
+            "original_portrait": "cohen-nies",
+            "image_alt": "Cohen Nies",
+            "booking_label": "Book a session",
+            "booking_url": ""
+          }
+        },
+        "coach_ARqjbJ": {
+          "type": "coach",
+          "settings": {
+            "name": "Zach White",
+            "focus": "Pitcher / infielder",
+            "biography": "<p>Logansport (2018) and Manchester University. Pitcher and infielder with 137 hits, .318 batting average, academic honors and 2023 First Team All-HCAC.</p>",
+            "original_portrait": "zach-white",
+            "image_alt": "Zach White",
+            "booking_label": "Book a session",
+            "booking_url": ""
+          }
+        },
+        "coach_GCJ74U": {
+          "type": "coach",
+          "disabled": true,
+          "settings": {
+            "name": "Charlie Nolen",
+            "focus": "Pitching",
+            "biography": "<p>Lewis Cass (2013), Kankakee and Northern Kentucky. 2015 NJCAA national champion and Most Outstanding Pitcher, with state-leading high-school strikeouts.</p>",
+            "original_portrait": "charlie-nolen",
+            "image_alt": "Charlie Nolen",
+            "booking_label": "Book a session",
+            "booking_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "coach_f3WiAH",
+        "coach_PVed8H",
+        "coach_cz3NXQ",
+        "coach_FjUWXf",
+        "coach_ARqjbJ",
+        "coach_GCJ74U"
+      ],
+      "name": "Titan coaches",
+      "settings": {
+        "eyebrow": "The people in your corner",
+        "heading": "Our",
+        "heading_muted": "coaches.",
+        "heading_tag": "h1",
+        "intro": "<p>Get to know the people behind your next session at Titan Cages.</p>",
+        "booking_heading": "Make your next session count.",
+        "booking_label": "Book a lesson",
+        "booking_url": "https://titanbats.simplybook.me/v2/#book",
+        "content_width": 1280,
+        "padding": 8,
+        "background": "#0a0a0a",
+        "text": "#ffffff",
+        "accent": "#e2231a",
+        "heading_font": "oswald_n6",
+        "body_font": "inter_n4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "titan_coaches_JmQ3xX"
+  ]
+}

@@ -1,0 +1,162 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "titan_faq_kbjUdU": {
+      "type": "titan-faq",
+      "blocks": {
+        "question_Uwh4pE": {
+          "type": "question",
+          "settings": {
+            "question": "Do your bats come with a warranty?",
+            "answer": "<p>Titan does not offer bat warranties. Wood bats can break in play. The team encourages hitters to learn from contact, make adjustments and ask for guidance.</p>",
+            "open": true
+          }
+        },
+        "question_kH9XUT": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a used bat?",
+            "answer": "<p>Titan inspects its bats throughout production but does not accept used-bat returns. Bat lifespan is not guaranteed, even with high-quality construction.</p>",
+            "open": false
+          }
+        },
+        "question_DkfRWx": {
+          "type": "question",
+          "settings": {
+            "question": "Will you replace a bat broken during use?",
+            "answer": "<p>Bats damaged by misuse or broken through poor contact are not eligible for replacement.</p>",
+            "open": false
+          }
+        },
+        "question_9EPDMA": {
+          "type": "question",
+          "settings": {
+            "question": "What if my bat is damaged in transit?",
+            "answer": "<p>Contact Titan immediately, before using the bat. Delayed reporting can make it impossible to establish that damage occurred before use, so replacement cannot be guaranteed.</p>",
+            "open": false
+          }
+        },
+        "question_FEwqwp": {
+          "type": "question",
+          "settings": {
+            "question": "What if the bat doesn't match my order?",
+            "answer": "<p>Contact Titan immediately and leave the bat unused. If the recorded invoice differs from the bat supplied, return the unused bat and Titan will replace it.</p>",
+            "open": false
+          }
+        },
+        "resource_rTBkhB": {
+          "type": "resource",
+          "settings": {
+            "label": "Shipping, Warranty & Returns",
+            "url": "shopify://pages/shipping-warranty-and-returns"
+          }
+        },
+        "resource_cahjpU": {
+          "type": "resource",
+          "settings": {
+            "label": "Terms of Service",
+            "url": "shopify://pages/terms-of-service"
+          }
+        },
+        "resource_Ugt8Lq": {
+          "type": "resource",
+          "settings": {
+            "label": "Privacy Policy",
+            "url": "shopify://pages/privacy-policy"
+          }
+        }
+      },
+      "block_order": [
+        "question_Uwh4pE",
+        "question_kH9XUT",
+        "question_DkfRWx",
+        "question_9EPDMA",
+        "question_FEwqwp",
+        "resource_rTBkhB",
+        "resource_cahjpU",
+        "resource_Ugt8Lq"
+      ],
+      "name": "Titan FAQ",
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "Your questions.",
+        "heading_muted": "Answered.",
+        "heading_tag": "h1",
+        "intro": "<p>Warranty, returns and what to do when your order arrives.</p>",
+        "support_heading": "Talk to the shop.",
+        "support_body": "<p>Need help with a bat or an order? Get in touch with the Titan team.</p>",
+        "contact_label": "Contact us",
+        "contact_url": "shopify://pages/contact",
+        "content_width": 1280,
+        "padding": 8,
+        "background": "#0a0a0a",
+        "text": "#ffffff",
+        "accent": "#e2231a",
+        "heading_font": "oswald_n6",
+        "body_font": "inter_n4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "titan_faq_kbjUdU"
+  ]
+}

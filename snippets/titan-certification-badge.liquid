@@ -1,0 +1,62 @@
+{% doc %}
+  Displays the merchant's certification label, detail and optional artwork from
+  the global certification_* settings. A blank label hides the badge. Inherits
+  Titan foreground, surface, border and font tokens from the calling section.
+
+  @param {string} [image_loading] - Image loading priority: eager in the hero, lazy elsewhere.
+
+  @example
+  {% render 'titan-certification-badge', image_loading: 'eager' %}
+{% enddoc %}
+
+{% if settings.certification_label != blank %}
+  <div class="titan-certification-badge">
+    {% if settings.certification_image != blank %}
+      {% assign badge_loading = image_loading | default: 'lazy' %}
+      {{ settings.certification_image | image_url: width: 192 | image_tag: class: 'titan-certification-badge__image', widths: '48, 96, 192', sizes: '48px', width: 48, height: 48, alt: '', loading: badge_loading }}
+    {% else %}
+      <svg class="titan-certification-badge__icon" width="36" height="40" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 2 33 8v11c0 9-6 15-15 19C9 34 3 28 3 19V8Z"/>
+        <path d="m11 20 5 5 10-11"/>
+      </svg>
+    {% endif %}
+    <div class="titan-certification-badge__copy">
+      <strong class="titan-certification-badge__label">{{ settings.certification_label | escape }}</strong>
+      {% if settings.certification_detail != blank %}
+        <span class="titan-certification-badge__detail">{{ settings.certification_detail | escape }}</span>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .titan-certification-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 12px;
+    inline-size: fit-content;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--tb-line, var(--color-border));
+    border-inline-start: 3px solid var(--tb-red, var(--color-foreground));
+    border-radius: var(--style-border-radius-component);
+    background: var(--tb-bg, var(--tb-ink, var(--color-background)));
+    color: var(--tb-fg, var(--tb-white, var(--color-foreground)));
+    font-family: var(--tb-font-body, inherit);
+    text-align: start;
+  }
+
+  .titan-certification-badge__icon,
+  .titan-certification-badge__image {
+    display: block;
+    flex: 0 0 auto;
+  }
+
+  .titan-certification-badge__icon { inline-size: 36px; block-size: 40px; }
+  .titan-certification-badge__image { inline-size: 48px; block-size: 48px; object-fit: contain; }
+  .titan-certification-badge__copy { display: grid; gap: 3px; min-inline-size: 0; overflow-wrap: anywhere; }
+  .titan-certification-badge__label { font-size: 13px; font-weight: 800; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; }
+  .titan-certification-badge__detail { font-size: 11px; line-height: 1.5; }
+{% endstylesheet %}

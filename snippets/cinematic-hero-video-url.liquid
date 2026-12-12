@@ -1,0 +1,26 @@
+{% doc %}
+  Selects the smallest MP4 rendition wide enough for a decorative hero video.
+  Falls back to the largest available MP4, then an optional direct video URL.
+
+  @param {object} [video] - Shopify video selected in section settings.
+  @param {number} width - Desired rendition width in CSS pixels.
+  @param {string} [fallback_url] - Direct MP4 URL when no uploaded video is selected.
+
+  @example
+  {% render 'cinematic-hero-video-url', video: section.settings.hero_video, width: 1280 %}
+{% enddoc %}
+{%- liquid
+  assign sources = video.sources | where: 'format', 'mp4' | sort: 'width'
+  assign chosen_source = sources.last
+  for source in sources
+    if source.width >= width
+      assign chosen_source = source
+      break
+    endif
+  endfor
+  if chosen_source != blank
+    echo chosen_source.url | escape
+  elsif video == blank
+    echo fallback_url | escape
+  endif
+-%}

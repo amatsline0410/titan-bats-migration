@@ -1,0 +1,293 @@
+{%- comment -%}
+  ============================================================
+  TITAN BAT COMPANY — Word ticker
+  Standalone Shopify 2.0 section with shared side mesh styling.
+  Everything scoped to #shopify-section-{{ section.id }}
+
+  The loop translates by exactly -50%, so the track must hold exactly TWO
+  identical passes. The static build rendered three, which put the reset half a
+  pattern out of phase and produced a visible snap every 30s — fixed here.
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+
+  assign line_a = s.line_opacity | divided_by: 100.0
+  assign line   = s.line_color | color_modify: 'alpha', line_a
+
+  assign stroke_a = s.stroke_opacity | divided_by: 100.0
+  assign stroke   = s.stroke_color | color_modify: 'alpha', stroke_a
+
+  assign anim_name = 'tbTick'
+  if s.direction == 'right'
+    assign anim_name = 'tbTickR'
+  endif
+-%}
+
+{%- if s.load_google_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<style>
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+
+  /* ---------- design tokens (section root) ---------- */
+  #shopify-section-{{ section.id }}{
+    --tb-bg:      {{ s.bg_color }};
+    --tb-line:    {{ line }};
+    --tb-stroke:  {{ stroke }};
+    --tb-dot:     {{ s.dot_color }};
+    --tb-gap:     {{ s.gap }}px;
+    --tb-pad:     {{ s.padding_block }}px;
+    --tb-fs:      clamp({{ s.font_min }}px, 3.4vw, {{ s.font_max }}px);
+    --tb-dot-fs:  {{ s.dot_size }}px;
+    --tb-stroke-w: {{ s.stroke_width }}px;
+    --tb-speed:   {{ s.speed }}s;
+    --tb-ease:    cubic-bezier(.22,.75,.24,1);
+
+    --tb-font-head: {% if s.load_google_fonts %}"Oswald", {% endif %}{{ s.heading_font.family }}, {{ s.heading_font.fallback_families }}, "Arial Narrow", sans-serif;
+
+    display: block;
+  }
+  #shopify-section-{{ section.id }} *,
+  #shopify-section-{{ section.id }} *::before,
+  #shopify-section-{{ section.id }} *::after{ box-sizing: border-box; }
+
+  #shopify-section-{{ section.id }} .tb-ticker{
+    position: relative;
+    background: var(--tb-bg);
+    overflow: hidden;
+    padding: var(--tb-pad) 0;
+    {%- if s.show_borders %}
+    border-top: 1px solid var(--tb-line);
+    border-bottom: 1px solid var(--tb-line);
+    {%- endif %}
+  }
+
+  #shopify-section-{{ section.id }} .tb-ticker__track{
+    display: flex; align-items: center; gap: var(--tb-gap);
+    width: max-content;
+    animation: {{ anim_name }}-{{ section.id }} var(--tb-speed) linear infinite;
+    will-change: transform;
+  }
+
+  #shopify-section-{{ section.id }} .tb-ticker__word{
+    font-family: var(--tb-font-head);
+    font-size: var(--tb-fs);
+    text-transform: uppercase;
+    font-weight: {{ s.font_weight }};
+    line-height: 1.2;
+    {%- if s.fill_words -%}
+    color: {{ s.fill_color }};
+    {%- else -%}
+    color: transparent;
+    -webkit-text-stroke: var(--tb-stroke-w) var(--tb-stroke);
+    {%- endif -%}
+  }
+
+  #shopify-section-{{ section.id }} .tb-ticker__dot{
+    color: var(--tb-dot); font-size: var(--tb-dot-fs); font-style: normal; line-height: 1;
+  }
+
+  /* ---------- pause ---------- */
+  {%- if s.pause_on_hover -%}
+  #shopify-section-{{ section.id }} .tb-ticker:hover .tb-ticker__track,
+  #shopify-section-{{ section.id }} .tb-ticker:focus-within .tb-ticker__track{ animation-play-state: paused; }
+  {%- endif -%}
+  #shopify-section-{{ section.id }} .tb-ticker.is-off .tb-ticker__track,
+  #shopify-section-{{ section.id }} .tb-ticker.is-stopped .tb-ticker__track{ animation-play-state: paused; }
+
+  /* the strip itself is decorative (aria-hidden), so the stop control lives
+     outside it — moving content over 5s still needs a stop (WCAG 2.2.2) */
+  #shopify-section-{{ section.id }} .tb-ticker__stop{
+    position: absolute; top: 50%; right: 10px; transform: translateY(-50%); z-index: 3;
+    width: 28px; height: 28px; display: grid; place-items: center; padding: 0; cursor: pointer;
+    background: rgba(10,10,10,.6); border: 1px solid var(--tb-line); color: #fff;
+    font: inherit; opacity: 0;
+    transition: opacity .3s var(--tb-ease), background .3s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-ticker:hover .tb-ticker__stop,
+  #shopify-section-{{ section.id }} .tb-ticker__stop:focus-visible,
+  #shopify-section-{{ section.id }} .tb-ticker.is-stopped .tb-ticker__stop{ opacity: 1; }
+  #shopify-section-{{ section.id }} .tb-ticker__stop:hover{ background: {{ s.dot_color }}; }
+  #shopify-section-{{ section.id }} .tb-ticker__stop svg{
+    width: 13px; height: 13px; display: block; fill: none; stroke: currentColor;
+    stroke-width: 2.2; stroke-linecap: round;
+  }
+  #shopify-section-{{ section.id }} .tb-ticker__stop .tb-ico-play{ display: none; }
+  #shopify-section-{{ section.id }} .tb-ticker.is-stopped .tb-ico-pause{ display: none; }
+  #shopify-section-{{ section.id }} .tb-ticker.is-stopped .tb-ico-play{ display: block; }
+
+  #shopify-section-{{ section.id }} .tb-sr-only{
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  #shopify-section-{{ section.id }} :focus-visible{ outline: 2px solid {{ s.dot_color }}; outline-offset: 2px; }
+
+  /* ---------- keyframes ---------- */
+  @keyframes tbTick-{{ section.id }}{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+  @keyframes tbTickR-{{ section.id }}{ from{ transform: translateX(-50%); } to{ transform: translateX(0); } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: {{ s.mobile_breakpoint }}px){
+    #shopify-section-{{ section.id }}{
+      --tb-fs: clamp({{ s.font_min_mobile }}px, 7vw, {{ s.font_max_mobile }}px);
+      --tb-gap: {{ s.gap_mobile }}px;
+      --tb-pad: {{ s.padding_block_mobile }}px;
+      --tb-dot-fs: {{ s.dot_size_mobile }}px;
+      --tb-speed: {{ s.speed_mobile }}s;
+    }
+    #shopify-section-{{ section.id }} .tb-ticker__stop{ opacity: 1; }
+    {%- unless s.show_on_mobile -%}
+    #shopify-section-{{ section.id }}{ display: none; }
+    {%- endunless -%}
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }} .tb-ticker__track{ animation: none; }
+    #shopify-section-{{ section.id }} .tb-ticker__stop{ display: none; }
+  }
+</style>
+
+{%- if section.blocks.size > 0 -%}
+<div class="tb-ticker titan-side-mesh-host" data-tb-ticker>
+  {% render 'titan-side-mesh', content_width: s.shell_width, dot_color: s.fill_color %}
+
+  <div class="tb-ticker__track" aria-hidden="true">
+    {%- comment -%}
+      exactly two passes — the -50% loop is only seamless at two.
+    {%- endcomment -%}
+    {%- for pass in (1..2) -%}
+      {%- for block in section.blocks -%}
+        <span class="tb-ticker__word" {% if pass == 1 %}{{ block.shopify_attributes }}{% endif %}>{{ block.settings.text | escape }}</span>
+        {%- if s.separator != blank -%}
+          <i class="tb-ticker__dot">{{ s.separator | escape }}</i>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+
+  <button class="tb-ticker__stop" type="button" aria-pressed="false" data-tb-stop>
+    <svg class="tb-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+    <svg class="tb-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    <span class="tb-sr-only">{{ s.pause_label | escape }}</span>
+  </button>
+</div>
+{%- endif -%}
+
+<script>
+  (function(){
+    var section = document.querySelector('#shopify-section-{{ section.id }}');
+    if(!section) return;
+
+    var ticker = section.querySelector('[data-tb-ticker]');
+    if(!ticker) return;
+
+    var stopBtn = section.querySelector('[data-tb-stop]');
+    var srLabel = stopBtn ? stopBtn.querySelector('.tb-sr-only') : null;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- manual stop ---------- */
+    var stopped = false;
+
+    if(stopBtn){
+      stopBtn.addEventListener('click', function(){
+        stopped = !stopped;
+        ticker.classList.toggle('is-stopped', stopped);
+        stopBtn.setAttribute('aria-pressed', stopped ? 'true' : 'false');
+        if(srLabel) srLabel.textContent = stopped ? {{ s.play_label | json }} : {{ s.pause_label | json }};
+      });
+    }
+
+    /* ---------- off-screen throttle ---------- */
+    if(!('IntersectionObserver' in window) || reduced) return;
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        entry.target.classList.toggle('is-off', !entry.isIntersecting);
+      });
+    }, { threshold: 0.15 });
+
+    io.observe(ticker);
+
+    document.addEventListener('shopify:section:unload', function(e){
+      if(e.detail && e.detail.sectionId === '{{ section.id }}') io.disconnect();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Word ticker",
+  "tag": "section",
+  "class": "tb-section-ticker",
+  "settings": [
+    { "type": "header", "content": "Strip" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#111111" },
+    { "type": "checkbox", "id": "show_borders", "label": "Top + bottom hairlines", "default": true },
+    { "type": "color", "id": "line_color", "label": "Hairline color", "default": "#ffffff" },
+    { "type": "range", "id": "line_opacity", "label": "Hairline opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 14 },
+    { "type": "range", "id": "padding_block", "label": "Vertical padding — desktop", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "padding_block_mobile", "label": "Vertical padding — mobile", "min": 0, "max": 60, "step": 1, "unit": "px", "default": 12 },
+    { "type": "checkbox", "id": "show_on_mobile", "label": "Show on mobile", "default": true },
+    { "type": "range", "id": "mobile_breakpoint", "label": "Mobile layout below", "min": 480, "max": 896, "step": 16, "unit": "px", "default": 640 },
+
+    { "type": "header", "content": "Words" },
+    { "type": "font_picker", "id": "heading_font", "label": "Display font", "default": "assistant_n4" },
+    { "type": "checkbox", "id": "load_google_fonts", "label": "Load Oswald from Google Fonts", "default": true },
+    { "type": "range", "id": "font_min", "label": "Word size min — desktop", "min": 14, "max": 80, "step": 1, "unit": "px", "default": 26 },
+    { "type": "range", "id": "font_max", "label": "Word size max — desktop", "min": 20, "max": 140, "step": 2, "unit": "px", "default": 44 },
+    { "type": "range", "id": "font_min_mobile", "label": "Word size min — mobile", "min": 12, "max": 60, "step": 1, "unit": "px", "default": 22 },
+    { "type": "range", "id": "font_max_mobile", "label": "Word size max — mobile", "min": 16, "max": 90, "step": 2, "unit": "px", "default": 34 },
+    { "type": "range", "id": "font_weight", "label": "Word weight", "min": 200, "max": 800, "step": 100, "default": 500 },
+    { "type": "checkbox", "id": "fill_words", "label": "Solid words instead of outline", "default": false },
+    { "type": "color", "id": "fill_color", "label": "Solid word color", "default": "#ffffff" },
+    { "type": "color", "id": "stroke_color", "label": "Outline color", "default": "#ffffff" },
+    { "type": "range", "id": "stroke_opacity", "label": "Outline opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 32 },
+    { "type": "range", "id": "stroke_width", "label": "Outline width", "min": 1, "max": 4, "step": 1, "unit": "px", "default": 1 },
+    { "type": "range", "id": "gap", "label": "Spacing — desktop", "min": 8, "max": 100, "step": 2, "unit": "px", "default": 34 },
+    { "type": "range", "id": "gap_mobile", "label": "Spacing — mobile", "min": 8, "max": 100, "step": 2, "unit": "px", "default": 24 },
+
+    { "type": "header", "content": "Separator" },
+    { "type": "text", "id": "separator", "label": "Separator character", "default": "·", "info": "Leave blank for none." },
+    { "type": "color", "id": "dot_color", "label": "Separator color", "default": "#e2231a" },
+    { "type": "range", "id": "dot_size", "label": "Separator size — desktop", "min": 8, "max": 60, "step": 1, "unit": "px", "default": 26 },
+    { "type": "range", "id": "dot_size_mobile", "label": "Separator size — mobile", "min": 8, "max": 60, "step": 1, "unit": "px", "default": 20 },
+
+    { "type": "header", "content": "Motion" },
+    { "type": "range", "id": "speed", "label": "Loop duration — desktop", "min": 8, "max": 90, "step": 1, "unit": "s", "default": 30, "info": "Higher is slower." },
+    { "type": "range", "id": "speed_mobile", "label": "Loop duration — mobile", "min": 8, "max": 90, "step": 1, "unit": "s", "default": 24 },
+    { "type": "select", "id": "direction", "label": "Direction", "options": [ { "value": "left", "label": "Right to left" }, { "value": "right", "label": "Left to right" } ], "default": "left" },
+    { "type": "checkbox", "id": "pause_on_hover", "label": "Pause on hover", "default": true },
+    { "type": "text", "id": "pause_label", "label": "Pause button label", "default": "Pause the scrolling word strip" },
+    { "type": "text", "id": "play_label", "label": "Play button label", "default": "Play the scrolling word strip" }
+  ],
+  "blocks": [
+    {
+      "type": "word",
+      "name": "Word",
+      "limit": 12,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Word", "default": "Grain" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Word ticker",
+      "blocks": [
+        { "type": "word", "settings": { "text": "Grain" } },
+        { "type": "word", "settings": { "text": "Weight" } },
+        { "type": "word", "settings": { "text": "Balance" } },
+        { "type": "word", "settings": { "text": "Sound" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

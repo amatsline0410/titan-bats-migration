@@ -1,0 +1,134 @@
+{% doc %}
+  Shared custom-section header: accent marker, ticks, eyebrow, title and divider.
+  Inherits merchant fonts and colors through --titan-heading-* properties.
+  Supporting copy moves beside the title only when this component has enough room.
+
+  @param {string} [eyebrow] - Optional plain-text label.
+  @param {string} [heading] - Main plain-text heading.
+  @param {string} [muted_heading] - Optional muted continuation of the heading.
+  @param {string} [heading_tag] - h1, h2 or h3; defaults to h2.
+  @param {string} [title_content] - Escaped, captured title markup for animated hero lines.
+  @param {string} [heading_block] - Captured heading block, including its heading tag and merchant typography controls.
+  @param {string} [note] - Plain-text supporting copy.
+  @param {string} [note_html] - Intentional rich text or captured supporting markup.
+
+  @example
+  {% render 'titan-section-heading', eyebrow: section.settings.eyebrow,
+    heading: section.settings.heading, muted_heading: section.settings.heading_muted,
+    note: section.settings.note %}
+{% enddoc %}
+
+{% liquid
+  assign title_tag = 'h2'
+  if heading_tag == 'h1' or heading_tag == 'h3'
+    assign title_tag = heading_tag
+  endif
+%}
+{% if eyebrow != blank or heading != blank or muted_heading != blank or title_content != blank or heading_block != blank or note != blank or note_html != blank %}
+  <div class="titan-section-heading">
+    <span class="titan-section-heading__marker" aria-hidden="true"></span>
+    {% if eyebrow != blank %}<p class="titan-section-heading__eyebrow">{{ eyebrow | escape }}</p>{% endif %}
+    <div class="titan-section-heading__row">
+      {% if heading_block != blank %}
+        <div class="titan-section-heading__block">{{ heading_block }}</div>
+      {% elsif heading != blank or muted_heading != blank or title_content != blank %}
+        <{{ title_tag }} class="titan-section-heading__title">
+          {% if title_content != blank %}
+            {{ title_content }}
+          {% else %}
+            {{ heading | escape }}{% if muted_heading != blank %} <span class="titan-section-heading__muted">{{ muted_heading | escape }}</span>{% endif %}
+          {% endif %}
+        </{{ title_tag }}>
+      {% endif %}
+      {% if note_html != blank %}
+        <div class="titan-section-heading__note">{{ note_html }}</div>
+      {% elsif note != blank %}
+        <p class="titan-section-heading__note">{{ note | escape }}</p>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .titan-section-heading {
+    container-type: inline-size;
+    min-inline-size: 0;
+    margin-block-end: 33.6px;
+    color: var(--titan-heading-color, var(--tb-fg, var(--tb-white, var(--color-foreground))));
+    text-align: var(--titan-heading-align, start);
+  }
+
+  .titan-section-heading__marker {
+    display: block;
+    inline-size: min(164px, 100%);
+    block-size: 8px;
+    margin-block-end: 20px;
+    margin-inline: var(--titan-heading-marker-margin, 0 auto);
+    background: linear-gradient(var(--titan-heading-accent, var(--tb-red)), var(--titan-heading-accent, var(--tb-red))) left / 36px 100% no-repeat,
+      repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 9px) right / calc(100% - 45px) 100% no-repeat;
+    color: color-mix(in srgb, var(--titan-heading-ticks, currentColor) 35%, transparent);
+  }
+
+  [dir='rtl'] .titan-section-heading__marker { transform: scaleX(-1); }
+
+  .titan-section-heading__eyebrow {
+    margin: 0 0 16px;
+    color: var(--titan-heading-accent, var(--tb-red));
+    font-family: var(--tb-font-body, inherit);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.65;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .titan-section-heading__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22.4px;
+    align-items: end;
+    padding-block-end: 22.4px;
+    border-block-end: 1px solid var(--titan-heading-border, var(--tb-line, var(--color-border)));
+  }
+
+  .titan-section-heading__title {
+    min-inline-size: 0;
+    margin: 0;
+    color: inherit;
+    font-family: var(--titan-heading-font, var(--tb-font-head, var(--font-heading--family)));
+    font-style: var(--titan-heading-style, normal);
+    font-size: var(--titan-heading-size, clamp(34px, 4.6vw, 60px));
+    font-weight: var(--titan-heading-weight, 600);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .titan-section-heading__block { min-inline-size: 0; }
+
+  .titan-section-heading__muted { color: var(--titan-heading-muted, var(--tb-muted, var(--color-foreground-muted))); }
+
+  .titan-section-heading__note {
+    min-inline-size: 0;
+    max-inline-size: 44ch;
+    margin: 0;
+    color: var(--titan-heading-note, var(--tb-body, var(--color-foreground-muted)));
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .titan-section-heading__note p { margin-block: 0 11.2px; }
+  .titan-section-heading__note > :last-child { margin-block-end: 0; }
+  .titan-section-heading__note a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
+  @container (min-width: 960px) {
+    .titan-section-heading__row:has(.titan-section-heading__title + .titan-section-heading__note) {
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: 44.8px;
+    }
+    .titan-section-heading__title + .titan-section-heading__note { justify-self: end; text-align: end; }
+  }
+{% endstylesheet %}

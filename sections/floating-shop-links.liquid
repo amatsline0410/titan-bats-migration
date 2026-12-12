@@ -1,0 +1,50 @@
+{% comment %}
+  Section contract: footer placement for the site-wide floating Gift Cards and
+  Coupon shortcuts. Links and visibility are configured directly in this section.
+  The shared component owns styling, scroll feedback and keyboard interactions.
+  @example
+  Footer > Add section > Floating shop links.
+{% endcomment %}
+
+{% render 'floating-shop-links', link_settings: section.settings %}
+
+{% schema %}
+{
+  "name": "t:floating_shop_links.name",
+  "tag": "div",
+  "class": "section-floating-shop-links",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_floating_shop_links",
+      "label": "t:floating_shop_links.enable",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "t:floating_shop_links.info"
+    },
+    {
+      "type": "url",
+      "id": "floating_gift_cards_url",
+      "label": "t:floating_shop_links.gift_cards_url",
+      "visible_if": "{{ section.settings.enable_floating_shop_links }}"
+    },
+    {
+      "type": "url",
+      "id": "floating_voucher_url",
+      "label": "t:floating_shop_links.voucher_url",
+      "visible_if": "{{ section.settings.enable_floating_shop_links }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:floating_shop_links.name"
+    }
+  ]
+}
+{% endschema %}

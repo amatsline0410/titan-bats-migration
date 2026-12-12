@@ -1,0 +1,344 @@
+{%- comment -%}
+  ============================================================
+  TITAN BAT COMPANY — Wood species
+  Standalone Shopify 2.0 section. Scoped to #shopify-section-{{ section.id }}
+
+  The grain swatch is procedural: two repeating-linear-gradients over a vertical
+  tone ramp. No image weight, and the spacing/tone vars differ per species so
+  the three read apart.
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign line_a = s.line_opacity | divided_by: 100.0
+  assign line = s.line_color | color_modify: 'alpha', line_a
+-%}
+
+{%- if s.load_google_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<style>
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+
+  #shopify-section-{{ section.id }}{
+    --tb-bg:      {{ s.bg_color }};
+    --tb-fg:      {{ s.text_color }};
+    --tb-muted:   {{ s.muted_color }};
+    --tb-body:    {{ s.body_color }};
+    --tb-red:     {{ s.accent }};
+    --tb-line:    {{ line }};
+    --tb-card:    {{ s.card_color }};
+    --tb-card-2:  {{ s.card_hover_color }};
+    --tb-shell:   {{ s.shell_width }}px;
+    --titan-heading-size: clamp({{ s.h2_min }}px, 4.6vw, {{ s.h2_max }}px);
+    --tb-gutter:  40px;
+    --tb-s1: 8px; --tb-s2: 16px; --tb-s3: 24px; --tb-s4: 32px; --tb-s5: 48px; --tb-s6: 64px;
+    --tb-ease:     cubic-bezier(.22,.75,.24,1);
+    --tb-ease-out: cubic-bezier(.16,1,.3,1);
+    --tb-font-head: {% if s.load_google_fonts %}"Oswald", {% endif %}{{ s.heading_font.family }}, {{ s.heading_font.fallback_families }}, "Arial Narrow", sans-serif;
+    --tb-font-body: {% if s.load_google_fonts %}"Manrope", {% endif %}{{ s.body_font.family }}, {{ s.body_font.fallback_families }}, system-ui, "Helvetica Neue", Arial, sans-serif;
+
+    display: block;
+    background: var(--tb-bg); color: var(--tb-fg);
+    font-family: var(--tb-font-body); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  #shopify-section-{{ section.id }} *,
+  #shopify-section-{{ section.id }} *::before,
+  #shopify-section-{{ section.id }} *::after{ box-sizing: border-box; }
+  #shopify-section-{{ section.id }} :focus-visible{ outline: 2px solid var(--tb-red); outline-offset: 3px; }
+
+  #shopify-section-{{ section.id }} .tb-sec{
+    position: relative; overflow: hidden; overflow: clip;
+    padding-block: clamp({{ s.pad_min }}px, 8vw, {{ s.pad_max }}px);
+  }
+  #shopify-section-{{ section.id }} .tb-shell{
+    position: relative; z-index: 2;
+    width: min(100% - var(--tb-gutter), var(--tb-shell)); margin-inline: auto;
+  }
+  #shopify-section-{{ section.id }} .tb-art-grid{
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient({{ s.art_color | color_modify: 'alpha', 0.055 }} 1px, transparent 1px),
+      linear-gradient(90deg, {{ s.art_color | color_modify: 'alpha', 0.055 }} 1px, transparent 1px);
+    background-size: 96px 96px;
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 62%);
+            mask-image: linear-gradient(180deg, #000, transparent 62%);
+  }
+
+  /* ---------- section head ---------- */
+  #shopify-section-{{ section.id }} .tb-eyebrow{
+    font-size: 11px; font-weight: 800; letter-spacing: .28em;
+    text-transform: uppercase; color: var(--tb-red); margin: 0;
+  }
+  #shopify-section-{{ section.id }} .tb-muted{ color: var(--tb-muted); }
+
+  /* ---------- cards ---------- */
+  #shopify-section-{{ section.id }} .tb-woods{
+    display: grid; grid-template-columns: repeat({{ s.columns }}, 1fr); gap: var(--tb-s3);
+  }
+  #shopify-section-{{ section.id }} .tb-wood{ border-radius: var(--style-border-radius-component);
+    background: var(--tb-card); border: 1px solid var(--tb-line); padding: var(--tb-s3);
+    display: grid; gap: var(--tb-s2); align-content: start;
+    transition: transform .5s var(--tb-ease), border-color .5s var(--tb-ease), background .5s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-wood:hover{
+    transform: translateY(-6px); background: var(--tb-card-2);
+    border-color: {{ s.accent | color_modify: 'alpha', 0.45 }};
+  }
+  #shopify-section-{{ section.id }} .tb-wood h3{
+    font-family: var(--tb-font-head); font-weight: 600; text-transform: uppercase; margin: 0;
+    line-height: .92; font-size: {{ s.card_title_size }}px; letter-spacing: .04em;
+  }
+  #shopify-section-{{ section.id }} .tb-wood > p{ margin: 0; font-size: 14px; color: {{ s.card_body }}; }
+
+  /* procedural grain swatch — no image weight */
+  #shopify-section-{{ section.id }} .tb-swatch{
+    height: {{ s.swatch_height }}px; position: relative; overflow: hidden;
+    background-color: var(--tb-w1);
+    background-image:
+      repeating-linear-gradient(93deg, rgba(74,48,20,var(--tb-gA)) 0 1px, transparent 1px var(--tb-gap)),
+      repeating-linear-gradient(91deg, rgba(74,48,20,var(--tb-gB)) 0 2px, transparent 2px var(--tb-gap2)),
+      linear-gradient(180deg, var(--tb-w2), var(--tb-w1) 48%, var(--tb-w3));
+  }
+
+  #shopify-section-{{ section.id }} .tb-spec{ margin: 0; display: grid; gap: 0; border-top: 1px solid var(--tb-line); }
+  #shopify-section-{{ section.id }} .tb-spec > div{
+    display: flex; justify-content: space-between; gap: var(--tb-s2);
+    padding: 11px 0; border-bottom: 1px solid var(--tb-line);
+  }
+  #shopify-section-{{ section.id }} .tb-spec dt{
+    font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: {{ s.spec_label_color }};
+  }
+  #shopify-section-{{ section.id }} .tb-spec dd{
+    margin: 0; font-family: var(--tb-font-head); font-size: 15px; letter-spacing: .06em;
+    text-transform: uppercase; font-weight: 500;
+  }
+
+  /* ---------- reveal ---------- */
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal]{
+    opacity: 0; transform: translateY(46px);
+    transition: opacity .9s var(--tb-ease-out), transform .9s var(--tb-ease-out);
+    transition-delay: var(--tb-d, 0s); will-change: transform, opacity;
+  }
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal].is-in{ opacity: 1; transform: none; }
+
+  @media (max-width: {{ s.tablet_breakpoint }}px){
+    #shopify-section-{{ section.id }} .tb-woods{ grid-template-columns: repeat({{ s.columns_tablet }}, 1fr); }
+  }
+  @media (max-width: {{ s.mobile_breakpoint }}px){
+    #shopify-section-{{ section.id }} .tb-woods{ grid-template-columns: 1fr; }
+    #shopify-section-{{ section.id }} .tb-wood h3{ font-size: {{ s.card_title_size_mobile }}px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }}.is-js [data-tb-reveal]{ opacity: 1 !important; transform: none !important; transition: none; }
+    #shopify-section-{{ section.id }} .tb-wood{ transition: none; }
+  }
+</style>
+
+<div class="tb-sec titan-side-mesh-host">
+  {% render 'titan-side-mesh', content_width: s.shell_width %}
+  {%- if s.show_art -%}<div class="tb-art-grid" aria-hidden="true"></div>{%- endif -%}
+
+  <div class="tb-shell">
+    {%- if s.eyebrow != blank or s.heading != blank or s.heading_muted != blank or s.note != blank -%}
+      <div data-tb-reveal>{% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, heading_tag: s.heading_tag, note: s.note %}</div>
+    {%- endif -%}
+
+    <div class="tb-woods">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+
+          # species presets — grain spacing and tone differ so the three read apart
+          case b.species
+            when 'ash'
+              assign w1 = '#cdb68c'
+              assign w2 = '#dccaa4'
+              assign w3 = '#b39a70'
+              assign gap = 13
+              assign gap2 = 29
+              assign gA = 0.20
+              assign gB = 0.13
+            when 'maple'
+              assign w1 = '#eaddbc'
+              assign w2 = '#f4ebd3'
+              assign w3 = '#d6c095'
+              assign gap = 5
+              assign gap2 = 12
+              assign gA = 0.11
+              assign gB = 0.07
+            when 'birch'
+              assign w1 = '#d6c4a0'
+              assign w2 = '#e3d6b8'
+              assign w3 = '#bda981'
+              assign gap = 8
+              assign gap2 = 19
+              assign gA = 0.15
+              assign gB = 0.10
+            else
+              assign w1 = b.custom_base
+              assign w2 = b.custom_light
+              assign w3 = b.custom_dark
+              assign gap = b.custom_gap
+              assign gap2 = b.custom_gap2
+              assign gA = b.custom_grain_a | divided_by: 100.0
+              assign gB = b.custom_grain_b | divided_by: 100.0
+          endcase
+
+          assign delay = forloop.index0 | times: s.stagger | divided_by: 1000.0
+        -%}
+        <article class="tb-wood" data-tb-reveal style="--tb-d: {{ delay }}s" {{ block.shopify_attributes }}>
+          <div class="tb-swatch" aria-hidden="true"
+               style="--tb-w1: {{ w1 }}; --tb-w2: {{ w2 }}; --tb-w3: {{ w3 }}; --tb-gap: {{ gap }}px; --tb-gap2: {{ gap2 }}px; --tb-gA: {{ gA }}; --tb-gB: {{ gB }};"></div>
+
+          {%- if b.title != blank -%}<h3>{{ b.title | escape }}</h3>{%- endif -%}
+          {%- if b.text != blank -%}<p>{{ b.text | escape }}</p>{%- endif -%}
+
+          {%- if b.spec1_label != blank or b.spec2_label != blank or b.spec3_label != blank -%}
+            <dl class="tb-spec">
+              {%- if b.spec1_label != blank -%}<div><dt>{{ b.spec1_label | escape }}</dt><dd>{{ b.spec1_value | escape }}</dd></div>{%- endif -%}
+              {%- if b.spec2_label != blank -%}<div><dt>{{ b.spec2_label | escape }}</dt><dd>{{ b.spec2_value | escape }}</dd></div>{%- endif -%}
+              {%- if b.spec3_label != blank -%}<div><dt>{{ b.spec3_label | escape }}</dt><dd>{{ b.spec3_value | escape }}</dd></div>{%- endif -%}
+            </dl>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var section = document.querySelector('#shopify-section-{{ section.id }}');
+    if(!section) return;
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.classList.add('is-js');
+
+    var revealables = section.querySelectorAll('[data-tb-reveal]');
+
+    if(!('IntersectionObserver' in window) || reduced){
+      [].forEach.call(revealables, function(el){ el.classList.add('is-in'); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+    [].forEach.call(revealables, function(el){ io.observe(el); });
+
+    document.addEventListener('shopify:section:unload', function(e){
+      if(e.detail && e.detail.sectionId === '{{ section.id }}') io.disconnect();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Wood species",
+  "tag": "section",
+  "class": "tb-section-woods",
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Pick your blank" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Three woods," },
+    { "type": "text", "id": "heading_muted", "label": "Heading — muted tail", "default": "three feels." },
+    { "type": "select", "id": "heading_tag", "label": "t:titan_contact.heading_tag", "options": [{ "value": "h1", "label": "t:titan_contact.page_heading" }, { "value": "h2", "label": "t:titan_contact.section_heading" }], "default": "h2", "info": "Use the page heading when this is the first section on a page." },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "General characteristics of each species. Tell the shop how you swing and they will point you at the right blank." },
+    { "type": "range", "id": "h2_min", "label": "Heading size min", "min": 22, "max": 60, "step": 1, "unit": "px", "default": 34 },
+    { "type": "range", "id": "h2_max", "label": "Heading size max", "min": 30, "max": 110, "step": 2, "unit": "px", "default": 60 },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "columns", "label": "Columns — desktop", "min": 1, "max": 4, "step": 1, "default": 3 },
+    { "type": "range", "id": "columns_tablet", "label": "Columns — tablet", "min": 1, "max": 3, "step": 1, "default": 1 },
+    { "type": "range", "id": "swatch_height", "label": "Grain swatch height", "min": 60, "max": 260, "step": 4, "unit": "px", "default": 132 },
+    { "type": "range", "id": "card_title_size", "label": "Card title size — desktop", "min": 18, "max": 56, "step": 1, "unit": "px", "default": 30 },
+    { "type": "range", "id": "card_title_size_mobile", "label": "Card title size — mobile", "min": 16, "max": 44, "step": 1, "unit": "px", "default": 26 },
+    { "type": "range", "id": "shell_width", "label": "Content max width", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1280 },
+    { "type": "range", "id": "pad_min", "label": "Vertical padding min", "min": 24, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "pad_max", "label": "Vertical padding max", "min": 48, "max": 240, "step": 4, "unit": "px", "default": 128 },
+    { "type": "range", "id": "tablet_breakpoint", "label": "Tablet layout below", "min": 768, "max": 1280, "step": 16, "unit": "px", "default": 1024 },
+    { "type": "range", "id": "mobile_breakpoint", "label": "Mobile layout below", "min": 480, "max": 896, "step": 16, "unit": "px", "default": 640 },
+    { "type": "range", "id": "stagger", "label": "Reveal stagger", "min": 0, "max": 300, "step": 10, "unit": "ms", "default": 80 },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#0a0a0a" },
+    { "type": "color", "id": "text_color", "label": "Section text", "default": "#ffffff" },
+    { "type": "color", "id": "muted_color", "label": "Muted heading tail", "default": "#7c7c7c" },
+    { "type": "color", "id": "body_color", "label": "Note text", "default": "#7c7c7c" },
+    { "type": "color", "id": "card_color", "label": "Card background", "default": "#171717" },
+    { "type": "color", "id": "card_hover_color", "label": "Card background — hover", "default": "#1e1e1e" },
+    { "type": "color", "id": "card_body", "label": "Card body text", "default": "#a8a8a8" },
+    { "type": "color", "id": "spec_label_color", "label": "Spec label", "default": "#7c7c7c" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#e2231a" },
+    { "type": "color", "id": "line_color", "label": "Hairline", "default": "#ffffff" },
+    { "type": "range", "id": "line_opacity", "label": "Hairline opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 14 },
+    { "type": "color", "id": "rule_color", "label": "Head rule marks", "default": "#ffffff" },
+    { "type": "checkbox", "id": "show_art", "label": "Blueprint grid background", "default": true },
+    { "type": "color", "id": "art_color", "label": "Grid color", "default": "#ffffff" },
+
+    { "type": "header", "content": "Type" },
+    { "type": "font_picker", "id": "heading_font", "label": "Display font", "default": "assistant_n4" },
+    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
+    { "type": "checkbox", "id": "load_google_fonts", "label": "Load Oswald + Manrope from Google Fonts", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "wood",
+      "name": "Wood",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select", "id": "species", "label": "Grain preset", "default": "ash",
+          "options": [
+            { "value": "ash", "label": "Ash — open, wide grain" },
+            { "value": "maple", "label": "Maple — tight, pale" },
+            { "value": "birch", "label": "Birch — fine, middle" },
+            { "value": "custom", "label": "Custom" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Name", "default": "Ash" },
+        { "type": "textarea", "id": "text", "label": "Description" },
+        { "type": "text", "id": "spec1_label", "label": "Spec 1 label", "default": "Grain" },
+        { "type": "text", "id": "spec1_value", "label": "Spec 1 value", "default": "Open, visible" },
+        { "type": "text", "id": "spec2_label", "label": "Spec 2 label", "default": "Density" },
+        { "type": "text", "id": "spec2_value", "label": "Spec 2 value", "default": "Lighter" },
+        { "type": "text", "id": "spec3_label", "label": "Spec 3 label", "default": "Feel" },
+        { "type": "text", "id": "spec3_value", "label": "Spec 3 value", "default": "Flexible" },
+        { "type": "header", "content": "Custom grain (only when the preset is Custom)" },
+        { "type": "color", "id": "custom_base", "label": "Base tone", "default": "#cdb68c" },
+        { "type": "color", "id": "custom_light", "label": "Top tone", "default": "#dccaa4" },
+        { "type": "color", "id": "custom_dark", "label": "Bottom tone", "default": "#b39a70" },
+        { "type": "range", "id": "custom_gap", "label": "Fine grain spacing", "min": 2, "max": 40, "step": 1, "unit": "px", "default": 13 },
+        { "type": "range", "id": "custom_gap2", "label": "Wide grain spacing", "min": 4, "max": 60, "step": 1, "unit": "px", "default": 29 },
+        { "type": "range", "id": "custom_grain_a", "label": "Fine grain strength", "min": 0, "max": 60, "step": 1, "unit": "%", "default": 20 },
+        { "type": "range", "id": "custom_grain_b", "label": "Wide grain strength", "min": 0, "max": 60, "step": 1, "unit": "%", "default": 13 }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Wood species",
+      "blocks": [
+        { "type": "wood", "settings": { "species": "ash", "title": "Ash", "text": "Flexible with a wide grain and a forgiving feel through contact. Lighter for its length, so it suits a longer barrel.", "spec1_value": "Open, visible", "spec2_value": "Lighter", "spec3_value": "Flexible" } },
+        { "type": "wood", "settings": { "species": "maple", "title": "Maple", "text": "Dense and hard with a tight closed grain. Stiff through the zone, which is why most pro-profile bats start here.", "spec1_value": "Tight, closed", "spec2_value": "Heaviest", "spec3_value": "Stiff, hard" } },
+        { "type": "wood", "settings": { "species": "birch", "title": "Birch", "text": "Sits between the two — some give on contact, and the surface hardens over the first weeks of use.", "spec1_value": "Fine, even", "spec2_value": "Middle", "spec3_value": "Balanced" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

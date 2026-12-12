@@ -1,0 +1,932 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "inventory": {
+      "type": "collab-inventory",
+      "blocks": {
+        "stock_1": {
+          "type": "stock",
+          "settings": {
+            "label": "RED",
+            "variant_title": "Red",
+            "color": "#b76667",
+            "count": 886
+          }
+        },
+        "stock_2": {
+          "type": "stock",
+          "settings": {
+            "label": "BLUE",
+            "variant_title": "Blue",
+            "color": "#607c9b",
+            "count": 887
+          }
+        }
+      },
+      "block_order": [
+        "stock_1",
+        "stock_2"
+      ],
+      "settings": {}
+    },
+    "hero": {
+      "type": "collab-hero",
+      "settings": {}
+    },
+    "statement": {
+      "type": "collab-statement",
+      "settings": {}
+    },
+    "story": {
+      "type": "collab-story",
+      "settings": {}
+    },
+    "film": {
+      "type": "collab-film",
+      "settings": {}
+    },
+    "details": {
+      "type": "collab-details",
+      "blocks": {
+        "detail_1": {
+          "type": "detail",
+          "settings": {
+            "title": "SOLID ROCK MAPLE.",
+            "copy": "Full-size. Hand-turned. A natural material chosen for a tribute with real weight.",
+            "x": 19,
+            "y": 53
+          }
+        },
+        "detail_2": {
+          "type": "detail",
+          "settings": {
+            "title": "THE MARK OF A SHARED LEGACY.",
+            "copy": "The American Legion anniversary mark, engraved into the wood. A tribute to the country and the game.",
+            "x": 47,
+            "y": 57
+          }
+        },
+        "detail_3": {
+          "type": "detail",
+          "settings": {
+            "title": "FINISHED BY HAND.",
+            "copy": "Hand-painted stars and stripes. A gloss-sealed finish that lets the character of the maple show through.",
+            "x": 77,
+            "y": 48
+          }
+        }
+      },
+      "block_order": [
+        "detail_1",
+        "detail_2",
+        "detail_3"
+      ],
+      "settings": {}
+    },
+    "collector": {
+      "type": "collab-collector",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "label": "The presentation box",
+            "title": "A HOME FOR\nYOUR HISTORY.",
+            "copy": "Your numbered bat arrives in a dedicated collector’s presentation box. Made to protect the edition. Ready for the moment you open it.",
+            "image_alt": "Anniversary bat nestled in the open collector’s presentation box",
+            "default_image": "collab-box.webp",
+            "contain": false
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "label": "The commemorative coin",
+            "title": "A SMALL PIECE.\nA BIG MOMENT.",
+            "copy": "Struck for this anniversary edition. A commemorative coin that brings the country’s founding year and its 250th milestone together.",
+            "image_alt": "The America 250 commemorative anniversary coin",
+            "default_image": "collab-coin.webp",
+            "contain": true
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "label": "The numbered legacy",
+            "title": "ONE NUMBER.\nONLY YOURS.",
+            "copy": "Your edition number is engraved into the wood and recorded on the included Letter of Authenticity. One bat in a run of 1,776. A story that belongs to you.",
+            "image_alt": "The Letter of Authenticity accompanying the numbered anniversary bat",
+            "default_image": "collab-authenticity.webp",
+            "contain": false
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ],
+      "settings": {}
+    },
+    "editions": {
+      "type": "collab-editions",
+      "blocks": {
+        "edition_1": {
+          "type": "edition",
+          "settings": {
+            "title": "THE BLUE EDITION.",
+            "caption": "888 INDIVIDUALLY NUMBERED",
+            "image_alt": "Blue handle anniversary bat",
+            "default_image": "collab-blue-angle.webp"
+          }
+        },
+        "edition_2": {
+          "type": "edition",
+          "settings": {
+            "title": "THE RED EDITION.",
+            "caption": "888 INDIVIDUALLY NUMBERED",
+            "image_alt": "Red handle anniversary bat",
+            "default_image": "collab-red-angle.webp"
+          }
+        },
+        "specification_3": {
+          "type": "specification",
+          "settings": {
+            "label": "THE MATERIAL",
+            "value": "Rock maple"
+          }
+        },
+        "specification_4": {
+          "type": "specification",
+          "settings": {
+            "label": "THE DIMENSIONS",
+            "value": "34 in · 32 oz"
+          }
+        },
+        "specification_5": {
+          "type": "specification",
+          "settings": {
+            "label": "THE FINISH",
+            "value": "Hand-painted, gloss-sealed"
+          }
+        },
+        "specification_6": {
+          "type": "specification",
+          "settings": {
+            "label": "THE PURPOSE",
+            "value": "Display. Collect. Pass down."
+          }
+        }
+      },
+      "block_order": [
+        "edition_1",
+        "edition_2",
+        "specification_3",
+        "specification_4",
+        "specification_5",
+        "specification_6"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "collab-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I choose my edition number?",
+            "answer": "<p>Numbers are assigned as bats leave the workshop. You’ll discover your number when you open the box. Every bat is engraved and accompanied by a Letter of Authenticity.</p>",
+            "open": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is this a game bat or a display piece?",
+            "answer": "<p>The 250th Anniversary Edition is a display-only collector’s bat, made for a mantel, desk, or shadow box.</p>",
+            "open": false
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What arrives with my bat?",
+            "answer": "<p>Your individually numbered bat, collector’s presentation box, commemorative anniversary coin, and Letter of Authenticity arrive together.</p>",
+            "open": false
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Will the edition ever be made again?",
+            "answer": "<p>No. This run is limited to 1,776 numbered bats. Once the final bat leaves the workshop, the edition is retired.</p>",
+            "open": false
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "When does it ship?",
+            "answer": "<p>Each bat is inspected, numbered, and boxed by hand within 2–3 weeks, with free insured shipping.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {}
+    },
+    "purchase_heading": {
+      "type": "collab-purchase-heading",
+      "settings": {}
+    },
+    "purchase": {
+      "type": "collab-purchase",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 44,
+            "thumbnail_radius": 0,
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": true,
+            "media_fit": "contain",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": true,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 28,
+            "sticky_details_desktop": false,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_xrnftG": {
+                  "type": "text",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price_tVjtKg": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "text_color": "",
+                    "padding-block-start": 4,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xrnftG",
+                "price_tVjtKg"
+              ]
+            },
+            "divider_VJhene": {
+              "type": "_divider",
+              "name": "t:names.divider",
+              "settings": {
+                "thickness": 1,
+                "corner_radius": "rounded",
+                "divider_color": "#DFDFDF",
+                "width_percent": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "#ffffff",
+                "custom_variant_text": "#000000",
+                "custom_variant_border": "#000000",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "#000000",
+                "custom_selected_variant_text": "#ffffff",
+                "custom_selected_variant_border": "#000000",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": true,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "#ffffff",
+                "recipient_button_text": "#000000",
+                "recipient_button_border": "#000000",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "#000000",
+                "selected_recipient_button_text": "#ffffff",
+                "selected_recipient_button_border": "#000000",
+                "input_style": "default",
+                "input_background_color": "#ffffff",
+                "input_text_color": "#000000",
+                "input_border_color": "#000000",
+                "border_width": 1,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "#ffffff",
+                    "input_text_color": "#000000",
+                    "input_border_color": "#000000",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button",
+                    "custom_button_background": "#000000",
+                    "custom_button_text": "#ffffff",
+                    "custom_button_border": "#ffffff"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "text_aEtTtq": {
+              "type": "text",
+              "name": "t:names.product_description",
+              "settings": {
+                "text": "{{ closest.product.description }}",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "collab_intro": {
+              "type": "text",
+              "settings": {
+                "text": "<p>A milestone worth holding onto. A hand-turned tribute to 250 years of America, made to be passed down.</p>",
+                "type_preset": "rte"
+              }
+            },
+            "collab_contribution": {
+              "type": "text",
+              "settings": {
+                "text": "<p>$10 from every bat supports the American Legion.</p>",
+                "type_preset": "rte"
+              }
+            },
+            "collab_delivery": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Free insured shipping · Ships in 2–3 weeks</p>",
+                "type_preset": "rte"
+              }
+            },
+            "collab_edition": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>The edition</h3><p>One of 1,776 individually numbered bats. Hand-turned rock maple, hand-painted and gloss-sealed in Logansport, Indiana. Created for display, made to last generations.</p>",
+                "type_preset": "rte"
+              }
+            },
+            "collab_specifications": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Specifications</h3><p>Rock maple · 34 in / 32 oz · 1,776 individually numbered · Display and collecting</p>",
+                "type_preset": "rte"
+              }
+            },
+            "collab_shipping": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Shipping & returns</h3><p>Free insured shipping. Each bat is inspected, numbered, and boxed by hand within 2–3 weeks. Numbered editions are final sale once sealed. If your bat arrives damaged, it will be replaced at no charge.</p>",
+                "type_preset": "rte"
+              }
+            }
+          },
+          "block_order": [
+            "group_icgrde",
+            "collab_intro",
+            "divider_VJhene",
+            "collab_contribution",
+            "variant_picker_R3rGDr",
+            "buy_buttons_eYQEYi",
+            "collab_delivery",
+            "text_aEtTtq",
+            "collab_edition",
+            "collab_specifications",
+            "collab_shipping"
+          ]
+        }
+      },
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 48,
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "background_color": "#0a0a0a"
+      }
+    },
+    "credits": {
+      "type": "collab-credits",
+      "settings": {}
+    },
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "disclosures_g9mWze": {
+          "type": "disclosures",
+          "name": "t:names.disclosures",
+          "settings": {
+            "heading": "Disclosures",
+            "heading_preset": "h5",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h6",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "{{ settings.color_palette.color2 }}",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "grid",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "slideshow_controls_style": "counter",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "right",
+            "thumbnail_width": 44,
+            "thumbnail_radius": 0,
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": true,
+            "media_fit": "contain",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": true,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 28,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_xrnftG": {
+                  "type": "text",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price_tVjtKg": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "text_color": "",
+                    "padding-block-start": 4,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xrnftG",
+                "price_tVjtKg"
+              ]
+            },
+            "divider_VJhene": {
+              "type": "_divider",
+              "name": "t:names.divider",
+              "settings": {
+                "thickness": 1,
+                "corner_radius": "square",
+                "divider_color": "{{ settings.color_palette.color2 }}",
+                "width_percent": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": true,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "text_aEtTtq": {
+              "type": "text",
+              "name": "t:names.product_description",
+              "settings": {
+                "text": "{{ closest.product.description }}",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_icgrde",
+            "divider_VJhene",
+            "variant_picker_R3rGDr",
+            "buy_buttons_eYQEYi",
+            "text_aEtTtq"
+          ]
+        }
+      },
+      "block_order": [
+        "disclosures_g9mWze"
+      ],
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 48,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "inventory",
+    "hero",
+    "statement",
+    "story",
+    "film",
+    "details",
+    "collector",
+    "editions",
+    "faq",
+    "purchase_heading",
+    "purchase",
+    "credits"
+  ]
+}

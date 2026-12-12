@@ -1,0 +1,167 @@
+/* The section follows the page scroller even when a photo is inside a clipped frame.
+   Keep the scroll timeline off slideshows, sticky controls and dialog contents. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 25%) {
+    #MainContent > .shopify-section {
+      view-timeline-name: --titan-section;
+      --titan-travel: 1;
+    }
+
+    @media (max-width: 749px) {
+      #MainContent > .shopify-section {
+        --titan-travel: 0.5;
+      }
+    }
+
+    /* Scale just enough to keep both edges covered at the limits of travel.
+       Individual scale and translate leave hover transforms and video grading intact. */
+    #MainContent :where(
+      .tb-hero__bg,
+      .tb-hero__landscape,
+      .tb-hero__art,
+      .tb-art-grid,
+      .tb-news__art,
+      .tb-cat__media > img,
+      .tb-step__media > img,
+      .tb-section-about .tb-frame > img,
+      .titan-cages__media > img,
+      .titan-team__portrait > img,
+      .titan-coaches__portrait > img,
+      .tc-story .brand-story-media > img,
+      .background-image-container:not(.background-image-fit) > img
+    ) {
+      --titan-distance: calc(clamp(-0.1, var(--titan-drift, 0.064), 0.1) * var(--titan-travel));
+      --titan-offset: calc(var(--titan-distance) * 50%);
+      scale: calc(1 + max(var(--titan-distance), -1 * var(--titan-distance)));
+      animation: titan-drift linear both;
+      animation-timeline: --titan-section;
+    }
+
+    #MainContent :is(.titan-team__portrait, .titan-coaches__portrait) {
+      --titan-drift: 0.026;
+    }
+
+    #MainContent .tb-hero__glow {
+      --titan-offset: calc(var(--titan-drift, -0.12) * 100% * var(--titan-travel));
+      animation: titan-drift linear both;
+      animation-timeline: --titan-section;
+    }
+
+    /* A short ruler echoes the heading marker on text-only and utility pages.
+       It uses only spare space, so long breadcrumb labels keep their full width. */
+    #MainContent .breadcrumbs__nav {
+      display: flex;
+      align-items: center;
+    }
+
+    #MainContent .breadcrumbs__list {
+      flex: none;
+      max-inline-size: 100%;
+    }
+
+    #MainContent .breadcrumbs__nav::after {
+      content: '';
+      margin-inline-start: auto;
+      flex: 0 1 clamp(56px, 14vw, 190px);
+      block-size: 8px;
+      background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 9px);
+      mask-image: linear-gradient(90deg, transparent, #000);
+      opacity: 0.32;
+      pointer-events: none;
+      --titan-offset: calc(10px * var(--titan-travel));
+      animation: titan-drift linear both;
+      animation-timeline: --titan-section;
+      animation-range: exit-crossing -120px exit 100%;
+    }
+
+    [dir='rtl'] #MainContent .breadcrumbs__nav::after {
+      transform: scaleX(-1);
+    }
+
+    /* Bring the red measurement marks in ahead of the title, preserving RTL mirroring. */
+    #MainContent .titan-section-heading__marker {
+      animation: titan-measure var(--animation-timing-fade-out, ease-out) both;
+      animation-timeline: --titan-section;
+      animation-range: entry 0% entry 24%;
+    }
+
+    /* Let image details settle early. Leave the product frame, links and hit areas fixed. */
+    #MainContent :where(
+      .product-grid__item,
+      .resource-list__item,
+      .collection-card,
+      .media-gallery__grid > .product-media-container--image,
+      .blog-post-card__image-container,
+      .titan-media__frame
+    ) {
+      view-timeline-name: --titan-card;
+    }
+
+    #MainContent :where(
+      .product-grid__item .card-gallery .product-media__image,
+      .resource-list__item .card-gallery .product-media__image,
+      .collection-card__inner img,
+      .media-gallery__grid > .product-media-container--image .product-media__image,
+      .blog-post-card__image-container img,
+      .titan-media__poster-image
+    ) {
+      animation: titan-settle var(--animation-timing-default, ease-out) backwards;
+      animation-timeline: --titan-card;
+      animation-range: entry 0% cover 18%;
+    }
+
+    #MainContent :where(
+      .blog-post-featured-image,
+      .titan-beginning__image,
+      .titan-affiliate__photo,
+      .tc-editions .edition-photo,
+      .titan-privacy__title,
+      .titan-terms__title,
+      .titan-shipping-returns__title,
+      .titan-faq__support-heading,
+      .titan-promos__title,
+      .shopify-policy__body h2,
+      .password-content h1
+    ) {
+      animation: titan-settle var(--animation-timing-default, ease-out) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+
+    .tb-footer .tb-wordmark {
+      view-timeline-name: --titan-wordmark;
+    }
+
+    .tb-footer .tb-wordmark > span {
+      animation: titan-signature linear both;
+      animation-timeline: --titan-wordmark;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .gift-card__image-wrapper {
+      --titan-offset: 3%;
+      animation: titan-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes titan-drift {
+  from { translate: 0 calc(-1 * var(--titan-offset)); }
+  to { translate: 0 var(--titan-offset); }
+}
+
+@keyframes titan-measure {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes titan-settle {
+  from { translate: 0 calc(16px * var(--titan-travel)); opacity: 0.76; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@keyframes titan-signature {
+  from { translate: 0 40%; opacity: 0.3; }
+  to { translate: 0 0; opacity: 1; }
+}

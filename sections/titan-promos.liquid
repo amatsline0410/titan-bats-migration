@@ -1,0 +1,379 @@
+{% comment %}
+  Section contract: a manually curated list of offers for pages or the cart.
+  Blocks advertise existing Shopify discounts; they do not create discounts or
+  override eligibility, combination rules, or Shopify automatic discounts.
+  @example
+  Add Coupons & promos to a page or Cart, add Offer blocks, then publish chosen offers.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  assign color_id = 'titan-promos-' | append: section.id
+  assign default_offer_title = 'titan_promos.offer_title' | t
+  assign default_shopping_label = 'titan_promos.shop' | t
+  assign offer_heading_tag = 'h3'
+  if s.heading_tag == 'h1'
+    assign offer_heading_tag = 'h2'
+  endif
+%}
+
+{% capture offers %}
+  {% for block in section.blocks %}
+    {% liquid
+      assign offer = block.settings
+      assign code = offer.code | strip
+      assign expired = false
+      assign invalid_expiry = false
+      if offer.ends_at != blank
+        assign expiry = offer.ends_at | strip
+        assign expiry_timestamp = expiry | date: '%s' | plus: 0
+        assign expiry_day = expiry | date: '%Y%m%d' | plus: 0
+        assign expiry_canonical = expiry | date: '%Y-%m-%d'
+        if expiry.size != 10 or expiry_timestamp <= 0 or expiry_canonical != expiry
+          assign invalid_expiry = true
+        elsif expiry_day < today
+          assign expired = true
+        endif
+      endif
+      assign publish = offer.enabled
+      if offer.title == blank or expired or invalid_expiry
+        assign publish = false
+      endif
+      if offer.offer_type == 'code' and code == blank
+        assign publish = false
+      endif
+      # Gate the entire offer in Liquid; private codes must never reach other customers' HTML.
+      assign audience = offer.audience | default: 'everyone'
+      assign audience_allowed = false
+      case audience
+        when 'everyone'
+          assign audience_allowed = true
+        when 'customer_ids'
+          if customer and customer.id != blank and offer.customer_ids != blank
+            assign current_customer_id = customer.id | append: ''
+            assign allowed_customer_ids = offer.customer_ids | split: ','
+            for allowed_customer_id in allowed_customer_ids
+              assign normalized_customer_id = allowed_customer_id | strip
+              if normalized_customer_id == current_customer_id
+                assign audience_allowed = true
+                break
+              endif
+            endfor
+          endif
+        when 'customer_tag'
+          assign required_customer_tag = offer.customer_tag | strip
+          if customer and required_customer_tag != blank
+            if customer.tags contains required_customer_tag
+              assign audience_allowed = true
+            endif
+          endif
+      endcase
+      assign render_offer = false
+      if publish and audience_allowed
+        assign render_offer = true
+      endif
+      assign encoded_code = code | url_encode
+      assign cart_redirect = routes.cart_url | url_encode
+      assign apply_url = routes.root_url | append: 'discount/' | append: encoded_code | append: '?redirect=' | append: cart_redirect
+      assign has_actions = false
+      if offer.shopping_url != blank
+        assign has_actions = true
+      elsif offer.offer_type == 'code' and code != blank and offer.show_apply
+        assign has_actions = true
+      endif
+    %}
+    {% if render_offer or request.design_mode %}
+      <article class="titan-promos__offer" {{ block.shopify_attributes }}>
+        <div class="titan-promos__offer-top">
+          <span class="titan-promos__type">{% if offer.offer_type == 'automatic' %}{{ 'titan_promos.automatic' | t }}{% elsif offer.offer_type == 'code' %}{{ 'titan_promos.code_offer' | t }}{% else %}{{ 'titan_promos.promotion' | t }}{% endif %}</span>
+          <span class="titan-promos__icon" aria-hidden="true">{{ 'icon-discount.svg' | inline_asset_content }}</span>
+        </div>
+        {% if request.design_mode and publish == false %}
+          <p class="titan-promos__editor-note">{% if invalid_expiry %}{{ 'titan_promos.invalid_expiry' | t }}{% elsif expired %}{{ 'titan_promos.expired' | t }}{% else %}{{ 'titan_promos.unpublished' | t }}{% endif %}</p>
+        {% endif %}
+        {% if request.design_mode and audience_allowed == false %}
+          <p class="titan-promos__editor-note">{{ 'titan_promos.restricted_preview' | t }}</p>
+        {% endif %}
+        <{{ offer_heading_tag }} class="titan-promos__title">{{ offer.title | default: default_offer_title | escape }}</{{ offer_heading_tag }}>
+        {% if offer.description != blank %}<div class="titan-promos__description rte">{{ offer.description }}</div>{% endif %}
+        {% if offer.terms != blank %}<p class="titan-promos__terms">{{ offer.terms | escape }}</p>{% endif %}
+        {% if offer.ends_at != blank and invalid_expiry == false %}
+          <p class="titan-promos__expiry">{{ 'titan_promos.expires' | t }} <time datetime="{{ expiry | escape }}">{{ expiry | escape }}</time></p>
+        {% endif %}
+        {% if offer.offer_type == 'automatic' %}
+          <p class="titan-promos__automatic">{{ 'titan_promos.no_code' | t }}</p>
+          <p class="titan-promos__terms">{{ 'titan_promos.automatic_details' | t }}</p>
+        {% elsif offer.offer_type == 'code' and code != blank %}
+          <copy-to-clipboard-component class="titan-promos__copy" text-to-copy="{{ code | escape }}">
+            <div class="titan-promos__code-row">
+              <code class="titan-promos__code" dir="ltr">{{ code | escape }}</code>
+              <button class="button-secondary titan-promos__copy-button" type="button" on:click="/copyToClipboard" data-copy-action hidden aria-label="{{ 'titan_promos.copy_named' | t: code: code | escape }}">{{ 'titan_promos.copy' | t }}</button>
+            </div>
+            <p class="titan-promos__status" role="status">
+              <span ref="copySuccessMessage" hidden>{{ 'titan_promos.copied' | t }}</span>
+              <span ref="copyErrorMessage" hidden>{{ 'titan_promos.copy_failed' | t }}</span>
+            </p>
+          </copy-to-clipboard-component>
+        {% endif %}
+        {% if has_actions %}<div class="titan-promos__actions">
+          {% if offer.offer_type == 'code' and code != blank and offer.show_apply %}
+            <a class="button titan-promos__button" href="{{ apply_url | escape }}">{{ 'titan_promos.apply' | t }}</a>
+          {% endif %}
+          {% if offer.shopping_url != blank %}
+            <a class="button-secondary titan-promos__button" href="{{ offer.shopping_url | escape }}">{{ offer.shopping_label | default: default_shopping_label | escape }}</a>
+          {% endif %}
+        </div>{% endif %}
+      </article>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign offers = offers | strip %}
+
+{% if s.enabled %}
+  {% if offers != blank or request.design_mode %}
+    {% render 'contrast-override', background_color: s.background, text_color: s.text, section_id: color_id, preset: 'content' %}
+    <section class="titan-promos color-custom-{{ color_id }}" style="--titan-promos-width: {{ s.content_width }}px; --titan-promos-padding: {{ s.padding }}px; --titan-heading-accent: {{ s.accent }};">
+      <div class="titan-promos__shell">
+        {% render 'titan-section-heading', heading: s.heading, heading_tag: s.heading_tag, note_html: s.description %}
+        {% if offers != blank %}<div class="titan-promos__grid">{{ offers }}</div>{% elsif request.design_mode %}<p>{{ 'titan_promos.empty_editor' | t }}</p>{% endif %}
+      </div>
+    </section>
+    <script src="{{ 'copy-to-clipboard.js' | asset_url }}" type="module" fetchpriority="low"></script>
+  {% endif %}
+{% endif %}
+
+{% stylesheet %}
+  .titan-promos { padding-block: var(--titan-promos-padding); background: var(--color-background); color: var(--color-foreground); font-family: var(--font-body--family); }
+  .titan-promos__shell { inline-size: min(calc(100% - 44.8px), var(--titan-promos-width)); margin-inline: auto; }
+  .titan-promos__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22.4px; }
+  .titan-promos__offer { display: flex; flex-direction: column; align-items: stretch; min-inline-size: 0; padding: clamp(22.4px, 3vw, 33.6px); border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15)); border-block-start: 3px solid var(--titan-heading-accent); border-radius: var(--style-border-radius-component); background: rgb(var(--color-foreground-rgb) / var(--opacity-5)); }
+  .titan-promos__offer-top { display: flex; justify-content: space-between; align-items: center; gap: 11.2px; margin-block-end: 22.4px; }
+  .titan-promos__type { font-size: 11px; font-weight: 600; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; }
+  .titan-promos__icon svg { inline-size: 24px; block-size: 24px; }
+  .titan-promos__title { margin: 0 0 16px; color: inherit; font-family: var(--font-heading--family); font-weight: var(--font-heading--weight); font-size: clamp(26px, 3vw, 33.6px); line-height: 1.15; text-transform: uppercase; overflow-wrap: anywhere; }
+  .titan-promos__description { margin-block-end: 16px; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+  .titan-promos__description > :first-child { margin-block-start: 0; }
+  .titan-promos__description > :last-child { margin-block-end: 0; }
+  .titan-promos__terms, .titan-promos__expiry { margin: 0 0 11.2px; color: var(--color-foreground-muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+  .titan-promos__automatic { margin: 11.2px 0; font-weight: 600; font-size: 14px; }
+  .titan-promos__copy { display: block; min-inline-size: 0; margin-block: 11.2px; }
+  .titan-promos__code-row { display: flex; align-items: center; flex-wrap: wrap; gap: 11.2px; padding: 11.2px; border: 1px dashed rgb(var(--color-foreground-rgb) / var(--opacity-35-55)); border-radius: var(--style-border-radius-component); }
+  .titan-promos__code { flex: 1; min-inline-size: 0; user-select: all; font-family: var(--font-body--family); font-size: 16px; font-weight: 600; letter-spacing: .05em; overflow-wrap: anywhere; }
+  .titan-promos__copy-button { min-block-size: 44px; padding: 8px 14px; }
+  .titan-promos__copy-button[hidden] { display: none; }
+  .titan-promos__status { margin: 8px 0 0; font-size: 12px; line-height: 1.5; }
+  .titan-promos__status:not(:has(> :not([hidden]))) { margin: 0; }
+  .titan-promos__actions { display: flex; flex-wrap: wrap; gap: 11.2px; margin-block-start: auto; padding-block-start: 22.4px; }
+  .titan-promos__actions:empty { display: none; }
+  .titan-promos__button { min-block-size: 44px; max-inline-size: 100%; overflow-wrap: anywhere; }
+  .titan-promos__editor-note { margin: 0 0 11.2px; font-size: 12px; font-weight: 600; }
+  @media (max-width: 749px) { .titan-promos__grid { grid-template-columns: minmax(0, 1fr); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_promos.name",
+  "tag": "div",
+  "class": "section-titan-promos",
+  "enabled_on": {
+    "templates": [
+      "page",
+      "cart",
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "t:titan_promos.enable",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "t:titan_promos.setup_info"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:titan_promos.heading",
+      "default": "Coupons & promos"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:titan_promos.description",
+      "default": "<p>Find an offer for your next order.</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_promos.heading_tag",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_promos.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_promos.section_heading"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_promos.content_width",
+      "min": 800,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_promos.padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_promos.background"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:titan_promos.text"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_promos.accent",
+      "default": "#e2231a"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "offer",
+      "name": "t:titan_promos.offer",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "t:titan_promos.publish",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "audience",
+          "label": "t:titan_promos.audience",
+          "info": "t:titan_promos.audience_info",
+          "default": "everyone",
+          "options": [
+            { "value": "everyone", "label": "t:titan_promos.audience_everyone" },
+            { "value": "customer_ids", "label": "t:titan_promos.audience_customers" },
+            { "value": "customer_tag", "label": "t:titan_promos.audience_tag" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "customer_ids",
+          "label": "t:titan_promos.customer_ids",
+          "info": "t:titan_promos.customer_ids_info",
+          "visible_if": "{{ block.settings.audience == 'customer_ids' }}"
+        },
+        {
+          "type": "text",
+          "id": "customer_tag",
+          "label": "t:titan_promos.customer_tag",
+          "info": "t:titan_promos.customer_tag_info",
+          "visible_if": "{{ block.settings.audience == 'customer_tag' }}"
+        },
+        {
+          "type": "select",
+          "id": "offer_type",
+          "label": "t:titan_promos.offer_type",
+          "default": "code",
+          "options": [
+            {
+              "value": "code",
+              "label": "t:titan_promos.code_type"
+            },
+            {
+              "value": "automatic",
+              "label": "t:titan_promos.automatic_type"
+            },
+            {
+              "value": "promotion",
+              "label": "t:titan_promos.promotion_type"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:titan_promos.title"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:titan_promos.description"
+        },
+        {
+          "type": "textarea",
+          "id": "terms",
+          "label": "t:titan_promos.terms"
+        },
+        {
+          "type": "text",
+          "id": "ends_at",
+          "label": "t:titan_promos.ends_at",
+          "info": "t:titan_promos.expiry_info"
+        },
+        {
+          "type": "text",
+          "id": "code",
+          "label": "t:titan_promos.code",
+          "info": "t:titan_promos.code_info",
+          "visible_if": "{{ block.settings.offer_type == 'code' }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_apply",
+          "label": "t:titan_promos.show_apply",
+          "default": true,
+          "visible_if": "{{ block.settings.offer_type == 'code' }}"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:titan_promos.automatic_info",
+          "visible_if": "{{ block.settings.offer_type == 'automatic' }}"
+        },
+        {
+          "type": "url",
+          "id": "shopping_url",
+          "label": "t:titan_promos.shopping_url"
+        },
+        {
+          "type": "text",
+          "id": "shopping_label",
+          "label": "t:titan_promos.shopping_label",
+          "default": "Shop offer"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "t:titan_promos.name"
+    }
+  ]
+}
+{% endschema %}

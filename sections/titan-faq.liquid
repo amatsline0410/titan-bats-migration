@@ -1,0 +1,370 @@
+{% comment %}
+  Section contract: editable FAQ based on https://titanbats.com/faq/.
+  Summarizes the source warranty and return terms without adding promises.
+  Reuses accordion-custom-component; its module runs through scripts.liquid.
+  Source contact links use /pages/contact-us on the current Shopify storefront.
+  @example
+  Add "Titan FAQ" to a page template, then edit question and policy-link blocks.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign color_id = 'titan-faq-' | append: section.id
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text, section_id: color_id, preset: 'content' %}
+{% style %}
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  #shopify-section-{{ section.id }} .titan-faq {
+    --titan-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --titan-heading-weight: {{ s.heading_font.weight }};
+    --titan-heading-style: {{ s.heading_font.style }};
+    --titan-heading-accent: {{ s.accent }};
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    --tfq-body-font: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --tfq-body-weight: {{ s.body_font.weight }};
+    --tfq-body-style: {{ s.body_font.style }};
+    --tfq-width: {{ s.content_width }}px;
+    --tfq-padding: {{ s.padding | times: 11.2 }}px;
+  }
+{% endstyle %}
+
+<div class="titan-faq titan-side-mesh-host color-custom-{{ color_id }}">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+  <div class="titan-faq__shell">
+    {% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, heading_tag: s.heading_tag, note_html: s.intro %}
+
+    {% capture support %}
+      {% if s.support_heading != blank %}<p class="titan-faq__support-heading">{{ s.support_heading | escape }}</p>{% endif %}
+      {% if s.support_body != blank %}<div class="titan-faq__support-body">{{ s.support_body }}</div>{% endif %}
+      {% if s.contact_url != blank and s.contact_label != blank %}<a class="button titan-faq__button" href="{{ s.contact_url | escape }}">{{ s.contact_label | escape }} <span aria-hidden="true">&rarr;</span></a>{% endif %}
+      {% capture links %}
+        {% for block in section.blocks %}
+          {% if block.type == 'resource' and block.settings.url != blank and block.settings.label != blank %}
+            <li {{ block.shopify_attributes }}><a href="{{ block.settings.url | escape }}">{{ block.settings.label | escape }}</a></li>
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% assign links = links | strip %}
+      {% if links != blank %}
+        <ul class="titan-faq__links">{{ links }}</ul>
+      {% endif %}
+    {% endcapture %}
+    {% assign support = support | strip %}
+
+    {% capture questions %}
+      {% for block in section.blocks %}
+        {% if block.type == 'question' and block.settings.question != blank and block.settings.answer != blank %}
+          {% assign q = block.settings %}
+          {% capture row %}
+            <details class="titan-faq__item" id="FAQ-{{ section.id }}-{{ block.id }}"{% if q.open %} open{% endif %} {{ block.shopify_attributes }}>
+              <summary class="titan-faq__question">
+                <span>{{ q.question | escape }}</span>
+                <svg class="titan-faq__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h14"/><path class="titan-faq__icon-vertical" d="M10 3v14"/></svg>
+              </summary>
+              <div class="details-content titan-faq__answer">{{ q.answer }}</div>
+            </details>
+          {% endcapture %}
+          {% render 'accordion-custom-component', children: row, class: 'titan-faq__accordion', open_by_default_on_desktop: q.open, open_by_default_on_mobile: q.open, close_with_escape: true %}
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% assign questions = questions | strip %}
+
+    {% if support != blank or questions != blank %}
+      <div class="titan-faq__layout{% if support == blank or questions == blank %} titan-faq__layout--single{% endif %}">
+        {% if questions != blank %}<div class="titan-faq__questions">{{ questions }}</div>{% endif %}
+        {% if support != blank %}<aside class="titan-faq__support">{{ support }}</aside>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .titan-faq {
+    --titan-side-mesh-gutter: 44.8px;
+    padding-block: clamp(0px, 8vw, var(--tfq-padding));
+    font-family: var(--tfq-body-font);
+    font-weight: var(--tfq-body-weight);
+    font-style: var(--tfq-body-style);
+    line-height: 1.65;
+    isolation: isolate;
+  }
+  .titan-faq *, .titan-faq *::before, .titan-faq *::after { box-sizing: border-box; }
+  .titan-faq__shell { position: relative; z-index: 2; inline-size: min(calc(100% - 44.8px), var(--tfq-width)); margin-inline: auto; }
+  .titan-faq__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44.8px; align-items: start; }
+  .titan-faq__support, .titan-faq__questions { min-inline-size: 0; }
+  .titan-faq__support-heading { margin: 0; color: var(--color-foreground); font-family: var(--titan-heading-font); font-weight: var(--titan-heading-weight); font-style: var(--titan-heading-style); font-size: 28px; line-height: 1.15; text-transform: uppercase; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+  .titan-faq__support-body { margin-block-start: 16px; color: var(--color-foreground-muted); font-size: 14px; overflow-wrap: anywhere; }
+  .titan-faq__support-body p { margin-block: 0 11.2px; }
+  .titan-faq__support-body > :last-child { margin-block-end: 0; }
+  .titan-faq__button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; margin-block-start: 22.4px; max-inline-size: 100%; overflow-wrap: anywhere; text-align: center; }
+  .titan-faq__button span { transition: transform var(--animation-speed) var(--animation-easing); }
+  .titan-faq__button:hover span { transform: translateX(4px); }
+  [dir='rtl'] .titan-faq__button span { transform: scaleX(-1); }
+  [dir='rtl'] .titan-faq__button:hover span { transform: scaleX(-1) translateX(4px); }
+  .titan-faq__links { display: grid; gap: 11.2px; margin: 33.6px 0 0; padding: 22.4px 0 0; list-style: none; border-block-start: 1px solid var(--titan-heading-border); }
+  .titan-faq__links a { display: inline-flex; align-items: center; min-block-size: 44px; max-inline-size: 100%; color: var(--color-foreground-muted); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .titan-faq__questions { border-block-start: 1px solid var(--titan-heading-border); }
+  .titan-faq__accordion { display: block; border-block-end: 1px solid var(--titan-heading-border); }
+  .titan-faq__question { display: flex; align-items: center; justify-content: space-between; gap: 22.4px; min-block-size: 76px; margin: 0; padding-block: 22.4px; color: var(--color-foreground); font-family: var(--titan-heading-font); font-weight: var(--titan-heading-weight); font-style: var(--titan-heading-style); font-size: clamp(22px, 2vw, 28px); line-height: 1.2; letter-spacing: -0.015em; text-transform: uppercase; list-style: none; cursor: pointer; }
+  .titan-faq__question::-webkit-details-marker { display: none; }
+  .titan-faq__question > span { min-inline-size: 0; overflow-wrap: anywhere; }
+  .titan-faq__icon { flex: 0 0 auto; color: var(--titan-heading-accent); }
+  .titan-faq__icon-vertical { transform-origin: center; transition: transform var(--animation-speed) var(--animation-easing); }
+  .titan-faq__item[open] .titan-faq__icon-vertical { transform: scaleY(0); }
+  .titan-faq__answer { color: var(--color-foreground-muted); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+  .titan-faq__item[open] .titan-faq__answer { padding-block-end: 22.4px; }
+  .titan-faq__answer p { max-inline-size: 70ch; margin-block: 0 16px; }
+  .titan-faq__answer > :last-child { margin-block-end: 0; }
+  .titan-faq__answer :is(ul, ol) { padding-inline-start: 22.4px; }
+  .titan-faq__answer a, .titan-faq__support-body a { color: var(--color-foreground); text-decoration: underline; text-underline-offset: 4px; }
+  .titan-faq :focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+  @media (min-width: 750px) {
+    .titan-faq { --titan-side-mesh-gutter: 89.6px; }
+    .titan-faq__shell { inline-size: min(calc(100% - 89.6px), var(--tfq-width)); }
+  }
+  @media (min-width: 1024px) {
+    .titan-faq__layout { grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.65fr); gap: 67.2px; }
+    .titan-faq__layout--single { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .titan-faq__button span, .titan-faq__icon-vertical { transition: none; }
+    .titan-faq__button:hover span { transform: none; }
+    [dir='rtl'] .titan-faq__button:hover span { transform: scaleX(-1); }
+    .titan-faq .titan-faq__item::details-content, .titan-faq .titan-faq__answer { transition: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_faq.name",
+  "tag": "section",
+  "class": "section-titan-faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:titan_faq.eyebrow",
+      "default": "Good to know"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:titan_faq.heading",
+      "default": "Your questions."
+    },
+    {
+      "type": "text",
+      "id": "heading_muted",
+      "label": "t:titan_faq.heading_muted",
+      "default": "Answered."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_faq.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_faq.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_faq.section_heading"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:titan_faq.intro",
+      "default": "<p>Warranty, returns and what to do when your order arrives.</p>"
+    },
+    {
+      "type": "text",
+      "id": "support_heading",
+      "label": "t:titan_faq.support_heading",
+      "default": "Talk to the shop."
+    },
+    {
+      "type": "richtext",
+      "id": "support_body",
+      "label": "t:titan_faq.support_body",
+      "default": "<p>Need help with a bat or an order? Get in touch with the Titan team.</p>"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "t:titan_faq.contact_label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "t:titan_faq.contact_url"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_faq.content_width",
+      "min": 800,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_faq.padding",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_faq.background",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:titan_faq.text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_faq.accent",
+      "default": "#e2231a"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "t:titan_faq.heading_font",
+      "default": "oswald_n6"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "t:titan_faq.body_font",
+      "default": "inter_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:titan_faq.question_block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:titan_faq.question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "t:titan_faq.answer"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "t:titan_faq.open",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "resource",
+      "name": "t:titan_faq.resource",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:titan_faq.label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:titan_faq.url"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "t:titan_faq.name",
+      "settings": {
+        "contact_url": "/pages/contact-us"
+      },
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "Do your bats come with a warranty?",
+            "answer": "<p>Titan does not offer bat warranties. Wood bats can break in play. The team encourages hitters to learn from contact, make adjustments and ask for guidance.</p>",
+            "open": true
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a used bat?",
+            "answer": "<p>Titan inspects its bats throughout production but does not accept used-bat returns. Bat lifespan is not guaranteed, even with high-quality construction.</p>",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Will you replace a bat broken during use?",
+            "answer": "<p>Bats damaged by misuse or broken through poor contact are not eligible for replacement.</p>",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What if my bat is damaged in transit?",
+            "answer": "<p>Contact Titan immediately, before using the bat. Delayed reporting can make it impossible to establish that damage occurred before use, so replacement cannot be guaranteed.</p>",
+            "open": false
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What if the bat doesn't match my order?",
+            "answer": "<p>Contact Titan immediately and leave the bat unused. If the recorded invoice differs from the bat supplied, return the unused bat and Titan will replace it.</p>",
+            "open": false
+          }
+        },
+        {
+          "type": "resource",
+          "settings": {
+            "label": "Shipping, Warranty & Returns",
+            "url": "https://titanbats.com/shipping-warranty-returns/"
+          }
+        },
+        {
+          "type": "resource",
+          "settings": {
+            "label": "Terms of Service",
+            "url": "https://titanbats.com/terms-of-service/"
+          }
+        },
+        {
+          "type": "resource",
+          "settings": {
+            "label": "Privacy Policy",
+            "url": "https://titanbats.com/privacy-policy/"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

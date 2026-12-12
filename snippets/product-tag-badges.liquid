@@ -1,0 +1,51 @@
+{% doc %}
+  Product card status badges. A `coming-soon` tag replaces the sold-out badge,
+  and a `limited-edition` tag adds a badge beside any status badge.
+  Styles come from `product-badges-styles`, rendered by the caller.
+
+  @param {string[]} tags - Product tags.
+  @param {boolean} available - Whether the product can be purchased.
+  @param {boolean} on_sale - Whether the product has a compare-at price above its price.
+
+  @example
+  {% render 'product-tag-badges', tags: product.tags, available: product.available, on_sale: on_sale %}
+{% enddoc %}
+
+{%- liquid
+  assign coming_soon = false
+  assign limited_edition = false
+  if tags contains 'coming-soon'
+    assign coming_soon = true
+  elsif tags contains 'limited-edition'
+    assign limited_edition = true
+  endif
+-%}
+
+{%- if coming_soon or limited_edition or available == false or on_sale -%}
+  <div
+    class="product-badges product-badges--{{ settings.badge_position }}"
+    style="
+        --badge-border-radius: {{ settings.badge_corner_radius }}px;
+        --badge-font-family: var(--font-{{ settings.badge_font_family }}--family); --badge-font-weight: var(--font-{{ settings.badge_font_family }}--weight); --badge-text-transform: {{ settings.badge_text_transform }};
+    "
+  >
+    {%- if coming_soon -%}
+      <div class="product-badges__badge product-badges__badge--rectangle color-custom-badge-sold-out">
+        {{- 'content.product_badge_coming_soon' | t -}}
+      </div>
+    {%- elsif available == false -%}
+      <div class="product-badges__badge product-badges__badge--rectangle color-custom-badge-sold-out">
+        {{- 'content.product_badge_sold_out' | t -}}
+      </div>
+    {%- elsif on_sale -%}
+      <div class="product-badges__badge product-badges__badge--rectangle color-custom-badge-sale">
+        {{- 'content.product_badge_sale' | t -}}
+      </div>
+    {%- endif -%}
+    {%- if limited_edition -%}
+      <div class="product-badges__badge product-badges__badge--rectangle color-custom-badge-sale">
+        {{- 'content.product_badge_limited_edition' | t -}}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

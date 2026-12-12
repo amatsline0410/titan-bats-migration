@@ -1,0 +1,125 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "titan_beginning_zLc3tJ": {
+      "type": "titan-beginning",
+      "blocks": {
+        "chapter_GkjTNd": {
+          "type": "chapter",
+          "settings": {
+            "heading": "It started in Grandpa's shop.",
+            "body": "<p>Woodworking has always been a passion of mine. For most of my life, I have had the honor of growing up around a Master Carpenter...my Grandpa Bob Winegardner. I mention him by name because we have an amazing relationship. He has always been a great role model, friend &amp; Christian influence in my life. Grandpa is always in his shop making rocking chairs, cabinets &amp; many other projects.</p><p>One summer afternoon while we were hanging out, I asked him if we could build a baseball bat rack to hang in my son's room to display the bats he acquired over the years. Sure enough, we sat down, got out a pad of paper, drew up some plans and in just a few days, my kid had a massive bat rack hanging in his bedroom. I thought to myself, what's next? After tinkering around the shop for a few days, I saw a mini wood lathe in the corner, covered in sawdust. I asked my Grandpa if that old lathe worked.</p><p>He replied, \"YES! Let's fire that old baby up!\" We knocked off the cobwebs, got out some carving tools and he gave me a 5 minute crash course in wood turning. I told him that I wanted to try to turn a mini souvenir baseball bat for my son. He handed me an old piece of ash and told me to have fun. As the wood chips flew, the old piece of scrap lumber turned out to look more like a billy club than a bat.</p><p>Despite how it looked, he insisted on adding some wood stain and we presented it to my son later that day. My son immediately knew what it was supposed to be and thought it was awesome. He instantly asked for a few more to show his friends and after a few trial runs, I figured out a process that worked. They were a hit! (no pun intended!)</p>",
+            "original_image": "workshop",
+            "image_alt": "A craftsman wearing eye protection and a respirator in the workshop",
+            "caption": ""
+          }
+        },
+        "chapter_fbn4FF": {
+          "type": "chapter",
+          "settings": {
+            "heading": "A different kind of Christmas.",
+            "body": "<p>I thought to myself...”If I had a bigger lathe, MAYBE I could make my son a real bat that he could actually use”. I made up my mind to start setting some money aside to purchase a lathe around Christmas time. Over a few months, I raised enough to purchase the type of lathe I wanted, so I began shopping online. I met a gentleman through email that had just what I was looking for. So we made plans to meet after the holiday.</p><p>On Sunday evenings, My wife and I have a bible study group in our home which ranges anywhere from 10 to 20 people. Every Christmas, we find a needy family in a surrounding community and help them with Christmas gifts, food &amp; clothing for their children. The family we had chosen was a deaf couple with 3 deaf children. They were really struggling financially, unemployed and had nothing to offer their kids for Christmas.</p><p>After many nights of prayer, I decided to put all the money I had set aside for my lathe into our group offering to help this family. It was amazing seeing their faces light up. Our group provided them with an awesome Christmas. We purchased them several new outfits, blankets, toys for all the kids and filled their refrigerator and cabinets full of groceries. I knew I had done the right thing. I contacted the gentleman who owned the lathe and told him what I did with my funds.</p><p>He thought that was honorable and said he would hold the lathe for me. I told him to sell it if needed &amp; if God wanted me to have it, a door would open.</p><p>After hearing what I did with my funds I had set aside for the lathe, my mom was determined to find me one for Christmas. She began searching online and after several days of surfing, she received an email from a gentleman that stated he did have a lathe for sale, but he was holding it for a youth minister in Logansport. She immediately called him and said “ That's my son!” Obviously, God was at work here. She purchased the lathe and presented it to me just before Christmas. What are the chances of that happening? God is good!</p>",
+            "original_image": "handmade",
+            "image_alt": "Hands carefully finishing a wooden baseball bat on a lathe",
+            "caption": ""
+          }
+        },
+        "chapter_fLF9tU": {
+          "type": "chapter",
+          "settings": {
+            "heading": "A bat. A name. A purpose.",
+            "body": "<p>After I set up the lathe in my shop, I began the same trial and error process knowing that God had something planned here. After several attempts, I managed to carve out a beautiful ash bat and presented it to my son. He fell in love with it and began to show all of his baseball buddies and coaches his work of art. He actually preferred to use it over his aluminum bats. It caught wind to all of the local players and over the next few days, orders began coming in &amp; I didn't even have a name for the bats.</p><p>Actually, I wasn't even attempting to start a business. It became evident that this was God's plan and I needed to have the perfect name to represent the Lord. My wife and I started writing down a bunch of names but none of them were quite right. Some how the word Titan came to mind and we both thought it was cool. I pulled out an old encyclopedia and looked it up. It read, \"Titan: a very big and powerful person\". Well, how fitting is that? Nobody is bigger or more powerful than God. Again, I felt that He was leading the way and even helped choose the appropriate name for the business. Since then, our business has grown from a local baseball trend to a growing bat ministry.</p><p>We are now sending top quality baseball bats all over the United States. It still amazes me to this day what you can do if you seek God and just follow his lead. All of this is true because of how awesome He is. He is truly a Titan. Thank you for reading my story and for choosing Titan Bats. It is a privilege to honor this game with you and remember Luke 1:37, “With God, nothing is impossible”.</p>",
+            "original_image": "lathe",
+            "image_alt": "The woodturning lathe set up in the Titan workshop",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "chapter_GkjTNd",
+        "chapter_fbn4FF",
+        "chapter_fLF9tU"
+      ],
+      "name": "Titan beginning",
+      "settings": {
+        "heading": "The beginning.",
+        "eyebrow": "Our story",
+        "heading_muted": "",
+        "heading_tag": "h1",
+        "intro": "<p>In an interview, one of our founders, Trampas Young, describes how it all started.</p>",
+        "author": "Trampas Young",
+        "author_role": "Craftsman / Owner",
+        "signature": "<p><em>In his Grip,</em></p>",
+        "content_width": 1280,
+        "padding": 8,
+        "background": "#0a0a0a",
+        "text": "#ffffff",
+        "accent": "#e2231a",
+        "heading_font": "oswald_n6",
+        "body_font": "inter_n4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "titan_beginning_zLc3tJ"
+  ]
+}

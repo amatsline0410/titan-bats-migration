@@ -1,0 +1,520 @@
+{% comment %}
+  Section contract: Titan's founding story, adapted from titanbats.com/the-beginning/.
+  Chapter blocks own headings, rich text, and optional photography. Bundled originals
+  are fallbacks for image-picker selections; all copy remains merchant-editable.
+  @example
+  Add "Titan beginning" to a page template to load the original three-chapter story.
+{% endcomment %}
+
+{% liquid
+  assign s = section.settings
+  assign color_id = 'titan-beginning-' | append: section.id
+%}
+
+{% render 'contrast-override',
+  background_color: s.background,
+  text_color: s.text,
+  section_id: color_id,
+  preset: 'content'
+%}
+
+{% style %}
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  #shopify-section-{{ section.id }} .titan-beginning {
+    --tb-story-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --tb-story-heading-weight: {{ s.heading_font.weight }};
+    --tb-story-heading-style: {{ s.heading_font.style }};
+    --tb-story-body-font: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --tb-story-body-weight: {{ s.body_font.weight }};
+    --tb-story-body-style: {{ s.body_font.style }};
+    --tb-story-accent: {{ s.accent }};
+    --tb-story-width: {{ s.content_width }}px;
+    --tb-story-padding: {{ s.padding | times: 11.2 }}px;
+  }
+{% endstyle %}
+
+<div class="titan-beginning titan-side-mesh-host color-custom-{{ color_id }}">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+  <div class="titan-beginning__shell">
+    {% if s.heading != blank or s.heading_muted != blank or s.eyebrow != blank or s.intro != blank or s.author != blank %}
+      {% capture story_preface %}
+          {% if s.author != blank or s.author_role != blank %}
+            <div class="titan-beginning__byline">
+              {% if s.author != blank %}<p>{{ s.author | escape }}</p>{% endif %}
+              {% if s.author_role != blank %}<p class="titan-beginning__muted">{{ s.author_role | escape }}</p>{% endif %}
+            </div>
+          {% endif %}
+          {% if s.intro != blank %}<div class="titan-beginning__intro">{{ s.intro }}</div>{% endif %}
+      {% endcapture %}
+      {% assign story_preface = story_preface | strip %}
+      {% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, note_html: story_preface, heading_tag: s.heading_tag %}
+    {% endif %}
+
+    {% for block in section.blocks %}
+      {% liquid
+        assign chapter = block.settings
+        assign original_image = ''
+        assign original_width = 1280
+        assign original_height = 720
+        case chapter.original_image
+          when 'workshop'
+            assign original_image = 'workshop'
+          when 'handmade'
+            assign original_image = 'handmade'
+            assign original_width = 748
+            assign original_height = 487
+          when 'lathe'
+            assign original_image = 'lathe'
+        endcase
+        assign image_alt = chapter.image_alt | default: chapter.image.alt | default: chapter.heading
+        assign image_loading = 'lazy'
+        if section.index == 1 and forloop.first
+          assign image_loading = 'eager'
+        endif
+      %}
+      <div class="titan-beginning__chapter" {{ block.shopify_attributes }}>
+        <div class="titan-beginning__chapter-lead">
+          {% if chapter.heading != blank %}
+            {% if s.heading_tag == 'h1' %}
+              <h2 class="titan-beginning__chapter-heading">{{ chapter.heading | escape }}</h2>
+            {% else %}
+              <h3 class="titan-beginning__chapter-heading">{{ chapter.heading | escape }}</h3>
+            {% endif %}
+          {% endif %}
+          {% if chapter.image != blank or original_image != blank %}
+            <figure class="titan-beginning__figure">
+              {% if chapter.image != blank %}
+                {{ chapter.image | image_url: width: 1440 | image_tag:
+                  widths: '320, 480, 640, 960, 1280, 1440',
+                  sizes: '(min-width: 1440px) 480px, (min-width: 750px) 40vw, 94vw',
+                  loading: image_loading,
+                  alt: image_alt,
+                  class: 'titan-beginning__image'
+                }}
+              {% else %}
+                {% liquid
+                  assign image_small = 'titan-beginning-' | append: original_image | append: '-640.webp'
+                  assign image_large = 'titan-beginning-' | append: original_image | append: '-1280.webp'
+                %}
+                <img
+                  class="titan-beginning__image"
+                  src="{{ image_large | asset_url }}"
+                  srcset="{{ image_small | asset_url }} 640w, {{ image_large | asset_url }} {{ original_width }}w"
+                  sizes="(min-width: 1440px) 480px, (min-width: 750px) 40vw, 94vw"
+                  width="{{ original_width }}"
+                  height="{{ original_height }}"
+                  alt="{{ image_alt | escape }}"
+                  loading="{{ image_loading }}"
+                  decoding="async"
+                >
+              {% endif %}
+              {% if chapter.caption != blank %}
+                <figcaption class="titan-beginning__caption">{{ chapter.caption | escape }}</figcaption>
+              {% endif %}
+            </figure>
+          {% endif %}
+        </div>
+        {% if chapter.body != blank %}
+          <div class="titan-beginning__body">{{ chapter.body }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    {% if s.signature != blank or s.author != blank %}
+      <footer class="titan-beginning__signature">
+        {% if s.signature != blank %}<div class="titan-beginning__signoff">{{ s.signature }}</div>{% endif %}
+        {% if s.author != blank %}<p class="titan-beginning__author">{{ s.author | escape }}</p>{% endif %}
+        {% if s.author_role != blank %}<p class="titan-beginning__muted">{{ s.author_role | escape }}</p>{% endif %}
+      </footer>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .titan-beginning {
+    --titan-heading-font: var(--tb-story-heading-font);
+    --titan-heading-weight: var(--tb-story-heading-weight);
+    --titan-heading-style: var(--tb-story-heading-style);
+    --titan-heading-accent: var(--tb-story-accent);
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    --titan-side-mesh-gutter: 44.8px;
+    --tb-story-unit: 11.2px;
+    padding-block: clamp(0px, 8vw, var(--tb-story-padding));
+    font-family: var(--tb-story-body-font);
+    font-weight: var(--tb-story-body-weight);
+    font-style: var(--tb-story-body-style);
+    line-height: 1.8;
+  }
+
+  .titan-beginning *,
+  .titan-beginning *::before,
+  .titan-beginning *::after {
+    box-sizing: border-box;
+  }
+
+  .titan-beginning__shell {
+    inline-size: min(calc(100% - var(--tb-story-unit) * 4), var(--tb-story-width));
+    margin-inline: auto;
+  }
+
+  .titan-beginning__chapter-heading,
+  .titan-beginning__author {
+    margin: 0;
+    color: var(--color-foreground);
+    font-family: var(--tb-story-heading-font);
+    font-weight: var(--tb-story-heading-weight);
+    font-style: var(--tb-story-heading-style);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+
+  .titan-beginning__byline {
+    padding-inline-start: calc(var(--tb-story-unit) * 2);
+    border-inline-start: 3px solid var(--tb-story-accent);
+    font-size: 14px;
+    margin-block-end: 22.4px;
+  }
+
+  .titan-beginning__byline p,
+  .titan-beginning__signature p {
+    margin: 0;
+  }
+
+  .titan-beginning__intro {
+    max-inline-size: 58ch;
+    font-size: 17px;
+  }
+
+  .titan-beginning__intro,
+  .titan-beginning__body,
+  .titan-beginning__muted,
+  .titan-beginning__caption {
+    color: var(--color-foreground-muted);
+  }
+
+  .titan-beginning__chapter {
+    display: grid;
+    gap: calc(var(--tb-story-unit) * 3);
+    padding-block: calc(var(--tb-story-unit) * 5);
+    border-block-start: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15));
+  }
+
+  .titan-beginning__chapter-lead,
+  .titan-beginning__body,
+  .titan-beginning__intro {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .titan-beginning__chapter-heading {
+    max-inline-size: 18ch;
+    font-size: clamp(33.6px, 3.2vw, 44.8px);
+    line-height: 1.15;
+  }
+
+  .titan-beginning__figure {
+    margin: calc(var(--tb-story-unit) * 3) 0 0;
+  }
+
+  .titan-beginning__figure:first-child {
+    margin-block-start: 0;
+  }
+
+  .titan-beginning__image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--style-border-radius-component);
+  }
+
+  .titan-beginning__caption {
+    margin-block-start: var(--tb-story-unit);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .titan-beginning__body {
+    max-inline-size: 65ch;
+    font-size: 15px;
+  }
+
+  .titan-beginning__body p,
+  .titan-beginning__intro p {
+    margin-block: 0 calc(var(--tb-story-unit) * 2);
+  }
+
+  .titan-beginning__body > :last-child,
+  .titan-beginning__intro > :last-child {
+    margin-block-end: 0;
+  }
+
+  .titan-beginning__body a,
+  .titan-beginning__intro a,
+  .titan-beginning__signoff a {
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .titan-beginning :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 4px;
+  }
+
+  .titan-beginning__signature {
+    padding-block-start: calc(var(--tb-story-unit) * 3);
+    border-block-start: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    font-size: 14px;
+  }
+
+  .titan-beginning__signoff {
+    margin-block-end: var(--tb-story-unit);
+  }
+
+  .titan-beginning__signoff p {
+    margin-block-end: var(--tb-story-unit);
+  }
+
+  .titan-beginning__signature .titan-beginning__author {
+    margin-block-end: var(--tb-story-unit);
+    font-size: 33.6px;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 750px) {
+    .titan-beginning { --titan-side-mesh-gutter: 89.6px; }
+    .titan-beginning__shell {
+      inline-size: min(calc(100% - var(--tb-story-unit) * 8), var(--tb-story-width));
+    }
+
+    .titan-beginning__chapter {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      column-gap: clamp(33.6px, 7vw, 112px);
+    }
+
+    .titan-beginning__chapter {
+      padding-block: calc(var(--tb-story-unit) * 7);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_beginning.name",
+  "tag": "section",
+  "class": "titan-beginning-section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:content.heading",
+      "default": "The beginning."
+    },
+    {"type": "text", "id": "eyebrow", "label": "t:titan_section_heading.eyebrow", "default": "Our story"},
+    {"type": "text", "id": "heading_muted", "label": "t:titan_section_heading.muted_heading", "info": "t:titan_section_heading.muted_info"},
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_beginning.heading_tag",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_beginning.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_beginning.section_heading"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:titan_beginning.intro",
+      "default": "<p>In an interview, one of our founders, Trampas Young, describes how it all started.</p>"
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "t:titan_beginning.author",
+      "default": "Trampas Young"
+    },
+    {
+      "type": "text",
+      "id": "author_role",
+      "label": "t:titan_beginning.author_role",
+      "default": "Craftsman / Owner"
+    },
+    {
+      "type": "richtext",
+      "id": "signature",
+      "label": "t:titan_beginning.signature",
+      "default": "<p><em>In his Grip,</em></p>"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_beginning.content_width",
+      "min": 960,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_beginning.padding",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "t:content.colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_beginning.background",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_beginning.accent",
+      "default": "#e2231a"
+    },
+    {
+      "type": "header",
+      "content": "t:content.typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "t:titan_beginning.heading_font",
+      "default": "oswald_n6"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "t:titan_beginning.body_font",
+      "default": "inter_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "t:titan_beginning.chapter",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:content.heading"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "t:settings.text"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:content.image",
+          "info": "t:titan_beginning.image_info"
+        },
+        {
+          "type": "select",
+          "id": "original_image",
+          "label": "t:titan_beginning.original_image",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:options.none"
+            },
+            {
+              "value": "workshop",
+              "label": "t:titan_beginning.workshop"
+            },
+            {
+              "value": "handmade",
+              "label": "t:titan_beginning.handmade"
+            },
+            {
+              "value": "lathe",
+              "label": "t:titan_beginning.lathe"
+            }
+          ],
+          "visible_if": "{{ block.settings.image == blank }}"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "t:titan_beginning.image_alt"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "t:names.caption"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:titan_beginning.name",
+      "blocks": [
+        {
+          "type": "chapter",
+          "settings": {
+            "heading": "It started in Grandpa's shop.",
+            "body": "<p>Woodworking has always been a passion of mine. For most of my life, I have had the honor of growing up around a Master Carpenter...my Grandpa Bob Winegardner. I mention him by name because we have an amazing relationship. He has always been a great role model, friend &amp; Christian influence in my life. Grandpa is always in his shop making rocking chairs, cabinets &amp; many other projects.</p><p>One summer afternoon while we were hanging out, I asked him if we could build a baseball bat rack to hang in my son's room to display the bats he acquired over the years. Sure enough, we sat down, got out a pad of paper, drew up some plans and in just a few days, my kid had a massive bat rack hanging in his bedroom. I thought to myself, what's next? After tinkering around the shop for a few days, I saw a mini wood lathe in the corner, covered in sawdust. I asked my Grandpa if that old lathe worked.</p><p>He replied, \"YES! Let's fire that old baby up!\" We knocked off the cobwebs, got out some carving tools and he gave me a 5 minute crash course in wood turning. I told him that I wanted to try to turn a mini souvenir baseball bat for my son. He handed me an old piece of ash and told me to have fun. As the wood chips flew, the old piece of scrap lumber turned out to look more like a billy club than a bat.</p><p>Despite how it looked, he insisted on adding some wood stain and we presented it to my son later that day. My son immediately knew what it was supposed to be and thought it was awesome. He instantly asked for a few more to show his friends and after a few trial runs, I figured out a process that worked. They were a hit! (no pun intended!)</p>",
+            "original_image": "workshop",
+            "image_alt": "A craftsman wearing eye protection and a respirator in the workshop"
+          }
+        },
+        {
+          "type": "chapter",
+          "settings": {
+            "heading": "A different kind of Christmas.",
+            "body": "<p>I thought to myself...”If I had a bigger lathe, MAYBE I could make my son a real bat that he could actually use”. I made up my mind to start setting some money aside to purchase a lathe around Christmas time. Over a few months, I raised enough to purchase the type of lathe I wanted, so I began shopping online. I met a gentleman through email that had just what I was looking for. So we made plans to meet after the holiday.</p><p>On Sunday evenings, My wife and I have a bible study group in our home which ranges anywhere from 10 to 20 people. Every Christmas, we find a needy family in a surrounding community and help them with Christmas gifts, food &amp; clothing for their children. The family we had chosen was a deaf couple with 3 deaf children. They were really struggling financially, unemployed and had nothing to offer their kids for Christmas.</p><p>After many nights of prayer, I decided to put all the money I had set aside for my lathe into our group offering to help this family. It was amazing seeing their faces light up. Our group provided them with an awesome Christmas. We purchased them several new outfits, blankets, toys for all the kids and filled their refrigerator and cabinets full of groceries. I knew I had done the right thing. I contacted the gentleman who owned the lathe and told him what I did with my funds.</p><p>He thought that was honorable and said he would hold the lathe for me. I told him to sell it if needed &amp; if God wanted me to have it, a door would open.</p><p>After hearing what I did with my funds I had set aside for the lathe, my mom was determined to find me one for Christmas. She began searching online and after several days of surfing, she received an email from a gentleman that stated he did have a lathe for sale, but he was holding it for a youth minister in Logansport. She immediately called him and said “ That's my son!” Obviously, God was at work here. She purchased the lathe and presented it to me just before Christmas. What are the chances of that happening? God is good!</p>",
+            "original_image": "handmade",
+            "image_alt": "Hands carefully finishing a wooden baseball bat on a lathe"
+          }
+        },
+        {
+          "type": "chapter",
+          "settings": {
+            "heading": "A bat. A name. A purpose.",
+            "body": "<p>After I set up the lathe in my shop, I began the same trial and error process knowing that God had something planned here. After several attempts, I managed to carve out a beautiful ash bat and presented it to my son. He fell in love with it and began to show all of his baseball buddies and coaches his work of art. He actually preferred to use it over his aluminum bats. It caught wind to all of the local players and over the next few days, orders began coming in &amp; I didn't even have a name for the bats.</p><p>Actually, I wasn't even attempting to start a business. It became evident that this was God's plan and I needed to have the perfect name to represent the Lord. My wife and I started writing down a bunch of names but none of them were quite right. Some how the word Titan came to mind and we both thought it was cool. I pulled out an old encyclopedia and looked it up. It read, \"Titan: a very big and powerful person\". Well, how fitting is that? Nobody is bigger or more powerful than God. Again, I felt that He was leading the way and even helped choose the appropriate name for the business. Since then, our business has grown from a local baseball trend to a growing bat ministry.</p><p>We are now sending top quality baseball bats all over the United States. It still amazes me to this day what you can do if you seek God and just follow his lead. All of this is true because of how awesome He is. He is truly a Titan. Thank you for reading my story and for choosing Titan Bats. It is a privilege to honor this game with you and remember Luke 1:37, “With God, nothing is impossible”.</p>",
+            "original_image": "lathe",
+            "image_alt": "The woodturning lathe set up in the Titan workshop"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

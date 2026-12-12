@@ -1,0 +1,158 @@
+{% doc %}
+  Page breadcrumbs using the current Shopify resource and locale-aware routes.
+  Product collection context is retained when present; direct product visits
+  use All products. Home and password pages render no trail.
+  @example
+  {% render 'breadcrumbs' %}
+{% enddoc %}
+
+{% liquid
+  assign current_title = ''
+  assign parent_title = ''
+  assign parent_url = ''
+
+  case template.name
+    when 'product'
+      assign current_title = product.title
+      if collection != blank and collection.handle != 'all'
+        assign parent_title = collection.title
+        assign parent_url = collection.url
+      else
+        assign parent_title = 'titan_collection.all_products' | t
+        assign parent_url = routes.all_products_collection_url
+      endif
+    when 'collection'
+      assign current_title = collection.title
+      if collection.handle != 'all'
+        assign parent_title = 'titan_collection.collections' | t
+        assign parent_url = routes.collections_url
+      endif
+    when 'list-collections'
+      assign current_title = 'titan_collection.collections' | t
+    when 'page'
+      assign current_title = page.title
+    when 'blog'
+      assign current_title = blog.title
+      if current_tags != blank
+        assign parent_title = blog.title
+        assign parent_url = blog.url
+        assign current_title = current_tags | join: ', '
+      endif
+    when 'article'
+      assign current_title = article.title
+      assign parent_title = blog.title
+      assign parent_url = blog.url
+    when 'cart'
+      assign current_title = 'content.cart_title' | t
+    when 'search'
+      assign current_title = 'content.search' | t
+    when 'index', 'password'
+      assign current_title = ''
+    else
+      assign current_title = page_title
+  endcase
+%}
+
+{% if current_title != blank %}
+  {% capture separator %}
+    <svg class="breadcrumbs__separator" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true" focusable="false">
+      <path d="m4.5 2.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  {% endcapture %}
+  <div class="breadcrumbs section section--page-width spacing-style">
+    <nav class="breadcrumbs__nav" aria-label="{{ 'breadcrumbs.label' | t | escape }}">
+      <ol class="breadcrumbs__list" role="list">
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ routes.root_url | escape }}">{{ 'breadcrumbs.home' | t | escape }}</a>
+        </li>
+        {% if parent_title != blank and parent_url != blank %}
+          <li class="breadcrumbs__item">
+            {{ separator }}
+            <a class="breadcrumbs__link" href="{{ parent_url | escape }}">{{ parent_title | escape }}</a>
+          </li>
+        {% endif %}
+        <li class="breadcrumbs__item breadcrumbs__item--current">
+          {{ separator }}
+          <span class="breadcrumbs__current" aria-current="page">{{ current_title | escape }}</span>
+        </li>
+      </ol>
+    </nav>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .breadcrumbs {
+    --breadcrumbs-gap: 11.2px;
+    --padding-block-start: var(--breadcrumbs-gap);
+    --padding-block-end: var(--breadcrumbs-gap);
+
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .breadcrumbs__nav {
+    min-inline-size: 0;
+    font-family: var(--font-body--family);
+    font-style: var(--font-body--style);
+    font-size: var(--font-size--2xs);
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--breadcrumbs-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .breadcrumbs__item {
+    display: flex;
+    align-items: center;
+    gap: var(--breadcrumbs-gap);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--minimum-touch-target);
+  }
+
+  .breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: var(--minimum-touch-target);
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+    text-decoration: none;
+    text-underline-offset: 0.3em;
+    overflow-wrap: anywhere;
+  }
+
+  .breadcrumbs__link:hover {
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary-button-focus-outline);
+  }
+
+  .breadcrumbs__link:focus-visible {
+    outline: 2px solid var(--color-primary-button-focus-outline);
+    outline-offset: 3px;
+  }
+
+  .breadcrumbs__separator {
+    flex: 0 0 12px;
+    opacity: var(--opacity-40);
+  }
+
+  .breadcrumbs__current {
+    min-inline-size: 0;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+
+  [dir='rtl'] .breadcrumbs__separator {
+    transform: scaleX(-1);
+  }
+{% endstylesheet %}

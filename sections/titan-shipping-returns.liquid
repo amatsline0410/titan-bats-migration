@@ -1,0 +1,311 @@
+{% comment %}
+  Section contract: policy content from titanbats.com/shipping-warranty-returns/.
+  Editable summaries retain the source delivery estimate and return conditions.
+  Jump links follow merchant block order; contact links stay on the current store.
+  @example
+  Add "Titan shipping & returns" to a page template and edit its three policy blocks.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign color_id = 'titan-shipping-returns-' | append: section.id
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text, section_id: color_id, preset: 'content' %}
+{% style %}
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  #shopify-section-{{ section.id }} .titan-shipping-returns {
+    --titan-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --titan-heading-weight: {{ s.heading_font.weight }};
+    --titan-heading-style: {{ s.heading_font.style }};
+    --titan-heading-accent: {{ s.accent }};
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    --tsr-body-font: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --tsr-body-weight: {{ s.body_font.weight }};
+    --tsr-body-style: {{ s.body_font.style }};
+    --tsr-width: {{ s.content_width }}px;
+    --tsr-padding: {{ s.padding | times: 11.2 }}px;
+  }
+{% endstyle %}
+
+<div class="titan-shipping-returns titan-side-mesh-host color-custom-{{ color_id }}">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+  <div class="titan-shipping-returns__shell">
+    {% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, heading_tag: s.heading_tag, note_html: s.intro %}
+
+    {% capture navigation %}
+      {% for block in section.blocks %}
+        {% if block.settings.heading != blank %}
+          <li><a href="#Policy-{{ section.id }}-{{ block.id }}">{{ block.settings.heading | escape }}</a></li>
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% assign navigation = navigation | strip %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="titan-shipping-returns__layout{% if navigation == blank %} titan-shipping-returns__layout--single{% endif %}">
+        {% if navigation != blank %}
+          <nav class="titan-shipping-returns__navigation" aria-label="{{ 'titan_shipping_returns.on_this_page' | t | escape }}">
+            <p>{{ 'titan_shipping_returns.on_this_page' | t }}</p>
+            <ul>{{ navigation }}</ul>
+          </nav>
+        {% endif %}
+        <div class="titan-shipping-returns__policies">
+          {% for block in section.blocks %}
+            {% assign policy = block.settings %}
+            {% if policy.heading != blank or policy.lead != blank or policy.body != blank %}
+              <article class="titan-shipping-returns__policy" id="Policy-{{ section.id }}-{{ block.id }}" tabindex="-1"
+                {% if policy.heading != blank %}aria-labelledby="PolicyTitle-{{ section.id }}-{{ block.id }}"{% endif %} {{ block.shopify_attributes }}>
+                {% if policy.heading != blank %}
+                  {% if s.heading_tag == 'h1' %}<h2 class="titan-shipping-returns__title" id="PolicyTitle-{{ section.id }}-{{ block.id }}">{{ policy.heading | escape }}</h2>{% else %}<h3 class="titan-shipping-returns__title" id="PolicyTitle-{{ section.id }}-{{ block.id }}">{{ policy.heading | escape }}</h3>{% endif %}
+                {% endif %}
+                {% if policy.lead != blank %}<p class="titan-shipping-returns__lead">{{ policy.lead | escape }}</p>{% endif %}
+                {% if policy.body != blank %}<div class="titan-shipping-returns__body">{{ policy.body }}</div>{% endif %}
+                {% if s.contact_url != blank and policy.contact_label != blank %}<a class="titan-shipping-returns__contact-link" href="{{ s.contact_url | escape }}">{{ policy.contact_label | escape }}</a>{% endif %}
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if s.contact_url != blank and s.contact_label != blank %}
+      <div class="titan-shipping-returns__support">
+        {% if s.support_heading != blank %}<p class="titan-shipping-returns__support-heading">{{ s.support_heading | escape }}</p>{% endif %}
+        <a class="button titan-shipping-returns__button" href="{{ s.contact_url | escape }}">{{ s.contact_label | escape }} <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .titan-shipping-returns {
+    --titan-side-mesh-gutter: 44.8px;
+    padding-block: clamp(0px, 8vw, var(--tsr-padding));
+    font-family: var(--tsr-body-font);
+    font-weight: var(--tsr-body-weight);
+    font-style: var(--tsr-body-style);
+    line-height: 1.75;
+    isolation: isolate;
+  }
+  .titan-shipping-returns *, .titan-shipping-returns *::before, .titan-shipping-returns *::after { box-sizing: border-box; }
+  .titan-shipping-returns__shell { position: relative; z-index: 2; inline-size: min(calc(100% - 44.8px), var(--tsr-width)); margin-inline: auto; }
+  .titan-shipping-returns__layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 33.6px; }
+  .titan-shipping-returns__navigation, .titan-shipping-returns__policies { min-inline-size: 0; }
+  .titan-shipping-returns__navigation p { margin: 0 0 16px; color: var(--color-foreground-muted); font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .titan-shipping-returns__navigation ul { display: flex; flex-wrap: wrap; gap: 8px 22.4px; margin: 0; padding: 0; list-style: none; }
+  .titan-shipping-returns__navigation a { display: inline-flex; align-items: center; min-block-size: 44px; max-inline-size: 100%; color: var(--color-foreground); font-size: 14px; text-decoration: underline; text-decoration-color: var(--titan-heading-border); text-underline-offset: 8px; overflow-wrap: anywhere; }
+  .titan-shipping-returns__navigation a:hover { text-decoration-color: var(--titan-heading-accent); }
+  .titan-shipping-returns__policy { padding-block: 33.6px; border-block-start: 1px solid var(--titan-heading-border); scroll-margin-block-start: calc(var(--header-height, 80px) + 24px); }
+  .titan-shipping-returns__policy:first-child { padding-block-start: 0; border-block-start: 0; }
+  .titan-shipping-returns__policy:last-child { padding-block-end: 0; }
+  .titan-shipping-returns__title, .titan-shipping-returns__support-heading { margin: 0; color: var(--color-foreground); font-family: var(--titan-heading-font); font-weight: var(--titan-heading-weight); font-style: var(--titan-heading-style); font-size: clamp(28px, 3vw, 40px); line-height: 1.15; letter-spacing: -0.025em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .titan-shipping-returns__lead { margin-block: 22.4px 0; padding-inline-start: 16px; border-inline-start: 3px solid var(--titan-heading-accent); color: var(--color-foreground); font-size: 20px; line-height: 1.5; overflow-wrap: anywhere; }
+  .titan-shipping-returns__body { max-inline-size: 72ch; margin-block-start: 22.4px; color: var(--color-foreground-muted); font-size: 15px; overflow-wrap: anywhere; }
+  .titan-shipping-returns__body p { margin-block: 0 16px; }
+  .titan-shipping-returns__body :is(ul, ol) { padding-inline-start: 22.4px; }
+  .titan-shipping-returns__body > :last-child { margin-block-end: 0; }
+  .titan-shipping-returns__body a, .titan-shipping-returns__contact-link { color: var(--color-foreground); text-decoration: underline; text-underline-offset: 4px; }
+  .titan-shipping-returns__contact-link { display: inline-flex; align-items: center; min-block-size: 44px; max-inline-size: 100%; margin-block-start: 11.2px; font-size: 14px; overflow-wrap: anywhere; }
+  .titan-shipping-returns__support { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22.4px; margin-block-start: 56px; padding-block: 33.6px; border-block: 1px solid var(--titan-heading-border); }
+  .titan-shipping-returns__support-heading { font-size: 28px; }
+  .titan-shipping-returns__button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; max-inline-size: 100%; text-align: center; overflow-wrap: anywhere; }
+  .titan-shipping-returns__button span { transition: transform var(--animation-speed) var(--animation-easing); }
+  .titan-shipping-returns__button:hover span { transform: translateX(4px); }
+  [dir='rtl'] .titan-shipping-returns__button span { transform: scaleX(-1); }
+  [dir='rtl'] .titan-shipping-returns__button:hover span { transform: scaleX(-1) translateX(4px); }
+  .titan-shipping-returns :focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+  @media (min-width: 750px) {
+    .titan-shipping-returns { --titan-side-mesh-gutter: 89.6px; }
+    .titan-shipping-returns__shell { inline-size: min(calc(100% - 89.6px), var(--tsr-width)); }
+  }
+  @media (min-width: 1024px) {
+    .titan-shipping-returns__layout { grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.7fr); gap: 67.2px; }
+    .titan-shipping-returns__layout--single { grid-template-columns: minmax(0, 1fr); }
+    .titan-shipping-returns__navigation { position: sticky; inset-block-start: calc(var(--header-height, 80px) + 24px); }
+    .titan-shipping-returns__navigation ul { display: grid; gap: 11.2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .titan-shipping-returns__button span { transition: none; }
+    .titan-shipping-returns__button:hover span { transform: none; }
+    [dir='rtl'] .titan-shipping-returns__button:hover span { transform: scaleX(-1); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_shipping_returns.name",
+  "tag": "section",
+  "class": "section-titan-shipping-returns",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:titan_shipping_returns.eyebrow",
+      "default": "Before & after your order"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:titan_shipping_returns.heading",
+      "default": "Shipping, warranty"
+    },
+    {
+      "type": "text",
+      "id": "heading_muted",
+      "label": "t:titan_shipping_returns.heading_muted",
+      "default": "& returns."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_shipping_returns.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_shipping_returns.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_shipping_returns.section_heading"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:titan_shipping_returns.intro",
+      "default": "<p>What to expect from your order, before and after it arrives.</p>"
+    },
+    {
+      "type": "text",
+      "id": "support_heading",
+      "label": "t:titan_shipping_returns.support_heading",
+      "default": "Questions about your order?"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "t:titan_shipping_returns.contact_label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "t:titan_shipping_returns.contact_url"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_shipping_returns.content_width",
+      "min": 800,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_shipping_returns.padding",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_shipping_returns.background",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:titan_shipping_returns.text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_shipping_returns.accent",
+      "default": "#e2231a"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "t:titan_shipping_returns.heading_font",
+      "default": "oswald_n6"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "t:titan_shipping_returns.body_font",
+      "default": "inter_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "policy",
+      "name": "t:titan_shipping_returns.policy",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:titan_shipping_returns.policy_heading"
+        },
+        {
+          "type": "text",
+          "id": "lead",
+          "label": "t:titan_shipping_returns.lead"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "t:titan_shipping_returns.body"
+        },
+        {
+          "type": "text",
+          "id": "contact_label",
+          "label": "t:titan_shipping_returns.policy_contact_label"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:titan_shipping_returns.name",
+      "settings": {
+        "contact_url": "/pages/contact-us"
+      },
+      "blocks": [
+        {
+          "type": "policy",
+          "settings": {
+            "heading": "Shipping",
+            "lead": "Please allow 2-3 weeks for delivery.",
+            "body": "<p>Online bat orders are made individually, with quality checks throughout production. The team works to move orders along promptly while giving each bat the care it needs.</p>"
+          }
+        },
+        {
+          "type": "policy",
+          "settings": {
+            "heading": "Warranty",
+            "body": "<p>Titan does not offer bat warranties. Breakage is part of playing with wood bats. The team helps young hitters learn from contact and make adjustments to develop greater consistency.</p>",
+            "contact_label": "Ask the team for guidance"
+          }
+        },
+        {
+          "type": "policy",
+          "settings": {
+            "heading": "Returns",
+            "body": "<p>Used bats are not accepted for return. Bat lifespan is not guaranteed, and bats damaged by misuse or poor contact will not be replaced.</p><p>Report transit damage immediately, before using the bat. Without prompt reporting, Titan cannot confirm the damage occurred before use and cannot replace it.</p><p>If a bat does not match your order, contact Titan immediately and keep it unused. If the recorded invoice differs from what arrived, return the unused bat and Titan will replace it.</p>",
+            "contact_label": "Contact us before using the bat"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

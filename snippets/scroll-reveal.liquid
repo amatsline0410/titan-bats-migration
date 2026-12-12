@@ -1,0 +1,10 @@
+{% doc %}
+  Loads storefront scroll motion when enabled. Content is never hidden in CSS.
+  Theme editing and reduced-motion visitors retain the static presentation.
+
+  @example
+  {% render 'scroll-reveal' %}
+{% enddoc %}
+{% if settings.enable_scroll_reveal and request.design_mode == false %}
+  <script src="{{ 'scroll-reveal.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{% endif %}

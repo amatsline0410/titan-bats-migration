@@ -1,0 +1,30 @@
+{% doc %}
+  Muted variant count for product summaries. Products without options and
+  empty product placeholders render no label.
+  @param {product} [product_resource] - Product whose total variant count is displayed; omit to preload styles.
+  @example
+  {% render 'product-variant-count', product_resource: closest.product %}
+{% enddoc %}
+
+{%- if product_resource != blank and product_resource.has_only_default_variant == false and product_resource.variants_count > 0 -%}
+  <span class="product-variant-count">
+    {{- 'content.product_variant_count' | t: count: product_resource.variants_count -}}
+  </span>
+{%- endif -%}
+
+{% stylesheet %}
+  .product-variant-count.product-variant-count {
+    display: block;
+    margin: 0;
+    color: inherit;
+    opacity: var(--opacity-subdued-text);
+    font-family: var(--font-body--family);
+    font-style: var(--font-body--style);
+    font-size: var(--font-size--xs);
+    font-weight: var(--font-body--weight);
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-transform: none;
+    overflow-wrap: anywhere;
+  }
+{% endstylesheet %}

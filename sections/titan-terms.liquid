@@ -1,0 +1,426 @@
+{% comment %}
+  Section contract: terms page inspired by titanbats.com/terms-of-service/.
+  Uses the merchant's complete Shopify terms when available. Otherwise displays
+  explicitly labeled source-overview blocks and a link to the complete agreement.
+  Source revision dates and entity references are not silently modernized.
+  @example
+  Add "Titan terms of service"; configure Settings > Policies or edit overview blocks.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign color_id = 'titan-terms-' | append: section.id
+  assign use_store_policy = false
+  if s.content_source == 'store_policy' and shop.terms_of_service.body != blank
+    assign use_store_policy = true
+  endif
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text, section_id: color_id, preset: 'content' %}
+{% style %}
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  #shopify-section-{{ section.id }} .titan-terms {
+    --titan-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --titan-heading-weight: {{ s.heading_font.weight }};
+    --titan-heading-style: {{ s.heading_font.style }};
+    --titan-heading-accent: {{ s.accent }};
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    --ttr-body-font: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --ttr-body-weight: {{ s.body_font.weight }};
+    --ttr-body-style: {{ s.body_font.style }};
+    --ttr-width: {{ s.content_width }}px;
+    --ttr-padding: {{ s.padding | times: 11.2 }}px;
+  }
+{% endstyle %}
+
+<div class="titan-terms titan-side-mesh-host color-custom-{{ color_id }}">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+  <div class="titan-terms__shell">
+    {% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, heading_tag: s.heading_tag, note_html: s.intro %}
+
+    {% if use_store_policy %}
+      <div class="titan-terms__document titan-terms__document--full">{{ shop.terms_of_service.body }}</div>
+    {% else %}
+      {% if s.overview_note != blank or s.source_url != blank or s.source_revision != blank %}
+        <div class="titan-terms__notice">
+          {% if s.overview_note != blank %}<div>{{ s.overview_note }}</div>{% endif %}
+          {% if s.source_revision != blank %}<p class="titan-terms__revision">{{ 'titan_terms.source_revision' | t: date: s.source_revision | escape }}</p>{% endif %}
+          {% if s.source_url != blank and s.source_label != blank %}<a href="{{ s.source_url | escape }}">{{ s.source_label | escape }}</a>{% endif %}
+        </div>
+      {% endif %}
+      {% capture navigation %}
+        {% for block in section.blocks %}
+          {% if block.settings.heading != blank %}<li><a href="#Terms-{{ section.id }}-{{ block.id }}">{{ block.settings.heading | escape }}</a></li>{% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% assign navigation = navigation | strip %}
+      {% if section.blocks.size > 0 %}
+        <div class="titan-terms__layout{% if navigation == blank %} titan-terms__layout--single{% endif %}">
+          {% if navigation != blank %}
+            <nav class="titan-terms__navigation" aria-label="{{ 'titan_terms.on_this_page' | t | escape }}">
+              <p>{{ 'titan_terms.on_this_page' | t }}</p>
+              <ul>{{ navigation }}</ul>
+            </nav>
+          {% endif %}
+          <div class="titan-terms__topics">
+            {% for block in section.blocks %}
+              {% assign topic = block.settings %}
+              {% if topic.heading != blank or topic.body != blank %}
+                <article class="titan-terms__topic" id="Terms-{{ section.id }}-{{ block.id }}" tabindex="-1"
+                  {% if topic.heading != blank %}aria-labelledby="TermsTitle-{{ section.id }}-{{ block.id }}"{% endif %} {{ block.shopify_attributes }}>
+                  {% if topic.heading != blank %}
+                    {% if s.heading_tag == 'h1' %}<h2 class="titan-terms__title" id="TermsTitle-{{ section.id }}-{{ block.id }}">{{ topic.heading | escape }}</h2>{% else %}<h3 class="titan-terms__title" id="TermsTitle-{{ section.id }}-{{ block.id }}">{{ topic.heading | escape }}</h3>{% endif %}
+                  {% endif %}
+                  {% if topic.body != blank %}<div class="titan-terms__document">{{ topic.body }}</div>{% endif %}
+                </article>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+
+    {% capture contact %}
+      {% if s.contact_email != blank %}<a class="titan-terms__email" href="mailto:{{ s.contact_email | escape }}">{{ s.contact_email | escape }}</a>{% endif %}
+      {% if s.contact_url != blank and s.contact_label != blank %}<a class="button titan-terms__button" href="{{ s.contact_url | escape }}">{{ s.contact_label | escape }} <span aria-hidden="true">&rarr;</span></a>{% endif %}
+    {% endcapture %}
+    {% assign contact = contact | strip %}
+    {% if contact != blank %}
+      <div class="titan-terms__contact">
+        {% if s.contact_heading != blank %}<p class="titan-terms__contact-heading">{{ s.contact_heading | escape }}</p>{% endif %}
+        <div class="titan-terms__contact-actions">{{ contact }}</div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .titan-terms {
+    --titan-side-mesh-gutter: 44.8px;
+    padding-block: clamp(0px, 8vw, var(--ttr-padding));
+    font-family: var(--ttr-body-font);
+    font-weight: var(--ttr-body-weight);
+    font-style: var(--ttr-body-style);
+    line-height: 1.8;
+    isolation: isolate;
+  }
+  .titan-terms *, .titan-terms *::before, .titan-terms *::after { box-sizing: border-box; }
+  .titan-terms__shell { position: relative; z-index: 2; inline-size: min(calc(100% - 44.8px), var(--ttr-width)); margin-inline: auto; }
+  .titan-terms__notice { margin-block-end: 44.8px; padding: 22.4px; border-inline-start: 3px solid var(--titan-heading-accent); background: rgb(var(--color-foreground-rgb) / var(--opacity-5)); color: var(--color-foreground-muted); font-size: 14px; overflow-wrap: anywhere; }
+  .titan-terms__notice p { margin-block: 0 11.2px; }
+  .titan-terms__notice > :last-child { margin-block-end: 0; }
+  .titan-terms__notice a, .titan-terms__document a, .titan-terms__email { color: var(--color-foreground); text-decoration: underline; text-underline-offset: 4px; }
+  .titan-terms__notice a { display: inline-flex; align-items: center; min-block-size: 44px; max-inline-size: 100%; overflow-wrap: anywhere; }
+  .titan-terms__revision { font-size: 12px; }
+  .titan-terms__layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 33.6px; }
+  .titan-terms__navigation, .titan-terms__topics { min-inline-size: 0; }
+  .titan-terms__navigation p { margin: 0 0 16px; color: var(--color-foreground-muted); font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .titan-terms__navigation ul { display: flex; flex-wrap: wrap; gap: 8px 22.4px; margin: 0; padding: 0; list-style: none; }
+  .titan-terms__navigation a { display: inline-flex; align-items: center; min-block-size: 44px; max-inline-size: 100%; color: var(--color-foreground); font-size: 14px; text-decoration: underline; text-decoration-color: var(--titan-heading-border); text-underline-offset: 6px; overflow-wrap: anywhere; }
+  .titan-terms__navigation a:hover { text-decoration-color: var(--titan-heading-accent); }
+  .titan-terms__topic { padding-block: 33.6px; border-block-start: 1px solid var(--titan-heading-border); scroll-margin-block-start: calc(var(--header-height, 80px) + 24px); }
+  .titan-terms__topic:first-child { padding-block-start: 0; border-block-start: 0; }
+  .titan-terms__topic:last-child { padding-block-end: 0; }
+  .titan-terms__title, .titan-terms__contact-heading { margin: 0; color: var(--color-foreground); font-family: var(--titan-heading-font); font-weight: var(--titan-heading-weight); font-style: var(--titan-heading-style); font-size: clamp(28px, 3vw, 40px); line-height: 1.15; text-transform: uppercase; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+  .titan-terms__document { margin-block-start: 22.4px; max-inline-size: 72ch; color: var(--color-foreground-muted); font-size: 15px; overflow-wrap: anywhere; }
+  .titan-terms__document--full { margin-inline: auto; }
+  .titan-terms__document p { margin-block: 0 16px; }
+  .titan-terms__document :is(h1, h2, h3, h4, h5, h6) { color: var(--color-foreground); font-family: var(--titan-heading-font); font-weight: var(--titan-heading-weight); font-style: var(--titan-heading-style); line-height: 1.2; overflow-wrap: anywhere; }
+  .titan-terms__document :is(ul, ol) { padding-inline-start: 22.4px; }
+  .titan-terms__document :is(img, video, iframe) { max-inline-size: 100%; }
+  .titan-terms__document table { display: block; max-inline-size: 100%; overflow-x: auto; }
+  .titan-terms__document > :last-child { margin-block-end: 0; }
+  .titan-terms__contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22.4px; margin-block-start: 56px; padding-block: 33.6px; border-block: 1px solid var(--titan-heading-border); }
+  .titan-terms__contact-heading { font-size: 28px; }
+  .titan-terms__contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22.4px; min-inline-size: 0; }
+  .titan-terms__email { display: inline-flex; align-items: center; min-block-size: 44px; max-inline-size: 100%; font-size: 14px; overflow-wrap: anywhere; }
+  .titan-terms__button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; max-inline-size: 100%; text-align: center; overflow-wrap: anywhere; }
+  .titan-terms__button span { transition: transform var(--animation-speed) var(--animation-easing); }
+  .titan-terms__button:hover span { transform: translateX(4px); }
+  [dir='rtl'] .titan-terms__button span { transform: scaleX(-1); }
+  [dir='rtl'] .titan-terms__button:hover span { transform: scaleX(-1) translateX(4px); }
+  .titan-terms :focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+  @media (min-width: 750px) {
+    .titan-terms { --titan-side-mesh-gutter: 89.6px; }
+    .titan-terms__shell { inline-size: min(calc(100% - 89.6px), var(--ttr-width)); }
+  }
+  @media (min-width: 1024px) {
+    .titan-terms__layout { grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.7fr); gap: 67.2px; }
+    .titan-terms__layout--single { grid-template-columns: minmax(0, 1fr); }
+    .titan-terms__navigation { position: sticky; inset-block-start: calc(var(--header-height, 80px) + 24px); max-block-size: calc(100svh - var(--header-height, 80px) - 48px); overflow-y: auto; padding: 4px; }
+    .titan-terms__navigation ul { display: grid; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .titan-terms__button span { transition: none; }
+    .titan-terms__button:hover span { transform: none; }
+    [dir='rtl'] .titan-terms__button:hover span { transform: scaleX(-1); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_terms.name",
+  "tag": "section",
+  "class": "section-titan-terms",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:titan_terms.eyebrow",
+      "default": "The details"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:titan_terms.heading",
+      "default": "Terms"
+    },
+    {
+      "type": "text",
+      "id": "heading_muted",
+      "label": "t:titan_terms.heading_muted",
+      "default": "of service."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_terms.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_terms.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_terms.section_heading"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:titan_terms.intro",
+      "default": "<p>The terms governing use of the Titan website.</p>"
+    },
+    {
+      "type": "select",
+      "id": "content_source",
+      "label": "t:titan_terms.content_source",
+      "options": [
+        {
+          "value": "store_policy",
+          "label": "t:titan_terms.store_policy"
+        },
+        {
+          "value": "blocks",
+          "label": "t:titan_terms.editable_blocks"
+        }
+      ],
+      "default": "store_policy",
+      "info": "t:titan_terms.source_info"
+    },
+    {
+      "type": "richtext",
+      "id": "overview_note",
+      "label": "t:titan_terms.overview_note",
+      "default": "<p>This is a brief overview of the source terms. Read the full agreement for all provisions.</p>"
+    },
+    {
+      "type": "text",
+      "id": "source_revision",
+      "label": "t:titan_terms.source_revision",
+      "default": "03/02/2021"
+    },
+    {
+      "type": "text",
+      "id": "source_label",
+      "label": "t:titan_terms.source_label",
+      "default": "Read the complete source terms"
+    },
+    {
+      "type": "url",
+      "id": "source_url",
+      "label": "t:titan_terms.source_url"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "t:titan_terms.contact_heading",
+      "default": "Contact Titan Bats Inc."
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "t:titan_terms.contact_email",
+      "default": "todd@titanbats.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "t:titan_terms.contact_label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "t:titan_terms.contact_url"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_terms.content_width",
+      "min": 800,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_terms.padding",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_terms.background",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:titan_terms.text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_terms.accent",
+      "default": "#e2231a"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "t:titan_terms.heading_font",
+      "default": "oswald_n6"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "t:titan_terms.body_font",
+      "default": "inter_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "t:titan_terms.topic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:titan_terms.topic_heading"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "t:titan_terms.body"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "t:titan_terms.name",
+      "settings": {
+        "source_url": "https://titanbats.com/terms-of-service/",
+        "contact_url": "/pages/contact-us"
+      },
+      "blocks": [
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "Using the website",
+            "body": "<p>Using the site signifies acceptance of the agreement.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "Ownership and complaints",
+            "body": "<p>Content rights are reserved; report suspected infringement to Titan.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "Accounts",
+            "body": "<p>Protect credentials; report compromise. Account activity remains your responsibility.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "Orders",
+            "body": "<p>Prices and availability may change; the source defines order acceptance.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "Website information",
+            "body": "<p>Information is unguaranteed; fitness participation and testimonial results carry caveats.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "Limitations",
+            "body": "<p>The agreement excludes implied promises and restricts recoverable damages.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "Governing law",
+            "body": "<p>This agreement is governed by the laws of the State of Indiana.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "External links",
+            "body": "<p>Third-party links carry no endorsement or responsibility for their content.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "Privacy",
+            "body": "<p>Consult the separate <a href=\"https://titanbats.com/privacy-policy/\">Privacy Policy</a>.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "Updates",
+            "body": "<p>Changes may be announced on the site.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "heading": "Securities",
+            "body": "<p>The site is not an offering of company securities.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

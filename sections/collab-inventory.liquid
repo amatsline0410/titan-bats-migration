@@ -1,0 +1,331 @@
+{% comment %}
+  Section contract: editable collab inventory from mockup-collab.
+  Owns its markup, scoped styles, settings, and optional behavior.
+  @example
+  Add "Collab inventory" in the theme editor or use product.brand-collaboration.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign color_id = 'collab-' | append: section.id
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text_color, section_id: color_id, preset: 'content' %}
+{% style %}
+  {% unless s.use_theme_fonts %}
+    {% if s.heading_font_url != blank %}
+      @font-face { font-family: 'CollabHeading-{{ section.id }}'; src: url({{ s.heading_font_url | json }}); font-weight: 100 900; font-display: swap; }
+    {% else %}
+      @font-face { font-family: 'CollabHeading-{{ section.id }}'; src: url({{ 'collab-font-7.ttf' | asset_url | json }}) format('truetype'); font-weight: 600; font-display: swap; }
+    {% endif %}
+    {% if s.body_font_url != blank %}
+      @font-face { font-family: 'CollabBody-{{ section.id }}'; src: url({{ s.body_font_url | json }}); font-weight: 100 900; font-display: swap; }
+    {% else %}
+      {% for weight in (0..4) %}
+        {% assign body_file = 'collab-font-' | append: weight | append: '.ttf' %}
+        @font-face { font-family: 'CollabBody-{{ section.id }}'; src: url({{ body_file | asset_url | json }}) format('truetype'); font-weight: {{ weight | plus: 4 | times: 100 }}; font-display: swap; }
+      {% endfor %}
+    {% endif %}
+    #shopify-section-{{ section.id }} .tc-root { --tc-heading-font: 'CollabHeading-{{ section.id }}', var(--font-heading--family); --tc-body-font: 'CollabBody-{{ section.id }}', var(--font-body--family); }
+  {% endunless %}
+{% endstyle %}
+<div class="tc-inventory tc-root titan-side-mesh-host color-custom-{{ color_id }}" style="--tc-width: {{ s.content_width }}px; --tc-highlight: {{ s.highlight }}; --tc-heading-size: {{ s.heading_size }}px; --tc-heading-mobile: {{ s.heading_size_mobile }}px; --tc-space: {{ s.spacing_scale | divided_by: 100.0 }};">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+{% liquid
+  assign stock_product = s.product | default: product
+  # Total remaining sums every variant, not only the colors listed as blocks.
+  assign total_remaining = 0
+  assign total_tracked = true
+  if s.live_inventory
+    if stock_product == blank
+      assign total_tracked = false
+    endif
+    for variant in stock_product.variants
+      if variant.inventory_management != blank and variant.inventory_policy == 'deny'
+        assign variant_quantity = variant.inventory_quantity | at_least: 0
+        assign total_remaining = total_remaining | plus: variant_quantity
+      else
+        assign total_tracked = false
+      endif
+    endfor
+  else
+    for block in section.blocks
+      assign block_count = block.settings.count | at_least: 0
+      assign total_remaining = total_remaining | plus: block_count
+    endfor
+  endif
+  assign edition_size = s.edition_size | default: 1776 | at_least: 1
+  assign remaining_percent = total_remaining | times: 100.0 | divided_by: edition_size | at_most: 100
+%}
+<div class="inventory-strip">
+  {% if s.show_total and total_tracked %}
+    {% capture remaining_display %}{% render 'collab-number', number: total_remaining %}{% endcapture %}
+    {% capture total_display %}{% render 'collab-number', number: edition_size %}{% endcapture %}
+    {% assign remaining_display = remaining_display | strip %}
+    {% assign total_display = total_display | strip %}
+    <p class="inventory-total">
+      <span>{{ 'collab.remaining_of_total_html' | t: remaining: remaining_display, total: total_display }}</span>
+      <span class="inventory-meter" aria-hidden="true"><span style="inline-size: {{ remaining_percent }}%;"></span></span>
+    </p>
+    <span class="inventory-divider" aria-hidden="true"></span>
+  {% endif %}
+  <span class="inventory-breakdown"><span class="inventory-label">{{ s.label | escape }}</span>
+      {% for block in section.blocks %}
+        {% liquid
+          assign stock = 0
+          assign tracked = true
+          assign matched = false
+          assign available = false
+          for variant in stock_product.variants
+            if variant.title == block.settings.variant_title or variant.option1 == block.settings.variant_title
+              assign matched = true
+              if variant.available
+                assign available = true
+              endif
+              if variant.inventory_management != blank and variant.inventory_policy == 'deny'
+                assign stock_quantity = variant.inventory_quantity | at_least: 0
+                assign stock = stock | plus: stock_quantity
+              else
+                assign tracked = false
+              endif
+            endif
+          endfor
+        %}
+        {% if s.live_inventory == false or matched %}
+          <span class="inventory-color" {{ block.shopify_attributes }}><i class="inventory-dot" style="background: {{ block.settings.color }};" aria-hidden="true"></i><strong>{% unless s.live_inventory %}{{ block.settings.count | at_least: 0 }}{% else %}{% if tracked %}{{ stock | at_least: 0 }}{% elsif available %}{{ 'collab.available' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}{% endunless %}</strong><span>{{ block.settings.label | escape }}</span></span>
+        {% endif %}
+      {% endfor %}</span></div>
+</div>
+
+{% stylesheet %}
+
+  .tc-inventory { position: relative; isolation: isolate; inline-size: min(var(--tc-width), 100%); margin-inline: auto; color: var(--color-foreground); background: var(--color-background); font-family: var(--tc-body-font, var(--font-body--family)); font-size: 14px; line-height: 1.65; --tc-type-heading: clamp(var(--tc-heading-mobile), 4.6vw, var(--tc-heading-size)); --ap-cream: var(--tc-highlight); --ap-paper: var(--color-background); --ap-ink: var(--color-foreground); --ap-hairline: rgb(var(--color-foreground-rgb) / var(--opacity-15)); --ap-ease: var(--animation-easing, ease); --font-body: var(--tc-body-font, var(--font-body--family)); --titan-side-mesh-gutter: 44.8px; }
+  .tc-inventory :where(*, *::before, *::after) { box-sizing: border-box; }
+  .tc-inventory :where(h1, h2, h3, p) { margin: 0; color: inherit; }
+  .tc-inventory :where(h1, h2, h3) { font-family: var(--tc-heading-font, var(--font-heading--family)); font-weight: 600; line-height: 1.03; letter-spacing: -.025em; overflow-wrap: anywhere; }
+  .tc-inventory :where(h1, h2) { font-size: var(--tc-type-heading); }
+  .tc-inventory :where(h1, h2) span { color: var(--tc-highlight); }
+  .tc-inventory :where(p, span, a, summary, button) { overflow-wrap: anywhere; }
+  .tc-inventory :where(img, video) { display: block; max-inline-size: 100%; }
+  .tc-inventory :where(button, select) { font-family: inherit; cursor: pointer; }
+  .tc-inventory :where(button, a, summary, select):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .tc-inventory .overline { font-family: inherit; font-size: 10px; line-height: 1.7; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+  .tc-inventory .aplus-module { position: relative; background-color: var(--color-background); color: var(--color-foreground); }
+  .tc-inventory .module-heading { text-align: center; padding: calc(84px * var(--tc-space)) 40px calc(42px * var(--tc-space)); }
+  .tc-inventory .module-heading .overline { color: var(--tc-highlight); margin-block-end: 22px; }
+  .tc-inventory .module-heading > p:last-child:not(.overline) { font-size: 13px; margin-block-start: 21px; color: var(--color-foreground-muted); }
+  @media (max-width: 767px) { .tc-inventory { --tc-type-heading: var(--tc-heading-mobile); } .tc-inventory .module-heading { padding: calc(57px * var(--tc-space)) 23px calc(30px * var(--tc-space)); } .tc-inventory .overline { font-size: 8px; letter-spacing: .18em; } }
+  @media (prefers-reduced-motion: reduce) { .tc-inventory *, .tc-inventory *::before, .tc-inventory *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.tc-inventory .inventory-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;min-height:34px;padding:7px 16px;background:var(--color-background);color:var(--color-foreground-muted);line-height:1.3;}
+.tc-inventory .inventory-breakdown{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;}
+.tc-inventory .inventory-total{display:inline-flex;align-items:center;gap:12px;margin:0;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--color-foreground);}
+.tc-inventory .inventory-total strong{font-size:20px;font-weight:700;letter-spacing:.02em;color:var(--tc-highlight);font-variant-numeric:tabular-nums;}
+.tc-inventory .inventory-meter{display:block;inline-size:96px;block-size:4px;border-radius:var(--style-border-radius-component);overflow:hidden;background:var(--ap-hairline);}
+.tc-inventory .inventory-meter>span{display:block;block-size:100%;max-inline-size:100%;border-radius:inherit;background:var(--tc-highlight);}
+.tc-inventory .inventory-divider{inline-size:1px;block-size:20px;background:var(--ap-hairline);}
+@media (max-width:767px){.tc-inventory .inventory-divider{display:none;}.tc-inventory .inventory-strip{flex-direction:column;padding-block:9px;}}
+.tc-inventory .inventory-label{font-family:Georgia,serif;font-style:italic;font-size:12px;color:var(--color-foreground-muted);margin-inline-end:2px;}
+.tc-inventory .inventory-color{display:inline-flex;align-items:center;gap:5px;}
+.tc-inventory .inventory-color strong{font-size:17px;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;}
+.tc-inventory .inventory-color>span{font-size:9px;font-weight:700;letter-spacing:.18em;color:var(--color-foreground-muted);}
+.tc-inventory .inventory-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.tc-inventory .inventory-dot--red{background:var(--color-background);}
+.tc-inventory .inventory-dot--blue{background:var(--color-background);}
+
+  .tc-inventory :where(h1, h2) { color: var(--color-foreground); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:collab.names.collab_inventory",
+  "tag": "section",
+  "class": "collab-section collab-section--inventory",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:collab.settings.inventory_label",
+      "default": "Bats Remaining:"
+    },
+    {
+      "type": "checkbox",
+      "id": "live_inventory",
+      "label": "t:collab.settings.use_tracked_shopify_inventory",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:collab.settings.product",
+      "info": "t:collab.info.leave_empty_to_use_the_current_product"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_total",
+      "label": "t:collab.settings.show_total",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "edition_size",
+      "label": "t:collab.settings.edition_size",
+      "info": "t:collab.info.edition_size_info",
+      "default": 1776
+    },
+    {
+      "type": "header",
+      "content": "t:collab.settings.appearance"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:collab.settings.background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:collab.settings.text_color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "highlight",
+      "label": "t:collab.settings.heading_accent",
+      "default": "#14345c"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:collab.settings.maximum_content_width",
+      "default": 1464,
+      "min": 960,
+      "max": 1800,
+      "step": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "t:collab.settings.desktop_heading_size",
+      "default": 68,
+      "min": 28,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "t:collab.settings.mobile_heading_size",
+      "default": 43,
+      "min": 24,
+      "max": 64,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing_scale",
+      "label": "t:collab.settings.vertical_spacing_scale",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_default_media",
+      "label": "t:collab.settings.use_bundled_media_when_empty",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:collab.settings.typography"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_theme_fonts",
+      "label": "t:collab.settings.use_native_theme_fonts",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "heading_font_url",
+      "label": "t:collab.settings.heading_font_file_url",
+      "info": "t:collab.info.optional_shopify_files_url_defaults_to_bundled_oswald"
+    },
+    {
+      "type": "url",
+      "id": "body_font_url",
+      "label": "t:collab.settings.body_font_file_url",
+      "info": "t:collab.info.optional_shopify_files_url_defaults_to_bundled_inter"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:collab.names.collab_inventory",
+      "blocks": [
+        {
+          "type": "stock",
+          "settings": {
+            "label": "RED",
+            "variant_title": "Red",
+            "color": "#b76667",
+            "count": 886
+          }
+        },
+        {
+          "type": "stock",
+          "settings": {
+            "label": "BLUE",
+            "variant_title": "Blue",
+            "color": "#607c9b",
+            "count": 887
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stock",
+      "name": "t:collab.names.inventory_color",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:collab.settings.color_label",
+          "default": "RED"
+        },
+        {
+          "type": "text",
+          "id": "variant_title",
+          "label": "t:collab.settings.variant_title_or_first_option",
+          "default": "Red"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "t:collab.settings.color_dot",
+          "default": "#b76667"
+        },
+        {
+          "type": "number",
+          "id": "count",
+          "label": "t:collab.settings.manual_count",
+          "default": 886,
+          "info": "t:collab.info.used_only_when_tracked_shopify_inventory_is_switched_off"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

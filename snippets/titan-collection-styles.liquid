@@ -1,0 +1,114 @@
+{% doc %}
+  Titan collection-page presentation. Rendered even for empty product grids so
+  filtering back to populated results keeps every presentation rule available.
+  Color, font, grid density and card settings remain owned by their components.
+
+  @example
+  {% render 'titan-collection-styles' %}
+{% enddoc %}
+
+{% stylesheet %}
+  .titan-collection {
+    --titan-side-mesh-gutter: calc(var(--page-margin) * 2);
+    --titan-heading-accent: var(--color-primary-button-background);
+    --titan-heading-size: var(--font-h1--size, clamp(34px, 5vw, 68px));
+    --titan-heading-font: var(--font-heading--family);
+    --titan-heading-color: var(--color-foreground);
+    --titan-heading-note: var(--color-foreground-muted);
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+
+    min-inline-size: 0;
+    color: var(--color-foreground);
+    background: var(--color-background);
+    font-family: var(--font-body--family);
+  }
+
+  .titan-collection__header {
+    display: block;
+    grid-column: 2 / -2;
+    min-inline-size: 0;
+    padding-block: clamp(44.8px, 6vw, 89.6px) 11.2px;
+  }
+
+  /* Absolute grid children otherwise start at the section's content column. */
+  .titan-collection > .titan-side-mesh { grid-column: 1 / -1; }
+
+  .titan-collection__header .titan-section-heading__title { max-inline-size: 100%; text-wrap: balance; }
+  .titan-collection__header .titan-section-heading__note { max-inline-size: 48ch; }
+  .titan-collection .collection-wrapper { min-inline-size: 0; padding-block-end: 44.8px; }
+  .titan-collection .main-collection-grid { min-inline-size: 0; }
+  .titan-collection .facets--horizontal { --facets-form-horizontal-gap: 22.4px; }
+  .titan-collection .facets__form-wrapper { min-inline-size: 0; }
+
+  .titan-collection .facets__label,
+  .titan-collection .facets-toggle__button {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: 0.12em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .titan-collection .facets__summary { min-block-size: 44px; align-items: center; gap: 11.2px; }
+  .titan-collection .facets--filters-title { font-family: var(--font-heading--family); font-size: 26px; font-weight: 600; text-transform: uppercase; }
+  .titan-collection .products-count-wrapper { color: var(--color-foreground-muted); font-size: 12px; }
+  .titan-collection .facets__panel-content { max-inline-size: min(360px, calc(100vw - 44.8px)); }
+  .titan-collection .facets--drawer .facets__panel-content,
+  .titan-collection .facets--vertical .facets__panel-content { max-inline-size: 100%; }
+  .titan-collection .checkbox__label { align-items: center; min-block-size: 44px; line-height: 1.5; }
+  .titan-collection .checkbox__label-text { overflow-wrap: anywhere; }
+  .titan-collection .facets__pill-label { min-block-size: 44px; }
+  .titan-collection .facets__inputs-list--grid { grid-template-columns: repeat(auto-fit, minmax(min(60px, 100%), 1fr)); }
+  .titan-collection .column-options__option { min-inline-size: 44px; min-block-size: 44px; }
+  .titan-collection .facets__drawer-actions .button { min-block-size: 44px; }
+  .titan-collection .theme-drawer__close-button { min-inline-size: 44px; min-block-size: 44px; }
+
+  @media screen and (min-width: 750px) {
+    .titan-collection .facets-block-wrapper--horizontal,
+    .titan-collection .facets-controls-wrapper {
+      border-block: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+      padding-block: 11.2px;
+      margin-block-end: 33.6px;
+    }
+    .titan-collection .facets--vertical { padding-inline-end: 22.4px; }
+    .titan-collection .facets--vertical .facets__filters-wrapper { margin-inline-end: 0; }
+    .titan-collection .facets--horizontal .facets__filters-wrapper { min-inline-size: 0; }
+    .titan-collection .facets--horizontal .facets__label { white-space: nowrap; }
+  }
+
+  @media screen and (max-width: 749px) {
+    .titan-collection .facets-toggle { grid-column: 2 / -2; block-size: auto; min-block-size: 66px; padding-inline: 0; margin-block-end: 22.4px; margin-inline: var(--page-margin); border-block: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10-25)); }
+    .titan-collection .facets-toggle__wrapper { min-inline-size: 0; }
+    .titan-collection .facets-toggle__button { min-block-size: 44px; }
+    .titan-collection__header { padding-block-start: 44.8px; padding-inline: var(--page-margin); }
+    .titan-collection .collection-wrapper { padding-block-end: 22.4px; }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .titan-collection .product-card .product-media__image { transition: transform var(--animation-speed-slow) var(--animation-easing); }
+    .titan-collection .product-card:hover .product-media__image { transform: scale(1.035); }
+  }
+
+  /* A media query stays inert during DOMParser-based section rendering. */
+  @media (scripting: none) {
+    .titan-collection details::details-content,
+    .titan-collection .details-content { transition: none; animation: none; }
+    .titan-collection .facets__overflow-list::part(list) { display: block; block-size: auto; overflow: visible; }
+    .titan-collection .facets__item { display: block; inline-size: 100%; }
+    .titan-collection .facets__panel-content,
+    .titan-collection .sorting-filter__options { position: static; inline-size: 100%; max-inline-size: 100%; }
+    .titan-collection details[open] .details-content { block-size: auto; opacity: 1; overflow: visible; }
+    .titan-collection .price-facet--horizontal { min-inline-size: 0; }
+    .titan-collection .sorting-filter__input { display: block; }
+    .titan-collection .sorting-filter__options { opacity: 1; }
+  }
+  @media (scripting: none) and (max-width: 749px) {
+    .titan-collection .facets-block-wrapper:not(theme-drawer),
+    .titan-collection .facets:not(.facets-controls-wrapper) { display: block; grid-column: 2 / -2; }
+    .titan-collection .collection-navigation--horizontal { display: grid; grid-column: 2 / -2; }
+    .titan-collection .facets-toggle { display: none; }
+    .titan-collection .facets__filters-wrapper { margin-inline-end: 0; }
+    .titan-collection .facets-block-wrapper { padding-inline: var(--page-margin); }
+  }
+{% endstylesheet %}

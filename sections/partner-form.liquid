@@ -1,0 +1,338 @@
+{%- comment -%}
+  ============================================================
+  TITAN BAT COMPANY — Partner inquiry form
+  Standalone Shopify 2.0 section. Scoped to #shopify-section-{{ section.id }}
+
+  Real Shopify {% form 'contact' %}: name / email / phone, partnership
+  category select, organization radios, details, terms, send. Category and
+  organization options are editable in the editor (one per line).
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign line_a = s.line_opacity | divided_by: 100.0
+  assign line = s.line_color | color_modify: 'alpha', line_a
+  assign line_strong = s.line_color | color_modify: 'alpha', 0.4
+  assign cat_list = s.categories | newline_to_br | split: '<br />'
+  assign org_list = s.org_options | newline_to_br | split: '<br />'
+-%}
+
+{%- if s.load_google_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<style>
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+
+  #shopify-section-{{ section.id }}{
+    --tb-bg:      {{ s.bg_color }};
+    --tb-panel:   {{ s.panel_color }};
+    --tb-fg:      {{ s.text_color }};
+    --tb-body:    {{ s.body_color }};
+    --tb-red:     {{ s.accent }};
+    --tb-red-hot: {{ s.accent_hot }};
+    --tb-line:    {{ line }};
+    --tb-line-strong: {{ line_strong }};
+    --tb-ok:      {{ s.success_color }};
+    --tb-shell:   {{ s.form_width }}px;
+    --titan-heading-size: clamp({{ s.h2_min }}px, 4.6vw, {{ s.h2_max }}px);
+    --tb-gutter:  40px;
+    --tb-s1: 8px; --tb-s2: 16px; --tb-s3: 24px; --tb-s4: 32px; --tb-s5: 48px;
+    --tb-ease:     cubic-bezier(.22,.75,.24,1);
+    --tb-ease-out: cubic-bezier(.16,1,.3,1);
+    --tb-font-head: {% if s.load_google_fonts %}"Oswald", {% endif %}{{ s.heading_font.family }}, {{ s.heading_font.fallback_families }}, "Arial Narrow", sans-serif;
+    --tb-font-body: {% if s.load_google_fonts %}"Manrope", {% endif %}{{ s.body_font.family }}, {{ s.body_font.fallback_families }}, system-ui, "Helvetica Neue", Arial, sans-serif;
+
+    display: block;
+    background: var(--tb-bg); color: var(--tb-fg);
+    font-family: var(--tb-font-body); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  #shopify-section-{{ section.id }} *,
+  #shopify-section-{{ section.id }} *::before,
+  #shopify-section-{{ section.id }} *::after{ box-sizing: border-box; }
+  #shopify-section-{{ section.id }} :focus-visible{ outline: 2px solid var(--tb-red-hot); outline-offset: 3px; }
+
+  #shopify-section-{{ section.id }} .tb-sec{ padding-block: clamp({{ s.pad_min }}px, 7vw, {{ s.pad_max }}px); }
+  #shopify-section-{{ section.id }} .tb-shell{ width: min(100% - var(--tb-gutter), var(--tb-shell)); margin-inline: auto; }
+
+  /* ---------- head ---------- */
+  #shopify-section-{{ section.id }} .tb-eyebrow{
+    font-size: 11px; font-weight: 800; letter-spacing: .28em;
+    text-transform: uppercase; color: var(--tb-red); margin: var(--tb-s2) 0 0;
+  }
+  #shopify-section-{{ section.id }} .tb-lede{ margin: var(--tb-s2) auto 0; max-width: 52ch; color: var(--tb-body); font-size: 15px; }
+
+  /* ---------- form panel ---------- */
+  #shopify-section-{{ section.id }} .tb-form{ border-radius: var(--style-border-radius-component);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: var(--tb-s3);
+    background: var(--tb-panel); border: 1px solid var(--tb-line);
+    padding: clamp(24px, 4vw, 48px);
+  }
+  #shopify-section-{{ section.id }} .tb-form::before{
+    content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--tb-red), var(--tb-red-hot));
+  }
+  #shopify-section-{{ section.id }} .tb-row{ display: grid; grid-template-columns: 1fr 1fr; gap: var(--tb-s3); }
+  #shopify-section-{{ section.id }} .tb-field{ display: flex; flex-direction: column; gap: var(--tb-s1); }
+  #shopify-section-{{ section.id }} .tb-label{
+    font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--tb-body);
+  }
+  #shopify-section-{{ section.id }} .tb-input,
+  #shopify-section-{{ section.id }} .tb-select,
+  #shopify-section-{{ section.id }} .tb-textarea{
+    width: 100%; background: transparent; color: var(--tb-fg);
+    border: 1px solid var(--tb-line); border-radius: var(--style-border-radius-component);
+    padding: 16px 18px; outline: none;
+    font-family: var(--tb-font-body); font-size: 14px;
+    transition: border-color .3s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-input::placeholder,
+  #shopify-section-{{ section.id }} .tb-textarea::placeholder{ color: {{ s.placeholder_color }}; }
+  #shopify-section-{{ section.id }} .tb-input:focus,
+  #shopify-section-{{ section.id }} .tb-select:focus,
+  #shopify-section-{{ section.id }} .tb-textarea:focus{ border-color: var(--tb-red); }
+  #shopify-section-{{ section.id }} .tb-select{
+    appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 23px) 50%, calc(100% - 18px) 50%;
+    background-size: 5px 5px; background-repeat: no-repeat;
+  }
+  #shopify-section-{{ section.id }} .tb-select option{ background: var(--tb-panel); color: var(--tb-fg); }
+  #shopify-section-{{ section.id }} .tb-textarea{ resize: vertical; min-height: 148px; }
+
+  #shopify-section-{{ section.id }} .tb-choice{ border-radius: var(--style-border-radius-component); display: grid; grid-template-columns: 1fr 1fr; gap: var(--tb-s1); padding-top: 4px; border: 0; margin: 0; padding-inline: 0; }
+  #shopify-section-{{ section.id }} .tb-choice legend{ padding: 0; margin-bottom: var(--tb-s1); }
+  #shopify-section-{{ section.id }} .tb-radio{
+    position: relative; display: flex; align-items: center; gap: 12px; cursor: pointer;
+    min-height: 48px; padding: 12px 16px; border: 1px solid var(--tb-line);
+    font-size: 14px; transition: border-color .3s var(--tb-ease), background .3s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-radio:hover{ border-color: var(--tb-line-strong); }
+  #shopify-section-{{ section.id }} .tb-radio input,
+  #shopify-section-{{ section.id }} .tb-check input{ position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #shopify-section-{{ section.id }} .tb-radio-mark{
+    width: 14px; height: 14px; flex: 0 0 auto; border: 1px solid var(--tb-line-strong);
+    transform: rotate(45deg); transition: background .25s var(--tb-ease), border-color .25s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-radio:has(input:checked){ border-color: var(--tb-red); background: {{ s.accent | color_modify: 'alpha', 0.08 }}; }
+  #shopify-section-{{ section.id }} .tb-radio input:checked + .tb-radio-mark{ background: var(--tb-red); border-color: var(--tb-red); }
+  #shopify-section-{{ section.id }} .tb-radio input:focus-visible + .tb-radio-mark,
+  #shopify-section-{{ section.id }} .tb-check input:focus-visible + .tb-check-mark{ outline: 2px solid var(--tb-red-hot); outline-offset: 3px; }
+
+  #shopify-section-{{ section.id }} .tb-check{ position: relative; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-size: 14px; color: var(--tb-body); }
+  #shopify-section-{{ section.id }} .tb-check-mark{
+    width: 20px; height: 20px; flex: 0 0 auto; border: 1px solid var(--tb-line-strong);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .25s var(--tb-ease), border-color .25s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-check-mark svg{ opacity: 0; color: #fff; }
+  #shopify-section-{{ section.id }} .tb-check input:checked + .tb-check-mark{ background: var(--tb-red); border-color: var(--tb-red); }
+  #shopify-section-{{ section.id }} .tb-check input:checked + .tb-check-mark svg{ opacity: 1; }
+
+  #shopify-section-{{ section.id }} .tb-actions{ display: flex; align-items: center; justify-content: space-between; gap: var(--tb-s3); flex-wrap: wrap; border-top: 1px solid var(--tb-line); margin-top: var(--tb-s1); padding-top: var(--tb-s3); }
+  #shopify-section-{{ section.id }} .tb-btn{
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    overflow: hidden; z-index: 0;
+    padding: var(--button-padding-block) var(--button-padding-inline); font-size: var(--button-font-size); font-weight: var(--button-font-weight); letter-spacing: var(--button-letter-spacing); text-transform: var(--button-text-case-primary);
+    font-family: var(--button-font-family-primary); line-height: var(--button-line-height);
+    min-height: 54px; max-width: 100%; overflow-wrap: anywhere; border-radius: var(--style-border-radius-buttons-primary);
+    border: 1px solid transparent; cursor: pointer;
+    background: var(--tb-red); color: #fff;
+    transition: transform .35s var(--tb-ease);
+  }
+  #shopify-section-{{ section.id }} .tb-btn::before{
+    content: ""; position: absolute; inset: 0; background: var(--tb-red-hot);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform .45s var(--tb-ease); z-index: -1;
+  }
+  #shopify-section-{{ section.id }} .tb-btn svg{ width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--tb-ease); }
+  #shopify-section-{{ section.id }} .tb-btn:hover::before{ transform: scaleY(1); }
+  #shopify-section-{{ section.id }} .tb-btn:hover{ transform: translateY(-2px); }
+  #shopify-section-{{ section.id }} .tb-btn:hover svg{ transform: translateX(5px); }
+
+  #shopify-section-{{ section.id }} .tb-note{ border-radius: var(--style-border-radius-component);
+    margin: 0; padding: 14px 18px; border: 1px solid var(--tb-red);
+    font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--tb-red);
+  }
+  #shopify-section-{{ section.id }} .tb-note.is-ok{ border-color: var(--tb-ok); color: var(--tb-ok); }
+
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal]{
+    opacity: 0; transform: translateY(46px);
+    transition: opacity .9s var(--tb-ease-out), transform .9s var(--tb-ease-out);
+    transition-delay: var(--tb-d, 0s);
+  }
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal].is-in{ opacity: 1; transform: none; }
+
+  @media (max-width: {{ s.mobile_breakpoint }}px){
+    #shopify-section-{{ section.id }} .tb-row,
+    #shopify-section-{{ section.id }} .tb-choice{ grid-template-columns: 1fr; }
+    #shopify-section-{{ section.id }} .tb-btn{ width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }}.is-js [data-tb-reveal]{ opacity: 1 !important; transform: none !important; transition: none; }
+  }
+</style>
+
+<div class="tb-sec titan-side-mesh-host">
+  {% render 'titan-side-mesh', content_width: s.form_width %}
+  <div class="tb-shell">
+    <div data-tb-reveal>{% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, note: s.lede %}</div>
+
+    <div data-tb-reveal style="--tb-d:.08s">
+    {%- form 'contact', class: 'tb-form' -%}
+      {%- assign partner_form_feedback = false -%}
+      {%- if form.posted_successfully? or form.errors -%}
+        {%- assign partner_form_feedback = true -%}
+      {%- endif -%}
+      <input type="hidden" name="contact[Form]" value="Partner inquiry">
+
+      {%- if form.posted_successfully? -%}
+        <p class="tb-note is-ok" role="status">{{ s.success_message | escape }}</p>
+      {%- elsif form.errors -%}
+        <p class="tb-note" role="alert">{{ form.errors | default_errors }}</p>
+      {%- endif -%}
+
+      <div class="tb-row">
+        <label class="tb-field"><span class="tb-label">First name</span>
+          <input class="tb-input" type="text" name="contact[First name]" autocomplete="given-name" required>
+        </label>
+        <label class="tb-field"><span class="tb-label">Last name</span>
+          <input class="tb-input" type="text" name="contact[Last name]" autocomplete="family-name" required>
+        </label>
+      </div>
+
+      <div class="tb-row">
+        <label class="tb-field"><span class="tb-label">Email</span>
+          <input class="tb-input" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+        </label>
+        <label class="tb-field"><span class="tb-label">Phone number</span>
+          <input class="tb-input" type="tel" name="contact[phone]" autocomplete="tel">
+        </label>
+      </div>
+
+      <label class="tb-field"><span class="tb-label">Partnership category</span>
+        <select class="tb-select" name="contact[Partnership category]">
+          <option value="">Select your type</option>
+          {%- for c in cat_list -%}
+            {%- assign c = c | strip -%}
+            {%- if c != blank -%}<option>{{ c | escape }}</option>{%- endif -%}
+          {%- endfor -%}
+        </select>
+      </label>
+
+      <fieldset class="tb-field tb-choice">
+        <legend class="tb-label">What is your organization?</legend>
+        {%- for o in org_list -%}
+          {%- assign o = o | strip -%}
+          {%- if o != blank -%}
+            <label class="tb-radio">
+              <input type="radio" name="contact[Organization type]" value="{{ o | escape }}">
+              <span class="tb-radio-mark" aria-hidden="true"></span>{{ o | escape }}
+            </label>
+          {%- endif -%}
+        {%- endfor -%}
+      </fieldset>
+
+      <label class="tb-field"><span class="tb-label">Details</span>
+        <textarea class="tb-textarea" name="contact[body]" placeholder="{{ s.details_placeholder | escape }}"></textarea>
+      </label>
+
+      <div class="tb-actions">
+        <label class="tb-check">
+          <input type="checkbox" required>
+          <span class="tb-check-mark" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          </span>{{ s.terms_label | escape }}
+        </label>
+        <button class="tb-btn" type="submit">
+          {{ s.button_label | default: 'Send' | escape }}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    {%- endform -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var section = document.querySelector('#shopify-section-{{ section.id }}');
+    if(!section) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.classList.add('is-js');
+    var revealables = section.querySelectorAll('[data-tb-reveal]');
+    if(!('IntersectionObserver' in window) || reduced){
+      [].forEach.call(revealables, function(el){ el.classList.add('is-in'); });
+    } else {
+      var io = new IntersectionObserver(function(entries, obs){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+      [].forEach.call(revealables, function(el){ io.observe(el); });
+    }
+
+    /* success / error comes back on a fresh page load — scroll it into view */
+    {%- if partner_form_feedback -%}
+    if(section.scrollIntoView) section.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    {%- endif -%}
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Partner form",
+  "tag": "section",
+  "class": "tb-section-partner-form",
+  "settings": [
+    { "type": "header", "content": "Copy" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Partner with Titan" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Reach out" },
+    {"type": "text", "id": "heading_muted", "label": "t:titan_section_heading.muted_heading", "info": "t:titan_section_heading.muted_info"},
+    { "type": "textarea", "id": "lede", "label": "Intro", "default": "Teams, academies, retailers and events — tell us what you have in mind and we will get back to you." },
+    { "type": "range", "id": "h2_min", "label": "Heading size min", "min": 24, "max": 60, "step": 2, "unit": "px", "default": 34 },
+    { "type": "range", "id": "h2_max", "label": "Heading size max", "min": 40, "max": 100, "step": 2, "unit": "px", "default": 60 },
+
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send inquiry" },
+    { "type": "text", "id": "details_placeholder", "label": "Details placeholder", "default": "Describe your team, program or offer" },
+    { "type": "text", "id": "terms_label", "label": "Terms checkbox label", "default": "I agree to the terms" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Message received. We'll get back to you within two business days." },
+    { "type": "color", "id": "success_color", "label": "Success message color", "default": "#4ade80" },
+    { "type": "textarea", "id": "categories", "label": "Partnership categories (one per line)", "default": "Team sponsorship\nRetail / dealer\nAcademy / training facility\nTournament / event\nMedia / content\nOther" },
+    { "type": "textarea", "id": "org_options", "label": "Organization types (one per line)", "default": "Travel / club team\nHigh school program\nCollege program\nRetailer\nTraining academy\nOther" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "form_width", "label": "Form max width", "min": 560, "max": 1200, "step": 20, "unit": "px", "default": 860 },
+    { "type": "range", "id": "pad_min", "label": "Vertical padding min", "min": 16, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "pad_max", "label": "Vertical padding max", "min": 32, "max": 240, "step": 4, "unit": "px", "default": 128 },
+    { "type": "range", "id": "mobile_breakpoint", "label": "Stack fields below", "min": 480, "max": 896, "step": 16, "unit": "px", "default": 640 },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#0a0a0a" },
+    { "type": "color", "id": "panel_color", "label": "Form panel", "default": "#171717" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" },
+    { "type": "color", "id": "body_color", "label": "Labels & body", "default": "#bdbdbd" },
+    { "type": "color", "id": "placeholder_color", "label": "Placeholder", "default": "#767676" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#e2231a" },
+    { "type": "color", "id": "accent_hot", "label": "Accent — hot", "default": "#ff3125" },
+    { "type": "color", "id": "line_color", "label": "Hairline", "default": "#ffffff" },
+    { "type": "range", "id": "line_opacity", "label": "Hairline opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 14 },
+
+    { "type": "header", "content": "Type" },
+    { "type": "font_picker", "id": "heading_font", "label": "Display font", "default": "assistant_n4" },
+    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
+    { "type": "checkbox", "id": "load_google_fonts", "label": "Load Oswald + Manrope from Google Fonts", "default": true }
+  ],
+  "presets": [{ "name": "Partner form" }]
+}
+{% endschema %}

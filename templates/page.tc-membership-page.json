@@ -1,0 +1,129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "titan_cages_Y4xPeR": {
+      "type": "titan-cages",
+      "blocks": {
+        "membership_HgiAXX": {
+          "type": "membership",
+          "settings": {
+            "heading": "Individual membership",
+            "price": "$59",
+            "period": "/ month",
+            "benefits": "<ul><li>Six one-hour cage rentals each month</li><li>15% off Titan bats and your first lesson</li><li>Exclusive access to clinics and events</li><li>Over $3,600 in annual savings</li></ul>",
+            "original_image": "individual",
+            "image_alt": "Individual membership ? a Titan bat being turned on a lathe.",
+            "button_label": "Join now",
+            "url": ""
+          }
+        },
+        "membership_3QwMpf": {
+          "type": "membership",
+          "settings": {
+            "heading": "Family membership",
+            "price": "$79",
+            "period": "/ month",
+            "benefits": "<ul><li>Eight one-hour cage rentals each month</li><li>15% off Titan bats and your first lesson</li><li>Exclusive access to clinics and events</li><li>Over $4,800 in annual savings</li></ul>",
+            "original_image": "family",
+            "image_alt": "Family membership ? a Titan bat being finished by hand.",
+            "button_label": "Join now",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "membership_HgiAXX",
+        "membership_3QwMpf"
+      ],
+      "name": "Titan cages",
+      "settings": {
+        "eyebrow": "Make time for your game",
+        "heading": "Titan",
+        "heading_muted": "cages.",
+        "heading_tag": "h1",
+        "intro": "<p>A place to practice, train with a coach, or bring the team. Explore cage rentals, lessons and memberships with Titan.</p>",
+        "booking_label": "Book a cage",
+        "booking_url": "https://titanbats.simplybook.me/v2/#book",
+        "coaches_label": "Meet our coaches",
+        "coaches_url": "shopify://pages/our-coaches",
+        "membership_url": "https://titanbats.simplybook.me/v2/#membership",
+        "rental_eyebrow": "Step into the cage",
+        "rental_heading": "Cage rentals",
+        "rental_heading_muted": "& lessons.",
+        "rental_body": "<p>Work on your softball swing with a coach, rent a small cage for individual practice, or bring a group to the live cages. Experienced instructors offer personalized coaching, with small, live and multiple-cage rental options to fit your training.</p>",
+        "rental_button_label": "Book a session",
+        "rental_original_image": "lessons",
+        "rental_image_alt": "Lessons at Titan ? a hand-crafted maple bat.",
+        "content_width": 1280,
+        "padding": 8,
+        "background": "#0a0a0a",
+        "text": "#ffffff",
+        "accent": "#e2231a",
+        "heading_font": "oswald_n6",
+        "body_font": "inter_n4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "titan_cages_Y4xPeR"
+  ]
+}

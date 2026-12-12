@@ -1,0 +1,566 @@
+{% comment %}
+  Section contract: contact options and categorized Shopify contact form.
+  Order-related topics reveal an optional order number. Email, category and message
+  are required. Shopify owns delivery and spam protection; feedback is instance-scoped.
+  @example
+  Add "Titan contact" to a page template, then edit the copy, palette and spacing.
+{% endcomment %}
+
+{% liquid
+  assign s = section.settings
+  assign color_id = 'titan-contact-' | append: section.id
+  assign form_id = 'TitanContact-' | append: section.id
+  assign contact_width = s.content_width | at_most: s.form_width
+  assign button_text = '#ffffff'
+  assign light_contrast = s.accent | color_contrast: '#ffffff'
+  assign dark_contrast = s.accent | color_contrast: '#0a0a0a'
+  if dark_contrast > light_contrast
+    assign button_text = '#0a0a0a'
+  endif
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text, section_id: color_id, preset: 'content' %}
+
+{% style %}
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  #shopify-section-{{ section.id }} .titan-contact {
+    --titan-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --titan-heading-weight: {{ s.heading_font.weight }};
+    --titan-heading-style: {{ s.heading_font.style }};
+    --titan-heading-accent: {{ s.accent }};
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    --tc-body-font: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --tc-body-style: {{ s.body_font.style }};
+    --tc-body-weight: {{ s.body_font.weight }};
+    --tc-width: {{ contact_width }}px;
+    --tc-panel: {{ s.panel_color }};
+    --tc-accent: {{ s.accent }};
+    --tc-accent-hot: {{ s.accent_hot }};
+    --tc-button-text: {{ button_text }};
+    --tc-padding: {{ s.padding | times: 11.2 }}px;
+    {% render 'input-custom-styles', block_settings: s %}
+  }
+{% endstyle %}
+
+<div class="titan-contact titan-side-mesh-host color-custom-{{ color_id }}">
+  {% render 'titan-side-mesh', content_width: contact_width %}
+  <div class="titan-contact__shell">
+    {% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, heading_tag: s.heading_tag, note_html: s.intro %}
+
+    {%- liquid
+      assign phone_href = s.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.'
+    -%}
+    {%- if s.phone != blank -%}
+      <a class="titan-contact__call" href="tel:{{ phone_href | escape }}">
+        <span class="titan-contact__call-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        </span>
+        <span class="titan-contact__call-copy">
+          {%- if s.call_heading != blank -%}<span class="titan-contact__call-heading">{{ s.call_heading | escape }}</span>{%- endif -%}
+          {%- if s.call_text != blank -%}<span class="titan-contact__call-text">{{ s.call_text | escape }}</span>{%- endif -%}
+        </span>
+        <span class="titan-contact__call-action">
+          <span class="titan-contact__detail-label">{{ 'titan_contact.call_label' | t }}</span>
+          <span class="titan-contact__call-number" dir="ltr">{{ s.phone | escape }}</span>
+        </span>
+      </a>
+    {%- endif -%}
+    {%- if s.email != blank or s.hours != blank -%}
+      <ul class="titan-contact__details">
+        {%- if s.email != blank -%}
+          <li class="titan-contact__detail">
+            <span class="titan-contact__detail-label">{{ 'titan_contact.email_label' | t }}</span>
+            <a href="mailto:{{ s.email | escape }}">{{ s.email | escape }}</a>
+          </li>
+        {%- endif -%}
+        {%- if s.hours != blank -%}
+          <li class="titan-contact__detail titan-contact__hours">
+            <span class="titan-contact__detail-label">{{ 'titan_contact.hours_label' | t }}</span>
+            <div>{{ s.hours }}</div>
+          </li>
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
+
+    <titan-contact-component>
+    {% form 'contact', id: form_id, class: 'titan-contact__form' %}
+      <input type="hidden" name="contact[id]" value="{{ form_id }}">
+      {% liquid
+        assign form_matches = false
+        if form.id == form_id or form.id == blank
+          assign form_matches = true
+        endif
+      %}
+
+      {% if form_matches and form.posted_successfully? %}
+        <div class="titan-contact__feedback" role="status" tabindex="-1" autofocus>
+          {{ 'blocks.contact_form.post_success' | t }}
+        </div>
+      {% elsif form_matches and form.errors %}
+        <div class="titan-contact__feedback" id="{{ form_id }}-errors" role="alert" tabindex="-1" autofocus>
+          <p>{{ 'blocks.contact_form.error_heading' | t }}</p>
+          {{ form.errors | default_errors }}
+        </div>
+      {% endif %}
+
+      <div class="titan-contact__form-heading">
+        <h2>{{ 'titan_contact.form_heading' | t }}</h2>
+        <p>{{ 'titan_contact.form_intro' | t }}</p>
+      </div>
+
+      <div class="titan-contact__fields">
+        <div class="titan-contact__field titan-contact__field--wide">
+          <label for="{{ form_id }}-category">{{ 'titan_contact.category' | t }} <span class="titan-contact__required">{{ 'titan_contact.required' | t }}</span></label>
+          <div class="titan-contact__select-wrap">
+            <select class="titan-contact__input titan-contact__select" id="{{ form_id }}-category" name="contact[Category]" ref="category" on:change="/updateCategory" required>
+              <option value="">{{ 'titan_contact.category_placeholder' | t }}</option>
+              {% liquid
+                assign category_list = 'orders:Orders and tracking|order_changes:Order changes and cancellations|shipping:Shipping and delivery|returns:Returns and exchanges|warranty:Warranty and product issues|products:Product questions and bat sizing|custom:Custom bats and team orders|partnerships:Partnerships and sponsorships|other:Other' | split: '|'
+                assign order_categories = 'orders,order_changes,shipping,returns,warranty' | split: ','
+              %}
+              {% for category in category_list %}
+                {% liquid
+                  assign category_parts = category | split: ':'
+                  assign category_key = 'titan_contact.categories.' | append: category_parts.first
+                  assign category_value = category_parts.last
+                %}
+                <option value="{{ category_value | escape }}"{% if order_categories contains category_parts.first %} data-order-related{% endif %}{% if form.Category == category_value %} selected{% endif %}>{{ category_key | t }}</option>
+              {% endfor %}
+            </select>
+            <svg class="titan-contact__select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="titan-contact__field titan-contact__field--wide titan-contact__field--order">
+          <label for="{{ form_id }}-order">{{ 'titan_contact.order' | t }}</label>
+          <input class="titan-contact__input" id="{{ form_id }}-order" type="text" name="contact[Order number]" ref="orderNumber" aria-describedby="{{ form_id }}-order-help" value="{{ form['Order number'] | escape }}">
+          <p class="titan-contact__help" id="{{ form_id }}-order-help">{{ 'titan_contact.order_help' | t }}</p>
+        </div>
+        <div class="titan-contact__field">
+          <label for="{{ form_id }}-name">{{ 'titan_contact.name' | t }}</label>
+          <input class="titan-contact__input" id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | default: customer.name | escape }}">
+        </div>
+        <div class="titan-contact__field">
+          <label for="{{ form_id }}-email">{{ 'titan_contact.email' | t }} <span class="titan-contact__required">{{ 'titan_contact.required' | t }}</span></label>
+          <input class="titan-contact__input" id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required value="{{ form.email | default: customer.email | escape }}"
+            {% if form_matches and form.errors contains 'email' %}aria-invalid="true" aria-describedby="{{ form_id }}-errors"{% endif %}>
+        </div>
+        <div class="titan-contact__field">
+          <label for="{{ form_id }}-phone">{{ 'titan_contact.phone' | t }}</label>
+          <input class="titan-contact__input" id="{{ form_id }}-phone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | default: customer.phone | escape }}">
+        </div>
+        <div class="titan-contact__field">
+          <label for="{{ form_id }}-company">{{ 'titan_contact.company' | t }}</label>
+          <input class="titan-contact__input" id="{{ form_id }}-company" type="text" name="contact[Company name]" autocomplete="organization" value="{{ form['Company name'] | escape }}">
+        </div>
+        <div class="titan-contact__field titan-contact__field--wide">
+          <label for="{{ form_id }}-message">{{ 'titan_contact.message' | t }} <span class="titan-contact__required">{{ 'titan_contact.required' | t }}</span></label>
+          <textarea class="titan-contact__input titan-contact__message" id="{{ form_id }}-message" name="contact[body]" rows="6" required
+            {% if form_matches and form.errors contains 'body' %}aria-invalid="true" aria-describedby="{{ form_id }}-errors"{% endif %}>{{ form.body | escape }}</textarea>
+        </div>
+      </div>
+
+      <div class="titan-contact__actions">
+        <p>{{ 'titan_contact.required_note' | t }}</p>
+        <button class="titan-contact__submit" type="submit">
+          {{ 'titan_contact.send' | t }}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    {% endform %}
+    </titan-contact-component>
+  </div>
+</div>
+
+<script src="{{ 'titan-contact.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+{% stylesheet %}
+  .titan-contact {
+    --titan-side-mesh-gutter: 40px;
+    padding-block: clamp(0px, 8vw, var(--tc-padding));
+    font-family: var(--tc-body-font);
+    font-style: var(--tc-body-style);
+    font-weight: var(--tc-body-weight);
+    line-height: 1.65;
+    isolation: isolate;
+  }
+  .titan-contact *, .titan-contact *::before, .titan-contact *::after { box-sizing: border-box; }
+  .titan-contact__shell {
+    position: relative;
+    z-index: 2;
+    inline-size: min(calc(100% - 40px), var(--tc-width));
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+  .titan-contact__call {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22.4px;
+    margin-block-end: 33.6px;
+    padding: clamp(22.4px, 4vw, 33.6px);
+    border: 1px solid var(--titan-heading-border);
+    border-inline-start: 4px solid var(--tc-accent);
+    border-radius: var(--style-border-radius-component);
+    background: var(--tc-panel);
+    color: inherit;
+    text-decoration: none;
+  }
+  .titan-contact__call:hover { border-color: var(--tc-accent); }
+  .titan-contact__call:focus-visible,
+  .titan-contact__detail a:focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+  .titan-contact__call-icon {
+    display: grid;
+    flex: 0 0 56px;
+    place-items: center;
+    block-size: 56px;
+    border: 1px solid var(--titan-heading-border);
+    border-radius: var(--style-border-radius-component);
+  }
+  .titan-contact__call-copy { display: grid; flex: 1 1 180px; gap: 6px; min-inline-size: 0; }
+  .titan-contact__call-heading,
+  .titan-contact__form-heading h2 {
+    margin: 0;
+    color: inherit;
+    font-family: var(--titan-heading-font);
+    font-style: var(--titan-heading-style);
+    font-weight: var(--titan-heading-weight);
+    font-size: 28px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .titan-contact__call-text { max-inline-size: 32ch; color: var(--color-foreground-muted); font-size: 14px; overflow-wrap: anywhere; }
+  .titan-contact__call-action { display: grid; gap: 4px; min-inline-size: 0; }
+  .titan-contact__call-number {
+    font-family: var(--titan-heading-font);
+    font-style: var(--titan-heading-style);
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: var(--titan-heading-weight);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .titan-contact__details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 22.4px;
+    margin: 0 0 33.6px;
+    padding: 0;
+    list-style: none;
+  }
+  .titan-contact__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .titan-contact__detail-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--tc-accent);
+  }
+  .titan-contact__detail a { display: inline-flex; align-items: center; min-block-size: 44px; color: inherit; }
+  .titan-contact__detail a:hover { color: var(--tc-accent-hot); }
+  .titan-contact__detail p { margin: 0; }
+  titan-contact-component { display: block; }
+  .titan-contact__form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-inline-size: 0;
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--titan-heading-border);
+    border-radius: var(--style-border-radius-component);
+    background: var(--tc-panel);
+  }
+  .titan-contact__form-heading { display: grid; gap: 11.2px; padding-block-end: 22.4px; border-block-end: 1px solid var(--titan-heading-border); }
+  .titan-contact__form-heading p { max-inline-size: 56ch; margin: 0; color: var(--color-foreground-muted); font-size: 14px; }
+  .titan-contact__fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .titan-contact__field { display: grid; gap: 8px; min-inline-size: 0; }
+  /* Native selection controls visibility even before the enhancement module loads. */
+  .titan-contact__field--order { display: none; }
+  titan-contact-component:has(option[data-order-related]:checked) .titan-contact__field--order { display: grid; }
+  .titan-contact__field label {
+    color: var(--color-foreground-muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .titan-contact__required { margin-inline-start: 8px; color: var(--color-foreground-muted); font-size: inherit; font-weight: 400; letter-spacing: 0.1em; }
+  .titan-contact__input {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 54px;
+    margin: 0;
+    padding: 16px 18px;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--style-border-radius-component);
+    background: var(--color-input-background);
+    color: var(--color-input-text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.65;
+    transition: border-color var(--animation-speed) var(--animation-easing);
+  }
+  .titan-contact__input:focus-visible { outline: 2px solid var(--color-input-text); border-color: var(--tc-accent); outline-offset: 3px; }
+  .titan-contact__input[aria-invalid='true'] { border-style: dashed; border-width: 2px; }
+  .titan-contact__select-wrap { position: relative; min-inline-size: 0; }
+  .titan-contact__select { appearance: none; padding-inline-end: 48px; cursor: pointer; }
+  .titan-contact__select option { background: var(--tc-panel); color: var(--color-foreground); }
+  .titan-contact__select-icon { position: absolute; inset-inline-end: 18px; inset-block-start: 50%; color: var(--color-input-text); transform: translateY(-50%); pointer-events: none; }
+  .titan-contact__help { margin: 0; color: var(--color-foreground-muted); font-size: 12px; overflow-wrap: anywhere; }
+  .titan-contact__message { resize: vertical; min-block-size: 148px; }
+  .titan-contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-block-start: 8px;
+    padding-block-start: 24px;
+    border-block-start: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15));
+  }
+  .titan-contact__actions p { margin: 0; color: var(--color-foreground-muted); font-size: 12px; overflow-wrap: anywhere; }
+  .titan-contact__submit {
+    position: relative;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-block-size: 54px;
+    max-inline-size: 100%;
+    padding: var(--button-padding-block) var(--button-padding-inline);
+    border: 1px solid transparent;
+    border-radius: var(--style-border-radius-buttons-primary);
+    background: var(--tc-accent);
+    color: var(--tc-button-text);
+    font-family: var(--button-font-family-primary);
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
+    line-height: var(--button-line-height);
+    letter-spacing: var(--button-letter-spacing);
+    text-transform: var(--button-text-case-primary);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+  .titan-contact__submit::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--tc-accent-hot);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+  .titan-contact__submit:hover { transform: translateY(-2px); }
+  .titan-contact__submit:hover::before { transform: scaleY(1); }
+  .titan-contact__submit:focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 3px; }
+  .titan-contact__submit svg { flex: 0 0 auto; transition: transform var(--animation-speed) var(--animation-easing); }
+  .titan-contact__submit:hover svg { transform: translateX(5px); }
+  [dir='rtl'] .titan-contact__submit svg { transform: scaleX(-1); }
+  [dir='rtl'] .titan-contact__submit:hover svg { transform: scaleX(-1) translateX(5px); }
+  .titan-contact__feedback { border-radius: var(--style-border-radius-component); margin: 0; padding: 14px 18px; border: 1px solid var(--color-foreground); font-size: 14px; overflow-wrap: anywhere; }
+  .titan-contact__feedback p { margin-block: 0 11.2px; }
+  .titan-contact__feedback ul { margin-block: 0; padding-inline-start: 22.4px; }
+  .titan-contact__feedback a { color: inherit; text-decoration: underline; }
+  .titan-contact__feedback:focus { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+  @container (min-width: 560px) {
+    .titan-contact__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .titan-contact__field--wide { grid-column: 1 / -1; }
+  }
+  @container (max-width: 559px) {
+    .titan-contact__call-copy { flex-basis: calc(100% - 80px); }
+    .titan-contact__call-action { flex-basis: 100%; padding-block-start: 22.4px; border-block-start: 1px solid var(--titan-heading-border); }
+  }
+  @media (max-width: 640px) {
+    .titan-contact__submit { inline-size: 100%; }
+    .titan-contact__input { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .titan-contact__input, .titan-contact__submit, .titan-contact__submit::before, .titan-contact__submit svg { transition: none; }
+    .titan-contact__submit:hover { transform: none; }
+    .titan-contact__submit:hover svg { transform: none; }
+    [dir='rtl'] .titan-contact__submit:hover svg { transform: scaleX(-1); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_contact.name",
+  "tag": "section",
+  "class": "section-titan-contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:titan_contact.eyebrow",
+      "default": "Talk to Titan"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:titan_contact.heading",
+      "default": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "heading_muted",
+      "label": "t:titan_contact.heading_muted",
+      "default": "us."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_contact.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_contact.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_contact.section_heading"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:titan_contact.intro",
+      "default": "<p>We're happy to answer questions or help in any way we can. Please fill out the form below if you need assistance.</p>"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "t:titan_contact.phone"
+    },
+    {
+      "type": "text",
+      "id": "call_heading",
+      "label": "t:titan_contact.call_heading",
+      "default": "Prefer to talk?"
+    },
+    {
+      "type": "text",
+      "id": "call_text",
+      "label": "t:titan_contact.call_text",
+      "default": "Give us a call. We're here to help."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "t:titan_contact.email"
+    },
+    {
+      "type": "richtext",
+      "id": "hours",
+      "label": "t:titan_contact.hours"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_contact.content_width",
+      "min": 800,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "form_width",
+      "label": "t:titan_contact.form_width",
+      "min": 560,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 860
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_contact.padding",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_contact.background",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:titan_contact.text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "panel_color",
+      "label": "t:titan_contact.panel_color",
+      "default": "#171717"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_contact.accent",
+      "default": "#e2231a"
+    },
+    {
+      "type": "color",
+      "id": "accent_hot",
+      "label": "t:titan_contact.accent_hot",
+      "default": "#ff3125"
+    },
+    {
+      "type": "color",
+      "id": "input_background_color",
+      "label": "t:titan_contact.input_background",
+      "default": "#00000000"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "t:titan_contact.input_text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "t:titan_contact.input_border",
+      "default": "#ffffff24"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "t:titan_contact.heading_font",
+      "default": "oswald_n6"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "t:titan_contact.body_font",
+      "default": "inter_n4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:titan_contact.name",
+      "category": "t:categories.forms"
+    }
+  ]
+}
+{% endschema %}

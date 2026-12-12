@@ -1,0 +1,432 @@
+{% comment %}
+  Section contract: editable Vimeo and YouTube films from titanbats.com/media/.
+  Reuses deferred-media (registered globally by media.js) and its shared styles.
+  Players load only on request; provider links remain usable without JavaScript.
+  Original posters apply only to matching video IDs, so replacing a URL never
+  leaves an unrelated thumbnail. Uploaded covers take priority.
+  @example
+  Add "Titan media" to a page template to load the four original videos.
+{% endcomment %}
+
+{% liquid
+  assign s = section.settings
+  assign color_id = 'titan-media-' | append: section.id
+  assign play_text = '#ffffff'
+  assign light_contrast = s.accent | color_contrast: '#ffffff'
+  assign dark_contrast = s.accent | color_contrast: '#0a0a0a'
+  if dark_contrast > light_contrast
+    assign play_text = '#0a0a0a'
+  endif
+%}
+{% render 'contrast-override', background_color: s.background, text_color: s.text, section_id: color_id, preset: 'content' %}
+{% render 'deferred-media-video-styles' %}
+
+{% style %}
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  #shopify-section-{{ section.id }} .titan-media {
+    --tm-heading-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --tm-heading-weight: {{ s.heading_font.weight }};
+    --tm-heading-style: {{ s.heading_font.style }};
+    --tm-body-font: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --tm-body-weight: {{ s.body_font.weight }};
+    --tm-body-style: {{ s.body_font.style }};
+    --tm-accent: {{ s.accent }};
+    --tm-play-text: {{ play_text }};
+    --tm-width: {{ s.content_width }}px;
+    --tm-padding: {{ s.padding | times: 11.2 }}px;
+  }
+{% endstyle %}
+
+<div class="titan-media titan-side-mesh-host color-custom-{{ color_id }}">
+  {% render 'titan-side-mesh', content_width: s.content_width %}
+  <div class="titan-media__shell">
+    {% if s.heading != blank or s.heading_muted != blank or s.eyebrow != blank or s.intro != blank %}
+      {% render 'titan-section-heading', eyebrow: s.eyebrow, heading: s.heading, muted_heading: s.heading_muted, note_html: s.intro, heading_tag: s.heading_tag %}
+    {% endif %}
+    <div class="titan-media__grid{% if s.feature_first %} titan-media__grid--featured{% endif %}">
+      {% assign video_index = 0 %}
+      {% for block in section.blocks %}
+        {% liquid
+          assign item = block.settings
+          assign video = item.video_url
+          assign video_title = 'titan_media.video' | t
+          if item.title != blank
+            assign video_title = item.title
+          endif
+          assign poster = ''
+          assign poster_width = 1280
+          assign poster_height = 720
+          case video.id
+            when '123190766'
+              if video.type == 'vimeo'
+                assign poster = 'titan-media-1.webp'
+                assign poster_width = 640
+                assign poster_height = 360
+              endif
+            when 'GgflDaB7YNs'
+              if video.type == 'youtube'
+                assign poster = 'titan-media-2.webp'
+              endif
+            when 'lh1rnXmv5YA'
+              if video.type == 'youtube'
+                assign poster = 'titan-media-3.webp'
+              endif
+            when 'lSnjR9umekM'
+              if video.type == 'youtube'
+                assign poster = 'titan-media-4.webp'
+              endif
+          endcase
+          assign video_id = video.id | url_encode
+          if video.type == 'vimeo'
+            assign video_src = 'https://player.vimeo.com/video/' | append: video_id | append: '?autoplay=1&api=1&dnt=1'
+            assign watch_url = 'https://vimeo.com/' | append: video_id
+            assign provider = 'Vimeo'
+          else
+            assign video_src = 'https://www.youtube-nocookie.com/embed/' | append: video_id | append: '?autoplay=1&enablejsapi=1&rel=0'
+            assign watch_url = 'https://www.youtube.com/watch?v=' | append: video_id
+            assign provider = 'YouTube'
+          endif
+          assign image_loading = 'lazy'
+          assign image_sizes = '(min-width: 1440px) 405px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw'
+          if s.feature_first and video_index == 0
+            assign image_sizes = '(min-width: 1440px) 795px, (min-width: 1024px) 55vw, 90vw'
+          endif
+          if section.index == 1 and video_index == 0
+            assign image_loading = 'eager'
+          endif
+        %}
+        {% if video != blank %}
+          <article class="titan-media__card{% if video_index == 0 %} titan-media__card--first{% endif %}" {{ block.shopify_attributes }}>
+            <div class="titan-media__frame">
+              <deferred-media class="titan-media__player">
+                <button
+                  class="titan-media__poster deferred-media__poster-button"
+                  type="button"
+                  ref="deferredMediaPlayButton"
+                  on:click="/showDeferredMedia"
+                  aria-label="{{ 'blocks.load_video' | t: description: video_title | escape }}"
+                >
+                  {% if item.cover_image != blank %}
+                    {{ item.cover_image | image_url: width: 1440 | image_tag:
+                      widths: '320, 480, 640, 960, 1280, 1440',
+                      sizes: image_sizes,
+                      loading: image_loading,
+                      alt: '',
+                      class: 'titan-media__poster-image'
+                    }}
+                  {% elsif poster != blank %}
+                    <img class="titan-media__poster-image" src="{{ poster | asset_url }}"
+                      {% if poster_width > 640 %}
+                        {% assign poster_small = poster | replace: '.webp', '-small.webp' %}
+                        srcset="{{ poster_small | asset_url }} 640w, {{ poster | asset_url }} 1280w"
+                        sizes="{{ image_sizes }}"
+                      {% endif %}
+                      width="{{ poster_width }}" height="{{ poster_height }}" alt="" loading="{{ image_loading }}" decoding="async">
+                  {% endif %}
+                  <span class="titan-media__play" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4v16l12-8z"/></svg>
+                  </span>
+                </button>
+                <template>
+                  <iframe
+                    src="{{ video_src | escape }}"
+                    data-video-type="{{ video.type }}"
+                    title="{{ video_title | escape }}"
+                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                    tabindex="0"
+                  ></iframe>
+                </template>
+              </deferred-media>
+            </div>
+            <div class="titan-media__copy">
+              {% if s.heading_tag == 'h1' %}
+                <h2 class="titan-media__title">{{ video_title | escape }}</h2>
+              {% else %}
+                <h3 class="titan-media__title">{{ video_title | escape }}</h3>
+              {% endif %}
+              {% if item.description != blank %}<div class="titan-media__description">{{ item.description }}</div>{% endif %}
+              <a class="titan-media__link" href="{{ watch_url | escape }}">{{ 'titan_media.watch_on' | t: provider: provider }}<span class="visually-hidden">: {{ video_title | escape }}</span></a>
+            </div>
+          </article>
+          {% assign video_index = video_index | plus: 1 %}
+        {% elsif request.design_mode %}
+          <div class="titan-media__empty" {{ block.shopify_attributes }}>{{ 'titan_media.choose_video' | t }}</div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .titan-media {
+    --titan-heading-font: var(--tm-heading-font);
+    --titan-heading-weight: var(--tm-heading-weight);
+    --titan-heading-style: var(--tm-heading-style);
+    --titan-heading-accent: var(--tm-accent);
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    --titan-side-mesh-gutter: 44.8px;
+    --tm-unit: 11.2px;
+    padding-block: clamp(0px, 8vw, var(--tm-padding));
+    font-family: var(--tm-body-font);
+    font-weight: var(--tm-body-weight);
+    font-style: var(--tm-body-style);
+    line-height: 1.7;
+  }
+
+  .titan-media *, .titan-media *::before, .titan-media *::after { box-sizing: border-box; }
+  .titan-media__shell { inline-size: min(calc(100% - var(--tm-unit) * 4), var(--tm-width)); margin-inline: auto; }
+  .titan-media__title {
+    margin: 0;
+    color: var(--color-foreground);
+    font-family: var(--tm-heading-font);
+    font-weight: var(--tm-heading-weight);
+    font-style: var(--tm-heading-style);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .titan-media__intro { max-inline-size: 40ch; color: var(--color-foreground-muted); font-size: 16px; }
+  .titan-media__intro p, .titan-media__description p { margin-block: 0 var(--tm-unit); }
+  .titan-media__intro > :last-child, .titan-media__description > :last-child { margin-block-end: 0; }
+  .titan-media__grid { display: grid; gap: calc(var(--tm-unit) * 5) calc(var(--tm-unit) * 3); }
+  .titan-media__card, .titan-media__copy { min-inline-size: 0; }
+  .titan-media__frame { aspect-ratio: 16 / 9; border-radius: var(--style-border-radius-component); background: rgb(var(--color-foreground-rgb) / var(--opacity-5)); }
+  .titan-media__player { display: block; border-radius: inherit; }
+  .titan-media__poster {
+    display: block;
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    color: var(--color-foreground);
+    background: transparent;
+    cursor: pointer;
+  }
+  .titan-media__poster-image { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .titan-media__play {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    inline-size: 67.2px;
+    block-size: 67.2px;
+    border-radius: var(--style-border-radius-component);
+    background: var(--tm-accent);
+    color: var(--tm-play-text);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+  [dir='rtl'] .titan-media__play { translate: 50% -50%; }
+  .titan-media__poster:hover .titan-media__play { transform: scale(1.08); }
+  .titan-media__player iframe { border-radius: inherit; }
+  .titan-media__copy { padding-block-start: calc(var(--tm-unit) * 2); }
+  .titan-media__title { font-size: 26px; }
+  .titan-media__description { margin-block-start: calc(var(--tm-unit) * 2); color: var(--color-foreground-muted); font-size: 14px; overflow-wrap: anywhere; }
+  .titan-media__link { display: inline-flex; align-items: center; min-block-size: 44px; margin-block-start: var(--tm-unit); color: var(--color-foreground); font-size: 13px; text-decoration: underline; text-decoration-color: var(--tm-accent); text-underline-offset: 5px; overflow-wrap: anywhere; }
+  .titan-media__empty { border-radius: var(--style-border-radius-component); padding: calc(var(--tm-unit) * 3); border: 1px solid var(--color-border); }
+  .titan-media :focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+  @media (min-width: 640px) {
+    .titan-media__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .titan-media__grid--featured .titan-media__card--first { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .titan-media { --titan-side-mesh-gutter: 89.6px; }
+    .titan-media__shell { inline-size: min(calc(100% - var(--tm-unit) * 8), var(--tm-width)); }
+      .titan-media__intro { justify-self: end; }
+    .titan-media__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .titan-media__grid--featured .titan-media__card--first { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: calc(var(--tm-unit) * 4); align-items: center; padding-block-end: calc(var(--tm-unit) * 5); border-block-end: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15)); }
+    .titan-media__grid--featured .titan-media__card--first .titan-media__copy { padding-block-start: 0; }
+    .titan-media__grid--featured .titan-media__card--first .titan-media__title { font-size: clamp(33.6px, 3vw, 44.8px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .titan-media__play { transition: none; }
+    .titan-media__poster:hover .titan-media__play { transform: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:titan_media.name",
+  "tag": "section",
+  "class": "titan-media-section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:content.heading",
+      "default": "Media."
+    },
+    {"type": "text", "id": "eyebrow", "label": "t:titan_section_heading.eyebrow", "default": "In the spotlight"},
+    {"type": "text", "id": "heading_muted", "label": "t:titan_section_heading.muted_heading", "info": "t:titan_section_heading.muted_info"},
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:titan_media.heading_tag",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:titan_media.page_heading"
+        },
+        {
+          "value": "h2",
+          "label": "t:titan_media.section_heading"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:titan_media.intro",
+      "default": "<p>Films from the workshop, a closer look at the wood, and Titan Bats in the news.</p>"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_first",
+      "label": "t:titan_media.feature_first",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:titan_media.content_width",
+      "min": 960,
+      "max": 1440,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:titan_media.padding",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "t:content.colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:titan_media.background",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:titan_media.accent",
+      "default": "#e2231a"
+    },
+    {
+      "type": "header",
+      "content": "t:content.typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "t:titan_media.heading_font",
+      "default": "oswald_n6"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "t:titan_media.body_font",
+      "default": "inter_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "t:names.video",
+      "settings": [
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "label": "t:settings.video_external_url",
+          "accept": [
+            "youtube",
+            "vimeo"
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:content.heading"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:names.description"
+        },
+        {
+          "type": "image_picker",
+          "id": "cover_image",
+          "label": "t:settings.cover_image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:titan_media.name",
+      "blocks": [
+        {
+          "type": "video",
+          "settings": {
+            "video_url": "https://vimeo.com/123190766",
+            "title": "Leatherstocking Handsplit Billets - The Hand-Split Difference"
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=GgflDaB7YNs",
+            "title": "Titan Bat Company Promo"
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=lh1rnXmv5YA",
+            "title": "Titan Bats in the News"
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=lSnjR9umekM",
+            "title": "Titan Bats on Inside Indiana Business"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

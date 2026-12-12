@@ -1,0 +1,55 @@
+{% doc %}
+  Shared 404 presentation for the message and native product recommendations.
+  Each consumer renders this owner so section responses retain the same CSS.
+
+  @param {boolean} [load_fonts] - Emit the bundled heading face once from main-404.
+  @param {boolean} [use_theme_fonts] - Preserve the global heading family when true.
+
+  @example
+  {% render 'titan-not-found-styles', load_fonts: true, use_theme_fonts: section.settings.use_theme_fonts %}
+{% enddoc %}
+
+{% if load_fonts and use_theme_fonts != true %}
+  {% style %}
+    @font-face {
+      font-family: 'TitanNotFoundHeading';
+      src: url({{ 'collab-font-7.ttf' | asset_url }}) format('truetype');
+      font-weight: 600;
+      font-display: swap;
+    }
+    .titan-not-found {
+      --font-heading--family: 'TitanNotFoundHeading', sans-serif;
+      --font-heading--weight: 600;
+    }
+  {% endstyle %}
+{% endif %}
+
+{% stylesheet %}
+  .titan-not-found {
+    --titan-side-mesh-gutter: calc(var(--page-margin) * 2);
+    --titan-heading-accent: var(--color-primary-button-background);
+    --titan-heading-color: var(--color-foreground);
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+
+    min-inline-size: 0;
+    color: var(--color-foreground);
+    font-family: var(--font-body--family);
+  }
+
+  .titan-not-found > .titan-side-mesh { grid-column: 1 / -1; }
+  .titan-not-found__content { min-inline-size: 0; animation: titan-not-found-enter 450ms ease-out both; }
+  .titan-not-found .titan-section-heading { margin-block-end: 0; }
+  .titan-not-found .titan-section-heading__block { inline-size: 100%; }
+  .titan-not-found .titan-section-heading__block :is(h1, h2) { margin-block: 0; overflow-wrap: anywhere; }
+  .titan-not-found__content .titan-section-heading__row { padding-block-end: 44.8px; }
+  .titan-not-found__content :is(.button, .button-secondary, .button-custom) { min-block-size: 48px; max-inline-size: 100%; overflow-wrap: anywhere; }
+
+  @keyframes titan-not-found-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .titan-not-found__content { animation: none; }
+  }
+{% endstylesheet %}

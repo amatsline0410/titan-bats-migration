@@ -1,0 +1,240 @@
+{%- comment -%}
+  ============================================================
+  TITAN BAT COMPANY — Numbers band
+  Standalone Shopify 2.0 section. Scoped to #shopify-section-{{ section.id }}
+  ============================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign rule_a = s.rule_opacity | divided_by: 100.0
+  assign rule = s.rule_color | color_modify: 'alpha', rule_a
+  assign label_a = s.label_opacity | divided_by: 100.0
+  assign label = s.text_color | color_modify: 'alpha', label_a
+-%}
+
+{%- if s.load_google_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+{%- endif -%}
+
+<style>
+  {{ s.heading_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_face: font_display: 'swap' }}
+  {{ s.body_font | font_modify: 'weight', 'bolder' | font_face: font_display: 'swap' }}
+
+  #shopify-section-{{ section.id }}{
+    --tb-bg:     {{ s.bg_color }};
+    --tb-fg:     {{ s.text_color }};
+    --tb-rule:   {{ rule }};
+    --tb-label:  {{ label }};
+    --tb-shell:  {{ s.shell_width }}px;
+    --tb-gutter: 40px;
+    --tb-s2: 16px; --tb-s3: 24px; --tb-s4: 32px;
+    --tb-ease:     cubic-bezier(.22,.75,.24,1);
+    --tb-ease-out: cubic-bezier(.16,1,.3,1);
+    --tb-font-head: {% if s.load_google_fonts %}"Oswald", {% endif %}{{ s.heading_font.family }}, {{ s.heading_font.fallback_families }}, "Arial Narrow", sans-serif;
+    --tb-font-body: {% if s.load_google_fonts %}"Manrope", {% endif %}{{ s.body_font.family }}, {{ s.body_font.fallback_families }}, system-ui, "Helvetica Neue", Arial, sans-serif;
+
+    display: block;
+    font-family: var(--tb-font-body); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  #shopify-section-{{ section.id }} *,
+  #shopify-section-{{ section.id }} *::before,
+  #shopify-section-{{ section.id }} *::after{ box-sizing: border-box; }
+  #shopify-section-{{ section.id }} :focus-visible{ outline: 2px solid #fff; outline-offset: 3px; }
+
+  #shopify-section-{{ section.id }} .tb-band{
+    position: relative; overflow: hidden;
+    background: var(--tb-bg); color: var(--tb-fg);
+    padding-block: clamp({{ s.pad_min }}px, 5vw, {{ s.pad_max }}px);
+  }
+  /* chevron field */
+  #shopify-section-{{ section.id }} .tb-band::before{
+    content: ""; position: absolute; inset: 0; opacity: {{ s.chevron_opacity | divided_by: 100.0 }};
+    background-image: repeating-linear-gradient(115deg, rgba(255,255,255,.9) 0 2px, transparent 2px 16px);
+    -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000);
+            mask-image: linear-gradient(90deg, transparent 45%, #000);
+  }
+  #shopify-section-{{ section.id }} .tb-shell{
+    position: relative; z-index: 1;
+    width: min(100% - var(--tb-gutter), var(--tb-shell)); margin-inline: auto;
+  }
+  #shopify-section-{{ section.id }} .tb-band__grid{
+    display: grid; grid-template-columns: repeat({{ s.columns }}, 1fr); gap: var(--tb-s3);
+  }
+  #shopify-section-{{ section.id }} .tb-band__grid > div{
+    display: grid; gap: 6px; padding-left: var(--tb-s3); border-left: 1px solid var(--tb-rule);
+  }
+  #shopify-section-{{ section.id }} .tb-band strong{
+    font-family: var(--tb-font-head);
+    font-size: clamp({{ s.number_min }}px, 4.6vw, {{ s.number_max }}px);
+    font-weight: 600; line-height: 1; letter-spacing: -.02em;
+  }
+  #shopify-section-{{ section.id }} .tb-band span{
+    font-size: 10px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--tb-label);
+  }
+
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal]{
+    opacity: 0; transform: translateY(46px);
+    transition: opacity .9s var(--tb-ease-out), transform .9s var(--tb-ease-out);
+    transition-delay: var(--tb-d, 0s); will-change: transform, opacity;
+  }
+  #shopify-section-{{ section.id }}.is-js [data-tb-reveal].is-in{ opacity: 1; transform: none; }
+
+  @media (max-width: {{ s.tablet_breakpoint }}px){
+    #shopify-section-{{ section.id }} .tb-band__grid{ grid-template-columns: repeat({{ s.columns_tablet }}, 1fr); row-gap: var(--tb-s4); }
+  }
+  @media (max-width: {{ s.mobile_breakpoint }}px){
+    #shopify-section-{{ section.id }} .tb-band__grid{ grid-template-columns: repeat({{ s.columns_mobile }}, 1fr); row-gap: var(--tb-s4); }
+    #shopify-section-{{ section.id }} .tb-band strong{ font-size: clamp({{ s.number_min }}px, 11vw, {{ s.number_max_mobile }}px); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #shopify-section-{{ section.id }}.is-js [data-tb-reveal]{ opacity: 1 !important; transform: none !important; transition: none; }
+  }
+</style>
+
+<div class="tb-band titan-side-mesh-host">
+  {% render 'titan-side-mesh', content_width: s.shell_width %}
+  <div class="tb-shell tb-band__grid">
+    {%- for block in section.blocks -%}
+      {%- assign delay = forloop.index0 | times: s.stagger | divided_by: 1000.0 -%}
+      <div data-tb-reveal style="--tb-d: {{ delay }}s" {{ block.shopify_attributes }}>
+        <strong {% if s.animate_counters %}data-tb-count="{{ block.settings.value }}" data-tb-suffix="{{ block.settings.suffix | escape }}"{% endif %}>
+          {{- block.settings.value -}}{{- block.settings.suffix | escape -}}
+        </strong>
+        <span>{{ block.settings.label | escape }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<script>
+  (function(){
+    var section = document.querySelector('#shopify-section-{{ section.id }}');
+    if(!section) return;
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.classList.add('is-js');
+
+    var revealables = section.querySelectorAll('[data-tb-reveal]');
+
+    if(!('IntersectionObserver' in window) || reduced){
+      [].forEach.call(revealables, function(el){ el.classList.add('is-in'); });
+    } else {
+      var io = new IntersectionObserver(function(entries, obs){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+      [].forEach.call(revealables, function(el){ io.observe(el); });
+    }
+
+    /* ---------- counters ---------- */
+    var counters = section.querySelectorAll('[data-tb-count]');
+
+    function runCounter(el){
+      // Number() rejects ranges like "2–3" that parseFloat would truncate to 2.
+      var target = Number(el.getAttribute('data-tb-count'));
+      var suffix = el.getAttribute('data-tb-suffix') || '';
+      var dur = {{ s.counter_duration }};
+      var start = null;
+
+      // Server-rendered text already shows the final value; only animate numeric targets.
+      if(reduced || isNaN(target)) return;
+
+      function frame(t){
+        if(start === null) start = t;
+        var p = Math.min((t - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if(p < 1) window.requestAnimationFrame(frame);
+      }
+      window.requestAnimationFrame(frame);
+    }
+
+    if('IntersectionObserver' in window){
+      var cio = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          runCounter(entry.target);
+          cio.unobserve(entry.target);
+        });
+      }, { threshold: 0.6 });
+      [].forEach.call(counters, function(el){ cio.observe(el); });
+    } else {
+      [].forEach.call(counters, function(el){
+        el.textContent = el.getAttribute('data-tb-count') + (el.getAttribute('data-tb-suffix') || '');
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Numbers band",
+  "tag": "section",
+  "class": "tb-section-band",
+  "settings": [
+    { "type": "header", "content": "Band" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#e2231a" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" },
+    { "type": "range", "id": "label_opacity", "label": "Label opacity", "min": 20, "max": 100, "step": 1, "unit": "%", "default": 85 },
+    { "type": "color", "id": "rule_color", "label": "Divider rule", "default": "#ffffff" },
+    { "type": "range", "id": "rule_opacity", "label": "Divider opacity", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 35 },
+    { "type": "range", "id": "chevron_opacity", "label": "Chevron field opacity", "min": 0, "max": 60, "step": 1, "unit": "%", "default": 16 },
+    { "type": "range", "id": "pad_min", "label": "Vertical padding min", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "pad_max", "label": "Vertical padding max", "min": 24, "max": 200, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "shell_width", "label": "Content max width", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1280 },
+
+    { "type": "header", "content": "Columns" },
+    { "type": "range", "id": "columns", "label": "Columns — desktop", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns_tablet", "label": "Columns — tablet", "min": 1, "max": 4, "step": 1, "default": 2 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns — mobile", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "range", "id": "tablet_breakpoint", "label": "Tablet layout below", "min": 768, "max": 1280, "step": 16, "unit": "px", "default": 1024 },
+    { "type": "range", "id": "mobile_breakpoint", "label": "Mobile layout below", "min": 480, "max": 896, "step": 16, "unit": "px", "default": 640 },
+
+    { "type": "header", "content": "Numbers" },
+    { "type": "range", "id": "number_min", "label": "Number size min", "min": 20, "max": 80, "step": 2, "unit": "px", "default": 38 },
+    { "type": "range", "id": "number_max", "label": "Number size max", "min": 30, "max": 140, "step": 2, "unit": "px", "default": 64 },
+    { "type": "range", "id": "number_max_mobile", "label": "Number size max — mobile", "min": 24, "max": 100, "step": 2, "unit": "px", "default": 44 },
+    { "type": "checkbox", "id": "animate_counters", "label": "Count up on scroll", "default": true },
+    { "type": "range", "id": "counter_duration", "label": "Count duration", "min": 400, "max": 3000, "step": 100, "unit": "ms", "default": 1500 },
+    { "type": "range", "id": "stagger", "label": "Reveal stagger", "min": 0, "max": 300, "step": 10, "unit": "ms", "default": 80 },
+
+    { "type": "header", "content": "Type" },
+    { "type": "font_picker", "id": "heading_font", "label": "Display font", "default": "assistant_n4" },
+    { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" },
+    { "type": "checkbox", "id": "load_google_fonts", "label": "Load Oswald + Manrope from Google Fonts", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Number", "default": "4" },
+        { "type": "text", "id": "suffix", "label": "Suffix", "info": "e.g. + or  days. Include a leading space if you want one." },
+        { "type": "text", "id": "label", "label": "Label", "default": "Bat lines" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Numbers band",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "4", "label": "Bat lines" } },
+        { "type": "stat", "settings": { "value": "12", "suffix": "+", "label": "Stock profiles" } },
+        { "type": "stat", "settings": { "value": "14", "suffix": " days", "label": "Typical build" } },
+        { "type": "stat", "settings": { "value": "1", "label": "Shop, Logansport IN" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

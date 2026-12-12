@@ -1,0 +1,35 @@
+{% doc %}
+  Shared Titan presentation for native section and heading consumers.
+  Uses the active surface and merchant typography; each consumer renders this
+  owner so section responses and deferred recommendations receive its CSS.
+
+  @example
+  {% render 'titan-native-section-styles' %}
+{% enddoc %}
+
+{% comment %} Preload the header owner for initially empty and deferred section content. {% endcomment %}
+{% render 'titan-section-heading' %}
+
+{% stylesheet %}
+  .titan-native-section,
+  .titan-native-heading {
+    --titan-heading-accent: var(--color-primary-button-background);
+    --titan-heading-color: var(--color-foreground);
+    --titan-heading-border: rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+    --titan-heading-font: var(--font-heading--family);
+    --titan-heading-weight: var(--font-heading--weight);
+
+    min-inline-size: 0;
+  }
+
+  .titan-native-section {
+    --titan-side-mesh-gutter: calc(var(--page-margin) * 2);
+  }
+
+  .titan-native-section > .titan-side-mesh { grid-column: 1 / -1; }
+  .titan-native-heading { inline-size: 100%; }
+  .titan-native-heading > .titan-section-heading { margin-block-end: 0; }
+  .titan-native-heading .titan-section-heading__block { min-inline-size: 0; inline-size: 100%; }
+  .titan-native-heading .titan-section-heading__block :is(h1, h2, h3) { text-wrap: balance; }
+  .titan-native-heading .titan-section-heading__block > .text-block { max-inline-size: 100%; }
+{% endstylesheet %}

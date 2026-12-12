@@ -1,0 +1,139 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "wood_species_bbi9jj": {
+      "type": "wood-species",
+      "blocks": {
+        "wood_kzrXwy": {
+          "type": "wood",
+          "settings": {
+            "species": "ash",
+            "title": "Ash",
+            "text": "Flexible with a wide grain and a forgiving feel through contact. Lighter for its length, so it suits a longer barrel.",
+            "spec1_label": "Grain",
+            "spec1_value": "Open, visible",
+            "spec2_label": "Density",
+            "spec2_value": "Lighter",
+            "spec3_label": "Feel",
+            "spec3_value": "Flexible",
+            "custom_base": "#cdb68c",
+            "custom_light": "#dccaa4",
+            "custom_dark": "#b39a70",
+            "custom_gap": 13,
+            "custom_gap2": 29,
+            "custom_grain_a": 20,
+            "custom_grain_b": 13
+          }
+        },
+        "wood_PLMqax": {
+          "type": "wood",
+          "settings": {
+            "species": "maple",
+            "title": "Maple",
+            "text": "Dense and hard with a tight closed grain. Stiff through the zone, which is why most pro-profile bats start here.",
+            "spec1_label": "Grain",
+            "spec1_value": "Tight, closed",
+            "spec2_label": "Density",
+            "spec2_value": "Heaviest",
+            "spec3_label": "Feel",
+            "spec3_value": "Stiff, hard",
+            "custom_base": "#cdb68c",
+            "custom_light": "#dccaa4",
+            "custom_dark": "#b39a70",
+            "custom_gap": 13,
+            "custom_gap2": 29,
+            "custom_grain_a": 20,
+            "custom_grain_b": 13
+          }
+        },
+        "wood_NxBFJx": {
+          "type": "wood",
+          "settings": {
+            "species": "birch",
+            "title": "Birch",
+            "text": "Sits between the two — some give on contact, and the surface hardens over the first weeks of use.",
+            "spec1_label": "Grain",
+            "spec1_value": "Fine, even",
+            "spec2_label": "Density",
+            "spec2_value": "Middle",
+            "spec3_label": "Feel",
+            "spec3_value": "Balanced",
+            "custom_base": "#cdb68c",
+            "custom_light": "#dccaa4",
+            "custom_dark": "#b39a70",
+            "custom_gap": 13,
+            "custom_gap2": 29,
+            "custom_grain_a": 20,
+            "custom_grain_b": 13
+          }
+        }
+      },
+      "block_order": [
+        "wood_kzrXwy",
+        "wood_PLMqax",
+        "wood_NxBFJx"
+      ],
+      "name": "Wood species",
+      "settings": {
+        "eyebrow": "Pick your blank",
+        "heading": "Three woods,",
+        "heading_muted": "three feels.",
+        "heading_tag": "h1",
+        "note": "General characteristics of each species. Tell the shop how you swing and they will point you at the right blank.",
+        "h2_min": 34,
+        "h2_max": 60,
+        "columns": 3,
+        "columns_tablet": 1,
+        "swatch_height": 132,
+        "card_title_size": 30,
+        "card_title_size_mobile": 26,
+        "shell_width": 1280,
+        "pad_min": 64,
+        "pad_max": 128,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "stagger": 80,
+        "bg_color": "#0a0a0a",
+        "text_color": "#ffffff",
+        "muted_color": "#7c7c7c",
+        "body_color": "#7c7c7c",
+        "card_color": "#171717",
+        "card_hover_color": "#1e1e1e",
+        "card_body": "#a8a8a8",
+        "spec_label_color": "#7c7c7c",
+        "accent": "#e2231a",
+        "line_color": "#ffffff",
+        "line_opacity": 14,
+        "rule_color": "#ffffff",
+        "show_art": false,
+        "art_color": "rgba(0,0,0,0)",
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "wood_species_bbi9jj"
+  ]
+}

@@ -1,0 +1,126 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "titan_media_qUhExG": {
+      "type": "titan-media",
+      "blocks": {
+        "video_A7dByH": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://vimeo.com/123190766",
+            "title": "Leatherstocking Handsplit Billets - The Hand-Split Difference",
+            "description": ""
+          }
+        },
+        "video_B8HcEi": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=GgflDaB7YNs",
+            "title": "Titan Bat Company Promo",
+            "description": ""
+          }
+        },
+        "video_P7ffee": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=lh1rnXmv5YA",
+            "title": "Titan Bats in the News",
+            "description": ""
+          }
+        },
+        "video_34kkbr": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=lSnjR9umekM",
+            "title": "Titan Bats on Inside Indiana Business",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_A7dByH",
+        "video_B8HcEi",
+        "video_P7ffee",
+        "video_34kkbr"
+      ],
+      "name": "Titan media",
+      "settings": {
+        "heading": "Media.",
+        "eyebrow": "In the spotlight",
+        "heading_muted": "",
+        "heading_tag": "h1",
+        "intro": "<p>Films from the workshop, a closer look at the wood, and Titan Bats in the news.</p>",
+        "feature_first": true,
+        "content_width": 1280,
+        "padding": 8,
+        "background": "#0a0a0a",
+        "text": "#ffffff",
+        "accent": "#e2231a",
+        "heading_font": "oswald_n6",
+        "body_font": "inter_n4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "titan_media_qUhExG"
+  ]
+}

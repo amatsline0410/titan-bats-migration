@@ -1,0 +1,211 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "page_hero_Udyndy": {
+      "type": "page-hero",
+      "name": "Page hero",
+      "settings": {
+        "eyebrow": "Titan partners",
+        "title": "Built with people who play the game",
+        "heading_muted": "",
+        "subtitle": "Every Titan bat is turned by hand in Logansport, Indiana. The teams, academies and shops on this page back that work and put our wood in players' hands.",
+        "title_min": 46,
+        "title_max": 104,
+        "bg_image": "shopify://shop_images/logo-alt_d4eea268-9e0b-4288-a3ec-b90db5988310.jpg",
+        "scrim": 70,
+        "height": 520,
+        "height_mobile": 420,
+        "shell_width": 1280,
+        "pad_min": 24,
+        "pad_max": 48,
+        "mobile_breakpoint": 768,
+        "bg_color": "#0a0a0a",
+        "panel_color": "#171717",
+        "text_color": "#ffffff",
+        "lede_color": "#bdbdbd",
+        "accent": "#e2231a",
+        "line_color": "#ffffff",
+        "line_opacity": 14,
+        "show_glow": true,
+        "show_art": true,
+        "art_color": "#ffffff",
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    },
+    "partners_grid_iVEKhU": {
+      "type": "partners-grid",
+      "blocks": {
+        "partner_83cYC7": {
+          "type": "partner",
+          "settings": {
+            "logo": "shopify://shop_images/american-legion-logo.webp",
+            "tile_bg": "{{ settings.color_palette.foreground }}",
+            "name": "American Legion",
+            "body": "<p>Driven by the motto \"Veterans Strengthening America,\" the American Legion is dedicated to enhancing the well-being of our nation's veterans, military personnel, their families, and local communities through collaborative action and mutual helpfulness.</p>"
+          }
+        },
+        "partner_YXkkiB": {
+          "type": "partner",
+          "settings": {
+            "logo": "shopify://shop_images/Droplight_GP_Social_Icon_2.png",
+            "tile_bg": "{{ settings.color_palette.foreground }}",
+            "name": "Droplight Grand Park Sports Campus",
+            "body": "<p>Droplight Grand Park Sports Campus is the nation's premier youth sports destination, located in Westfield, Indiana. The 400-acre campus features 31 multi-purpose fields, 26 baseball and softball diamonds, and a 377,000 square-foot Events Center. Since opening in 2014, Grand Park has welcomed millions of athletes, families and fans from across the country, serving as a center for sports, tourism, and community connection.</p>"
+          }
+        },
+        "partner_LHKbtg": {
+          "type": "partner",
+          "settings": {
+            "logo": "shopify://shop_images/Farm-logo-no-background.png",
+            "tile_bg": "{{ settings.color_palette.foreground }}",
+            "name": "The Farm Baseball",
+            "body": "<p>Character growth is our core. Baseball is the vehicle. We view youth baseball players as individual persons, not simply as a cog in a baseball program machine. We focus on 3 pillars: baseball excellence, character growth, and enrichment opportunities. Our purpose is to develop athletes who succeed on the field today while learning skills that will enable them to reach their greatest potential in life.</p>"
+          }
+        },
+        "partner_iPTkWC": {
+          "type": "partner",
+          "settings": {
+            "logo": "shopify://shop_images/CREEK_CHUBS_LOGO.png",
+            "tile_bg": "{{ settings.color_palette.foreground }}",
+            "name": "Kokomo Creek Chubs",
+            "body": "<p>The Kokomo Creek Chubs are a summer collegiate baseball organization and a member of the Prospect League. The Prospect League is a premier Midwestern wood-bat collegiate summer baseball league with 20 teams across Illinois, Indiana, Iowa, Missouri, Ohio, Tennessee and Pennsylvania. The Creek Chubs play their home games at the award-winning Kokomo Municipal Stadium. The Creek Chubs are owned by Capacity Sports Group, and one of the owners is Kokomo native and former Major Leaguer, Joe Thatcher.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "partner_83cYC7",
+        "partner_YXkkiB",
+        "partner_LHKbtg",
+        "partner_iPTkWC"
+      ],
+      "name": "Partners grid",
+      "settings": {
+        "eyebrow": "In the lineup",
+        "heading": "Our partners",
+        "heading_muted": "",
+        "sub": "Teams, academies and shops that swing Titan wood and help us grow the game.",
+        "h2_min": 34,
+        "h2_max": 60,
+        "border_color": "#ffffff",
+        "border_opacity": 14,
+        "border_width": 1,
+        "shell_width": 1280,
+        "pad_min": 64,
+        "pad_max": 128,
+        "tablet_breakpoint": 1024,
+        "mobile_breakpoint": 640,
+        "bg_color": "#0a0a0a",
+        "text_color": "#ffffff",
+        "body_color": "#bdbdbd",
+        "accent": "#e2231a",
+        "accent_hot": "#ff3125",
+        "line_color": "#ffffff",
+        "line_opacity": 14,
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    },
+    "partner_form_U9mnyA": {
+      "type": "partner-form",
+      "name": "Partner form",
+      "settings": {
+        "eyebrow": "Partner with Titan",
+        "heading": "Reach out",
+        "heading_muted": "",
+        "lede": "Teams, academies, retailers and events — tell us what you have in mind and we will get back to you.",
+        "h2_min": 34,
+        "h2_max": 60,
+        "button_label": "Send inquiry",
+        "details_placeholder": "Describe your team, program or offer",
+        "terms_label": "I agree to the terms",
+        "success_message": "Message received. We'll get back to you within two business days.",
+        "success_color": "#4ade80",
+        "categories": "Team sponsorship\nRetail / dealer\nAcademy / training facility\nTournament / event\nMedia / content\nOther",
+        "org_options": "Travel / club team\nHigh school program\nCollege program\nRetailer\nTraining academy\nOther",
+        "form_width": 860,
+        "pad_min": 64,
+        "pad_max": 128,
+        "mobile_breakpoint": 640,
+        "bg_color": "#0a0a0a",
+        "panel_color": "#171717",
+        "text_color": "#ffffff",
+        "body_color": "#bdbdbd",
+        "placeholder_color": "#767676",
+        "accent": "#e2231a",
+        "accent_hot": "#ff3125",
+        "line_color": "#ffffff",
+        "line_opacity": 14,
+        "heading_font": "assistant_n4",
+        "body_font": "assistant_n4",
+        "load_google_fonts": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "page_hero_Udyndy",
+    "partners_grid_iVEKhU",
+    "partner_form_U9mnyA"
+  ]
+}

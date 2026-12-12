@@ -1,0 +1,111 @@
+{% doc %}
+  Renders a pattern header menu disclosure backed by a Shopify navigation menu.
+  @param {object} block - Dropdown or utility menu section block.
+  @param {string} context - 'desktop' or 'mobile', used to distinguish duplicate instances.
+  @example
+  {% render 'tb-header-menu', block: block, context: 'desktop' %}
+{% enddoc %}
+{% liquid
+  assign menu = block.settings.menu
+  assign label = block.settings.label | default: menu.title
+  if label == blank
+    assign label = 'accessibility.menu' | t
+  endif
+%}
+{% if menu.links != blank or request.design_mode %}
+  <details class="tb-menu tb-menu--{{ context }} tb-menu--{{ block.type }}" data-tb-menu {{ block.shopify_attributes }}>
+    <summary class="tb-menu__summary">{{ label | escape }}<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+    <div class="tb-menu__panel">
+      {% if menu.links != blank %}
+        {% render 'tb-header-menu-links', links: menu.links %}
+      {% else %}
+        <p>{{ 'pattern_header.select_menu' | t }}</p>
+      {% endif %}
+    </div>
+  </details>
+{% endif %}
+
+{% stylesheet %}
+  .tb-menu { position: relative; min-width: 0; color: var(--tb-fg); }
+  .tb-menu__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-xs);
+    min-height: var(--minimum-touch-target);
+    max-width: 18rem;
+    padding-block: var(--padding-xs);
+    font-family: var(--tb-font-body);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    list-style: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  /* base.css turns summary:hover dark; keep header colors instead. */
+  .tb-menu__summary { color: var(--tb-fg); transition: color .3s var(--tb-ease); }
+  .tb-menu__summary:hover,
+  .tb-menu[open] > .tb-menu__summary { color: var(--tb-fg-hover); }
+  .tb-menu--dropdown_menu.tb-menu--desktop > .tb-menu__summary {
+    position: relative;
+    min-height: 0;
+    padding-block: 6px;
+    letter-spacing: .2em;
+  }
+  .tb-menu--dropdown_menu.tb-menu--desktop > .tb-menu__summary::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: 2px;
+    background: var(--tb-red);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .45s var(--tb-ease);
+  }
+  .tb-menu--dropdown_menu.tb-menu--desktop > .tb-menu__summary:hover::after,
+  .tb-menu--dropdown_menu.tb-menu--desktop[open] > .tb-menu__summary::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tb-menu__summary,
+    .tb-menu__summary::after { transition: none; }
+  }
+  .tb-menu__summary::-webkit-details-marker { display: none; }
+  .tb-menu__summary svg { flex-shrink: 0; }
+  .tb-menu[open] > .tb-menu__summary svg { transform: rotate(180deg); }
+  .tb-menu__panel {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    z-index: 2;
+    width: min(20rem, calc(100vw - var(--tb-gutter)));
+    max-height: min(60dvh, 36rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--padding-md);
+    background: var(--tb-ink);
+    color: var(--tb-fg);
+    border: 1px solid var(--tb-line);
+    border-radius: var(--style-border-radius-popover);
+  }
+  .tb-menu__list { display: grid; gap: var(--gap-2xs); margin: 0; padding: 0; list-style: none; }
+  .tb-menu__list .tb-menu__list { padding-inline-start: var(--padding-md); border-inline-start: 1px solid var(--tb-line); }
+  /* Mobile drawer triggers follow the drawer link layout (display font, large, uppercase), without the index number. */
+  .tb-menu--mobile > .tb-menu__summary {
+    max-width: none;
+    padding-block: 18px;
+    border-block-end: 1px solid var(--tb-line);
+    font-family: var(--tb-font-head);
+    font-size: clamp(26px, 7vw, 40px);
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.2;
+    color: #fff;
+  }
+  .tb-menu--mobile > .tb-menu__summary svg { width: 24px; height: 24px; }
+  .tb-menu--mobile > .tb-menu__panel { position: static; width: 100%; max-height: none; border: 0; }
+{% endstylesheet %}
